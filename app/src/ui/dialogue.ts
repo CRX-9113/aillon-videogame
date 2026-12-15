@@ -1,3 +1,5 @@
+import { BlipCounter } from '../audio/events';
+
 /** Découpe un texte en lignes de `maxChars` caractères maximum (retour à la ligne sur les espaces). */
 export function wrapText(text: string, maxChars: number): string[] {
   const lines: string[] = [];
@@ -48,6 +50,9 @@ const BLINK_PERIOD_TICKS = 30;
 
 export type DialoguePhase = 'typing' | 'waiting' | 'closed';
 
+/** Résultat d'un appui sur A : texte affiché d'un coup, page suivante, ou fermeture. */
+export type ConfirmResult = 'skip' | 'page' | 'close';
+
 /**
  * Machine à états d'un dialogue : `typing` (texte lettre à lettre) -> `waiting` (▼ clignotant)
  * -> page suivante ou `closed`. Aucune dépendance au DOM.
@@ -58,6 +63,7 @@ export class Dialogue {
   private revealed = 0;
   private blink = 0;
   private readonly speed: number;
+  private readonly blips = new BlipCounter();
   phase: DialoguePhase = 'typing';
 
   constructor(text: string, options: DialogueOptions) {
@@ -73,9 +79,13 @@ export class Dialogue {
     return (this.pages[this.pageIndex] ?? []).reduce((n, l) => n + l.length, 0);
   }
 
-  update(): void {
+  /** Avance d'un tick ; renvoie le nombre de `text_blip` à jouer (une lettre sur deux, jamais sur un espace). */
+  update(): number {
+    let blips = 0;
     if (this.phase === 'typing') {
+      const before = Math.floor(this.revealed);
       this.revealed = Math.min(this.revealed + this.speed, this.pageLength);
+      blips = this.blips.feed((this.pages[this.pageIndex] ?? []).join('').slice(before, Math.floor(this.revealed)));
       if (this.revealed >= this.pageLength) {
         this.phase = 'waiting';
         this.blink = 0;
@@ -83,23 +93,27 @@ export class Dialogue {
     } else if (this.phase === 'waiting') {
       this.blink++;
     }
+    return blips;
   }
 
   /** Touche A : accélère (affiche toute la page) puis passe à la page suivante ou ferme. */
-  confirm(): void {
+  confirm(): ConfirmResult | undefined {
     if (this.phase === 'typing') {
       this.revealed = this.pageLength;
       this.phase = 'waiting';
       this.blink = 0;
-    } else if (this.phase === 'waiting') {
-      if (this.pageIndex + 1 < this.pages.length) {
-        this.pageIndex++;
-        this.revealed = 0;
-        this.phase = 'typing';
-      } else {
-        this.phase = 'closed';
-      }
+      return 'skip';
     }
+    if (this.phase !== 'waiting') return undefined;
+    if (this.pageIndex + 1 < this.pages.length) {
+      this.pageIndex++;
+      this.revealed = 0;
+      this.blips.reset();
+      this.phase = 'typing';
+      return 'page';
+    }
+    this.phase = 'closed';
+    return 'close';
   }
 
   /** Lignes de la page courante, tronquées au nombre de caractères déjà révélés. */

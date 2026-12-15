@@ -65,15 +65,24 @@ export class TitleScene implements Scene {
   update(input: Input): void {
     const mode = this.mode;
     if (mode.kind === 'help') {
-      if (mode.viewer.update(input) === 'close') this.mode = { kind: 'root' };
+      const page = mode.viewer.page;
+      if (mode.viewer.update(input) === 'close') {
+        this.ctx.audio.emit({ kind: 'menuCancel' });
+        this.mode = { kind: 'root' };
+      } else if (mode.viewer.page !== page) this.ctx.audio.emit({ kind: 'menuMove' });
     } else if (mode.kind === 'load') {
+      const index = mode.picker.index;
       const result = mode.picker.update(input);
-      if (result?.kind === 'close') this.mode = { kind: 'root' };
-      else if (result?.kind === 'pick') this.pick(mode.picker, result.content);
+      if (result?.kind === 'close') {
+        this.ctx.audio.emit({ kind: 'menuCancel' });
+        this.mode = { kind: 'root' };
+      } else if (result?.kind === 'pick') this.pick(mode.picker, result.content);
+      else if (mode.picker.index !== index) this.ctx.audio.emit({ kind: 'menuMove' });
     } else this.updateRoot(input);
   }
 
   private pick(picker: SlotPicker, content: SlotContent): void {
+    this.ctx.audio.emit({ kind: content.status === 'ok' ? 'menuConfirm' : 'error' });
     if (content.status === 'ok') this.ctx.openGame(content.save.state);
     else picker.notice = content.status === 'empty' ? TITLE_MESSAGES.emptySlot : TITLE_MESSAGES.unreadable;
   }
@@ -81,9 +90,13 @@ export class TitleScene implements Scene {
   private updateRoot(input: Input): void {
     if (input.pressed('up')) this.menu.move(-1);
     if (input.pressed('down')) this.menu.move(1);
-    if (input.pressed('up') || input.pressed('down')) this.notice = '';
+    if (input.pressed('up') || input.pressed('down')) {
+      this.notice = '';
+      this.ctx.audio.emit({ kind: 'menuMove' });
+    }
     if (!input.pressed('confirm')) return;
     const choice = this.menu.selected;
+    this.ctx.audio.emit({ kind: choice?.enabled ? 'menuConfirm' : 'error' });
     if (choice?.id === 'start') this.ctx.openGame(newGameAt(MAP_START));
     else if (choice?.id === 'help') this.mode = { kind: 'help', viewer: new HelpViewer() };
     else if (choice?.id === 'load') {

@@ -1,8 +1,9 @@
 import { SOUND_LEVEL_LABELS } from '../audio/settings';
+import type { SfxEvent } from '../audio/events';
 import type { AudioManager } from '../audio/manager';
 import type { Input } from '../core/input';
 import { getItem, getLevel, isValidPosition } from '../content';
-import type { GameState } from '../state/game-state';
+import { countItem, type GameState } from '../state/game-state';
 import { readSlots, writeSlot, type SlotNumber, type StorageLike } from '../state/slots';
 import { Confirm, drawConfirm } from '../ui/confirm';
 import { HelpViewer, drawHelp } from '../ui/help';
@@ -61,7 +62,7 @@ type Mode =
   | { kind: 'items'; menu: Menu<string> }
   | { kind: 'help'; viewer: HelpViewer }
   | { kind: 'slots'; picker: SlotPicker }
-  | { kind: 'confirm'; confirm: Confirm; onYes: () => PauseOutcome | undefined; back: Mode };
+  | { kind: 'confirm'; confirm: Confirm; onYes: () => PauseOutcome | undefined; back: Mode; quietYes: boolean };
 
 const SUB_X = 112;
 
@@ -90,6 +91,10 @@ export class PauseMenu {
     this.root = new Menu(items);
   }
 
+  private sfx(kind: SfxEvent['kind']): void {
+    this.deps.audio.emit({ kind } as SfxEvent);
+  }
+
   get view(): Mode['kind'] {
     return this.mode.kind;
   }
@@ -109,12 +114,21 @@ export class PauseMenu {
       case 'root':
         return this.updateRoot(input);
       case 'status':
-        if (input.pressed('confirm') || input.pressed('cancel')) this.mode = { kind: 'root' };
+        if (input.pressed('confirm') || input.pressed('cancel')) {
+          this.sfx('menuCancel');
+          this.mode = { kind: 'root' };
+        }
         return undefined;
       case 'items':
         return this.updateItems(input, mode.menu);
       case 'help':
-        if (mode.viewer.update(input) === 'close') this.mode = { kind: 'root' };
+        {
+          const page = mode.viewer.page;
+          if (mode.viewer.update(input) === 'close') {
+            this.sfx('menuCancel');
+            this.mode = { kind: 'root' };
+          } else if (mode.viewer.page !== page) this.sfx('menuMove');
+        }
         return undefined;
       case 'slots':
         return this.updateSlots(input, mode.picker);
@@ -126,9 +140,15 @@ export class PauseMenu {
   private updateRoot(input: Input): PauseOutcome | undefined {
     if (input.pressed('up')) this.root.move(-1);
     if (input.pressed('down')) this.root.move(1);
-    if (input.pressed('cancel') || input.pressed('menu')) return { kind: 'close' };
+    if (input.pressed('up') || input.pressed('down')) this.sfx('menuMove');
+    if (input.pressed('cancel') || input.pressed('menu')) {
+      this.sfx('menuClose');
+      return { kind: 'close' };
+    }
     const entry = this.root.selected;
     if (!input.pressed('confirm') || !entry) return undefined;
+    if (!entry.enabled || (entry.id === 'items' && this.deps.state.inventory.length === 0)) this.sfx('error');
+    else this.sfx('menuConfirm');
     switch (entry.id) {
       case 'status':
         this.mode = { kind: 'status' };
@@ -160,9 +180,17 @@ export class PauseMenu {
   private updateItems(input: Input, menu: Menu<string>): PauseOutcome | undefined {
     if (input.pressed('up')) menu.move(-1);
     if (input.pressed('down')) menu.move(1);
-    if (input.pressed('cancel')) this.mode = { kind: 'root' };
-    else if (input.pressed('confirm') && menu.selected) {
-      return { kind: 'say', text: useItem(this.deps.state, menu.selected.id, getItem) };
+    if (input.pressed('up') || input.pressed('down')) this.sfx('menuMove');
+    if (input.pressed('cancel')) {
+      this.sfx('menuCancel');
+      this.mode = { kind: 'root' };
+    } else if (input.pressed('confirm') && menu.selected) {
+      const { state } = this.deps;
+      const id = menu.selected.id;
+      const before = countItem(state, id);
+      const text = useItem(state, id, getItem);
+      this.sfx(countItem(state, id) < before ? 'potionUse' : 'error'); // rien consommé = sans effet
+      return { kind: 'say', text };
     }
     return undefined;
   }
@@ -173,30 +201,46 @@ export class PauseMenu {
     return undefined;
   }
 
-  private ask(message: string, onYes: () => PauseOutcome | undefined): undefined {
-    this.mode = { kind: 'confirm', confirm: new Confirm(message), onYes, back: this.mode };
+  /** `quietYes` : « Oui » ne joue pas menu_confirm (l'action qui suit a son propre son, ex. save_ok). */
+  private ask(message: string, onYes: () => PauseOutcome | undefined, quietYes = false): undefined {
+    this.mode = { kind: 'confirm', confirm: new Confirm(message), onYes, back: this.mode, quietYes };
     return undefined;
   }
 
   private updateConfirm(input: Input, mode: Extract<Mode, { kind: 'confirm' }>): PauseOutcome | undefined {
+    const index = mode.confirm.index;
     const answer = mode.confirm.update(input);
-    if (answer === 'no') this.mode = mode.back;
-    else if (answer === 'yes') return mode.onYes();
+    if (answer === undefined && mode.confirm.index !== index) this.sfx('menuMove');
+    if (answer === 'no') {
+      this.sfx('menuCancel');
+      this.mode = mode.back;
+    } else if (answer === 'yes') {
+      if (!mode.quietYes) this.sfx('menuConfirm');
+      return mode.onYes();
+    }
     return undefined;
   }
 
   private updateSlots(input: Input, picker: SlotPicker): PauseOutcome | undefined {
+    const index = picker.index;
     const result = picker.update(input);
-    if (!result) return undefined;
+    if (!result) {
+      if (picker.index !== index) this.sfx('menuMove');
+      return undefined;
+    }
     if (result.kind === 'close') {
+      this.sfx('menuCancel');
       this.mode = { kind: 'root' };
       return undefined;
     }
     const { slot, content } = result;
+    const loadable = content.status === 'ok';
+    if (picker.purpose === 'load' && !loadable) this.sfx('error');
+    else if (picker.purpose === 'load' || content.status !== 'empty') this.sfx('menuConfirm'); // un emplacement libre sauvegarde aussitôt : save_ok suffit
     if (picker.purpose === 'save') {
       const save = (): PauseOutcome | undefined => this.save(slot, picker);
       if (content.status === 'empty') return save();
-      return this.ask(MENU_MESSAGES.confirmOverwrite(slot), save);
+      return this.ask(MENU_MESSAGES.confirmOverwrite(slot), save, true);
     }
     if (content.status === 'empty') picker.notice = MENU_MESSAGES.emptySlot;
     else if (content.status === 'unreadable') picker.notice = MENU_MESSAGES.unreadable;
@@ -210,10 +254,12 @@ export class PauseMenu {
 
   private save(slot: SlotNumber, picker: SlotPicker): PauseOutcome | undefined {
     if (!writeSlot(this.deps.storage, slot, this.deps.state, this.deps.now())) {
+      this.sfx('error');
       picker.notice = MENU_MESSAGES.saveFailed;
       this.mode = { kind: 'slots', picker };
       return undefined;
     }
+    this.sfx('saveOk');
     this.deps.markSaved();
     return { kind: 'say', text: MENU_MESSAGES.saved };
   }

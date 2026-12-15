@@ -11,6 +11,9 @@ import { drawText } from '../ui/text';
 import { drawWindow } from '../ui/window';
 import { LINE_HEIGHT } from '../ui/font-data';
 import { cameraOffset } from '../world/camera';
+import { interactionEvent, materialOfLayers } from '../audio/events';
+import { tileName } from '../world/tilesets';
+import { countItem } from '../state/game-state';
 import { contextLabel, interact, resolveContext } from '../world/interactions';
 import type { ExitDef } from '../world/level';
 import { advanceStep, createWalker, pixelPosition, tryStartMove, type Walker } from '../world/movement';
@@ -66,8 +69,11 @@ export class GameScene implements Scene {
         break;
       }
       case 'dialogue':
-        this.mode.dialogue.update();
-        if (input.pressed('confirm')) this.mode.dialogue.confirm();
+        for (let i = this.mode.dialogue.update(); i > 0; i--) this.ctx.audio.emit({ kind: 'textBlip' });
+        if (input.pressed('confirm')) {
+          const result = this.mode.dialogue.confirm();
+          if (result === 'page' || result === 'close') this.ctx.audio.emit({ kind: 'textAdvance' });
+        }
         if (this.mode.dialogue.phase === 'closed') this.mode = { kind: 'explore' };
         break;
       case 'fade':
@@ -88,20 +94,26 @@ export class GameScene implements Scene {
     // Les appuis pendant un pas sont gardés en mémoire et traités à l'arrêt, à la case.
     if (this.menuBuffered) {
       this.confirmBuffered = this.menuBuffered = false;
+      this.ctx.audio.emit({ kind: 'menuOpen' });
       this.mode = { kind: 'menu', menu: new PauseMenu(this.pauseDeps()) };
       return;
     }
     if (this.confirmBuffered) {
       this.confirmBuffered = false;
+      const context = resolveContext(this.world, this.state);
+      const hasKey = context.kind === 'door' && countItem(this.state, context.keyId) > 0;
       const message = interact(this.world, this.state, getItem);
       if (message !== undefined) {
+        const event = interactionEvent(context.kind, hasKey);
+        if (event) this.ctx.audio.emit(event);
         this.say(message);
         return;
       }
     }
     const dir = input.heldDirection();
     if (dir) {
-      tryStartMove(this.walker, dir, (x, y) => this.world.isBlocked(x, y));
+      const result = tryStartMove(this.walker, dir, (x, y) => this.world.isBlocked(x, y));
+      if (result === 'blocked' || result === 'turned') this.ctx.audio.emit({ kind: 'bump' });
       this.syncState();
     }
   }
@@ -112,7 +124,13 @@ export class GameScene implements Scene {
    */
   private onStepFinished(): void {
     const exit = this.world.exitAt(this.walker.x, this.walker.y);
-    if (exit) this.mode = { kind: 'fade', phase: 'out', t: 0, exit };
+    if (exit) {
+      this.ctx.audio.emit({ kind: 'stairs' });
+      this.mode = { kind: 'fade', phase: 'out', t: 0, exit };
+      return;
+    }
+    const material = materialOfLayers(this.world.layersAt(this.walker.x, this.walker.y), (l) => tileName(l.sheet, l.index));
+    this.ctx.audio.emit({ kind: 'step', material });
   }
 
   private syncState(): void {
