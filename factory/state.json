@@ -1,0 +1,78 @@
+{
+  "statuses": [
+    "todo",
+    "draft",
+    "proposed",
+    "approved",
+    "canon"
+  ],
+  "steps": [
+    "lore",
+    "story",
+    "scenes",
+    "rpg",
+    "level"
+  ],
+  "chapters": {
+    "ch1": {
+      "title": "L'Ombre sur le Port",
+      "steps": {
+        "lore": "todo",
+        "story": "canon",
+        "scenes": "canon",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    },
+    "ch2": {
+      "title": "Les Bas-Fonds de la Ville Basse",
+      "steps": {
+        "lore": "todo",
+        "story": "canon",
+        "scenes": "canon",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    },
+    "ch3": {
+      "title": "Le Jeu des Pouvoirs",
+      "steps": {
+        "lore": "todo",
+        "story": "todo",
+        "scenes": "todo",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    },
+    "ch4": {
+      "title": "Sur les Routes de Provence",
+      "steps": {
+        "lore": "todo",
+        "story": "todo",
+        "scenes": "todo",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    },
+    "ch5": {
+      "title": "La Délivrance du Vicomte",
+      "steps": {
+        "lore": "todo",
+        "story": "todo",
+        "scenes": "todo",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    },
+    "epilogue": {
+      "title": "Le Chant du Troubadour",
+      "steps": {
+        "lore": "todo",
+        "story": "todo",
+        "scenes": "todo",
+        "rpg": "todo",
+        "level": "todo"
+      }
+    }
+  }
+}
