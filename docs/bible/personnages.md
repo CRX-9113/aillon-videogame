@@ -1,6 +1,6 @@
 ---
 status: canon
-source: docs/source/dossier-scenario.pdf (§2) ; PNJ ajoutés le 2026-12-15 d'après factory/lore/general/ et variant-A.md (voir decisions.md)
+source: docs/source/dossier-scenario.pdf (§2) ; PNJ ajoutés le 2026-12-15 d'après factory/lore/general/, variant-A.md et la décision n°5 (voir decisions.md)
 ---
 
 # La Bande & les protagonistes
@@ -25,7 +25,10 @@ Aucun n'est compagnon. Étiquettes : [roman] = fait du livre ; **à vérifier** 
 
 | PNJ | Rôle | Source |
 |---|---|---|
-| **Constance** | Tanneuse, sœur de Madeleine. Reçoit d'Hugues l'annonce de sa mort et demande aux héros de retrouver les meurtriers ; ressort d'enquête (ch1-ch2, PNJ de la confrontation en ch5). Jamais compagnon, absente des « sept ». | [roman], à vérifier |
-| **Madeleine** | Tanneuse, maîtresse de Roncelin, tuée dans la maison de rendez-vous ; elle serre une étoffe aux armes des Baux (indice jugé « trop évident »). Identité exacte (sœur de Constance, « de Mont Laurier ») : sources divergentes, à vérifier. | [roman], à vérifier |
-| **Roncelin** | Vicomte de Marseille, ancien moine de Saint-Victor ; « homme faible, lâche », préfère les plaisirs aux affaires de la ville. Disparu en ch1, retrouvé au château des Baux en ch4. | [roman] ; [histoire] pour le personnage réel |
-| **Aurélien** | Syndic des tanneurs ; aide Constance en ch2 [invention], puis démasqué en ch5 comme coupable. Voir `antagonistes.md`. | [roman], à vérifier |
+| **Constance** | Tanneuse, sœur de Madeleine. Reçoit d'Hugues l'annonce de sa mort et demande aux héros de retrouver les meurtriers : **moteur émotionnel de la quête de justice** (ch1-ch2, présente à la confrontation d'Aurélien en ch5). Payoff : elle reçoit le récit (ou la lettre) de la fin de Rostang après le ch4, puis assiste au dénouement et à la pendaison d'Aurélien en ch5. Jamais compagnon, absente des « sept ». | [roman] ; payoff [adaptation] ; à vérifier |
+| **Madeleine** | Tanneuse, maîtresse de Roncelin, **victime** tuée dans la maison de rendez-vous par Rostang des Baux [décision utilisateur du 2026-12-15, diverge de Wikipédia ; à confronter au livre] ; elle serre une étoffe aux armes des Baux (piste vraie). Violences subies : hors-champ, voir `decisions.md`. Identité exacte (sœur de Constance, « de Mont Laurier ») : sources divergentes, à vérifier. | [roman], à vérifier |
+| **Roncelin** | Vicomte de Marseille, ancien moine de Saint-Victor ; « homme faible, lâche », préfère les plaisirs aux affaires de la ville. Enlevé par Rostang en ch1, retrouvé au château des Baux en ch4. | [roman] ; [histoire] pour le personnage réel |
+| **Aurélien** | Syndic des tanneurs ; aide Constance en ch2 [invention]. **Complice des Baux** (il les renseigne et les finance), traître de Marseille, démasqué et pendu en ch5 ; pas l'auteur du meurtre. Mobile : à trancher. Voir `antagonistes.md`. | [roman], à vérifier ; décision utilisateur |
+| **Rostang des Baux** | Frère de Hugues des Baux ; auteur du raid, de l'enlèvement de Roncelin et du meurtre de Madeleine ; boss du château (ch4). Voir `antagonistes.md`. | décision utilisateur, à confronter au livre |
+| **Hugues des Baux** | Le Sire des Baux, malade ; frère de Rostang. Voir `antagonistes.md`. | [roman], à vérifier |
+| **Baralle** | Épouse de Hugues des Baux. Voir `antagonistes.md`. | [roman], à vérifier |

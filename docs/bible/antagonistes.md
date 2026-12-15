@@ -1,6 +1,6 @@
 ---
 status: canon
-source: docs/source/dossier-scenario.pdf (§3) ; révisé le 2026-12-15 selon variant-A.md (approuvée) et factory/lore/general/ (voir decisions.md)
+source: docs/source/dossier-scenario.pdf (§3) ; révisé le 2026-12-15 selon variant-A.md (approuvée), factory/lore/general/ et la décision n°5 (voir decisions.md)
 ---
 
 # Antagonistes & factions
@@ -15,12 +15,14 @@ L'intrigue mêle menaces de rue (combats réguliers) et luttes d'influence polit
 | **Coupe-jarrets & Ruffians** | Ennemis de base | Hommes de main payés pour intimider le viguier, racketter les témoins et bloquer l'enquête sur les quais et dans la Ville Basse. |
 | **Contrebandiers & Mercenaires génois** | Ennemis de donjon — **annexe facultative** (ch2) | Gardiens des entrepôts secrets et des caves souterraines reliées au port, accompagnés de chiens de garde. Uniquement dans l'annexe facultative [invention]. |
 | **Écorcheurs** | Menace extérieure (ch3) | Bandes armées rôdant sur les routes de Provence [roman : présence attestée, rôle exact non trouvé]. Ennemis de route et camp d'écorcheurs. |
-| **Aurélien, syndic des tanneurs** | Boss final (ch5), remplace le « Commanditaire final » | Vrai coupable du meurtre de Madeleine et de l'enlèvement de Roncelin, démasqué à Marseille (Tanneries), pendu ensuite [roman, à vérifier]. **Mobile et lien avec le château des Baux : à trancher (hypothèses H1-H3 en cours de choix).** |
-| **Hugues des Baux** | Antagoniste (ch4) | Seigneur malade du château des Baux ; détient Roncelin selon la piste et accuse Hugues de Fer d'avoir « volé » la vicomté à sa femme [roman, à vérifier]. [histoire] : les Baux ont réellement revendiqué la vicomté de Marseille. |
+| **Aurélien, syndic des tanneurs** | Boss final (ch5), remplace le « Commanditaire final » | **Traître de Marseille, complice des Baux** : il les renseigne et les finance (habitudes du vicomte, accès à la maison de rendez-vous), mais **n'est pas l'auteur du meurtre** de Madeleine ni du raid. Démasqué à Marseille (Tanneries) par la chaîne d'indices (provenance de l'argent, tan et alun, sceau de corporation, renseignements internes), confrontation en ch5, puis pendu [roman, à vérifier]. Décision utilisateur du 2026-12-15, diverge de la source Wikipédia ; à confronter au livre. **Mobile : à trancher.** |
+| **Hugues des Baux** | Antagoniste (ch4) | Le Sire des Baux, seigneur malade du château ; détient Roncelin selon la piste et accuse Hugues de Fer d'avoir « volé » la vicomté à sa femme [roman, à vérifier]. Frère de Rostang. [histoire] : les Baux ont réellement revendiqué la vicomté de Marseille. |
 | **Baralle** | PNJ / antagoniste (ch4) | Épouse de Hugues des Baux, au nom de laquelle la vicomté est revendiquée [roman, à vérifier]. |
-| **Rostang des Baux** | Mini-boss possible (ch4) | Frère de Hugues des Baux ; Guilhem affirme l'avoir vu enlever Roncelin, ce qui n'est pas la vérité finale [roman, à vérifier]. Rôle de boss : [adaptation], à vérifier. |
+| **Rostang des Baux** | **Boss du château (ch4)** | Frère de Hugues des Baux (le Sire malade). **Auteur du raid** (cavalcade contre la maison de rendez-vous du vicomte), de l'**enlèvement de Roncelin** et du **meurtre de Madeleine** [décision utilisateur du 2026-12-15, diverge de Wikipédia ; à confronter au livre]. Le témoignage de Guilhem (« j'ai vu Rostang ») est exact ; l'étoffe aux armes des Baux est une piste vraie. Fin de sa cavalcade à la libération de Roncelin (ch4, beat 4.8). Combat de boss : [adaptation]. |
 
 ## Remarques
 - Le « Commanditaire final » inconnu et son bastion du dossier d'origine n'existent pas dans le roman : remplacés par Aurélien, à Marseille.
 - Coupe-jarrets, ruffians (ch1-ch2) et écorcheurs (ch3) restent les ennemis de base.
 - Roncelin et Madeleine sont des PNJ, pas des antagonistes : voir `personnages.md`.
+- Répartition des culpabilités (décision du 2026-12-15) : Rostang agit (raid, enlèvement, meurtre), Aurélien renseigne et finance depuis Marseille. Seul le **mobile d'Aurélien** reste à trancher.
+- Ton : les violences subies par Madeleine restent hors-champ (voir `decisions.md`).
