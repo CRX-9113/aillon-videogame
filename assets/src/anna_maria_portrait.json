@@ -1,0 +1,50 @@
+{
+ "id": "anna_maria_portrait",
+ "kind": "sprite",
+ "palette": {
+  "k": "#2a1f2d",
+  "o": "#9b3f7a",
+  "O": "#6c2a55",
+  "g": "#e3b53c",
+  "c": "#d8c9a3",
+  "h": "#3a2a2a",
+  "s": "#d9a57a",
+  "S": "#b17c58"
+ },
+ "frames": [
+  [
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "............................kk..",
+   "...........kkkkkkkkkkk.....kggk.",
+   ".........kkgggggggggggkk.kkgkk..",
+   "........kgggggggggggggggkggggk..",
+   ".......kgOggOggOggOggOggggggggk.",
+   ".......kgggggggggggggggggggggkgk",
+   "........khhhshsshsshshhhkkgkgkk.",
+   "........khhshssssskkkshhk.k.kgk.",
+   "........khhkkkssssssskhhk....k..",
+   ".......kshhckcssssckcShhSk......",
+   ".......ksssckcssssckcSSSSk......",
+   ".....kkksssssssssssSSSSSSk......",
+   "....khhhkssSssssSsSSSkSSk.......",
+   "....khhhkkksssssSSSSkSkk........",
+   "....khOhk..kskkkkkkkSk..........",
+   "....khOhk...kssOOOOSk...........",
+   "....khhhk....kSSSSSk............",
+   "....khhhk..kkkSSSSSkk...........",
+   "....khOhk.kcccSSSSScck..........",
+   "....khOhkkoccccccccccOk.........",
+   "....khhhkoogcocgcocggOOk........",
+   "....khhhggggggggggggggggk.......",
+   "....khOhgooggooggooggOOggk......",
+   "....khOhoooooooooooOOOOOOk......",
+   "....khhhgooggooggooggOOggk......",
+   "....khhhgggggggggggggggggk......",
+   ".....kkggooggooggooggOOggk......"
+  ]
+ ]
+}
