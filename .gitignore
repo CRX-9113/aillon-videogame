@@ -6,3 +6,7 @@ __pycache__/
 
 app/node_modules/
 app/dist/
+desktop/node_modules
+desktop/release
+desktop/web
+desktop/dist

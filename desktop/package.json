@@ -1,0 +1,18 @@
+{
+  "name": "marseille-1198-desktop",
+  "productName": "Marseille, 1198",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coque Electron du jeu « Marseille, 1198 »",
+  "author": "Marseille 1198",
+  "main": "src/main.js",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "start": "electron .",
+    "dist:mac": "npm run build:web && electron-builder --mac --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
