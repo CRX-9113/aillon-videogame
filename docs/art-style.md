@@ -4,6 +4,8 @@ status: proposed
 
 # Direction artistique & conventions d'assets
 
+Fiches des protagonistes : `docs/art/protagonistes.md` (approuvée).
+
 Cible : JRPG rétro 2D vue de dessus, esprit Dragon Quest (16 bits), médiéval Provence 1198.
 Ce document est une **proposition** : à valider/ajuster avant production en masse.
 
