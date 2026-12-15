@@ -27,7 +27,7 @@ Avertissement de fiabilité : tout le dénouement (Aurélien, Rostang, Baralle, 
 2. **Borgne de Gênes et caves** : supprimer (A), conserver reframé (B) ou annexe facultative (C) ?
 3. **Ville Haute et assassinat nocturne** : supprimer (A), fausse piste complète (B), version courte (C) ?
 4. **Révéler Aurélien comme coupable** (spoiler du roman à vérifier) : oui comme dénouement ? Dans quelle mesure Guilhem/joueur peut-il le deviner avant (indices dormants) ?
-5. **Lien Aurélien / Baux** : le roman dit que Roncelin est aux Baux mais qu'Aurélien est coupable de l'enlèvement ; le lien n'est pas établi **[à vérifier]**. Hypothèses d'invention : (a) Aurélien a livré Roncelin aux Baux ; (b) il a monté la fausse piste des Baux ; (c) autre selon le livre.
+5. **Lien Aurélien / Baux : TRANCHÉ par l'utilisateur le 2026-12-15.** Aurélien est complice des Baux (il les renseigne et les finance) ; Rostang des Baux, frère du Sire malade, a mené le raid, enlevé Roncelin et tué Madeleine. Les hypothèses (a), (b), (c) sont caduques. Diverge de la source Wikipédia (Aurélien meurtrier) ; à confronter au livre. Reste à trancher : le **mobile d'Aurélien**. Voir `docs/bible/decisions.md`.
 6. **Statut de Constance** (PNJ quêteuse, tanneuse) : à ajouter à la bible comme PNJ ? Jamais compagnon (hors des sept).
 7. **Rostang, Baralle, Célestin, Ordre du Saint-Esprit** : intégrer (Rostang = boss/mini-boss, Baralle = PNJ) ou omettre ?
 8. **Nombre de chapitres** : 5 + épilogue (A/B), ou 6 (C) ? Si 6, modifier `chapitres.md`.
