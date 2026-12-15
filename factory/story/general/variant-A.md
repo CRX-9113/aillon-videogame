@@ -1,10 +1,12 @@
 ---
-status: proposed
+status: approved
 chapter: general
 variant: A
 ---
 
 # Variante A — « Fidèle au roman » : Marseille, les Baux, Marseille
+
+> **Note du 2026-12-15** : approuvée par l'utilisateur, avec annexes facultatives (Borgne de Gênes, caves des contrebandiers, reprises de la variante C) et épilogue du roman (départ de Guilhem et Locksley pour Toulouse) ; lien Aurélien/Baux à trancher (hypothèses H1-H3 en cours de choix). Le corps du document est inchangé.
 
 Légende : **[roman]** fait du livre (sources : [Wikipédia FR](https://fr.wikipedia.org/wiki/Les_Aventures_de_Guilhem_d'Ussel,_chevalier_troubadour), [blog](https://appuyezsurlatouchelecture.blogspot.com/2013/07/sept-contre-les-baux.html), cf. `factory/lore/general/`) · **[histoire]** · **[adaptation]** choix de jeu · **[invention]** comblement minimal, explicitement étiqueté. « à vérifier » = repose sur une source unique ou non confirmée (surtout toute la section spoilers du lore : Aurélien, Rostang, Baralle, Nedjm = poudre, concours d'archerie).
 
