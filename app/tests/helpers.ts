@@ -1,6 +1,7 @@
 import type { Assets } from '../src/assets';
-import { MockBackend } from '../src/audio/backend';
+import { MockBackend, type DecodedSound } from '../src/audio/backend';
 import { AudioManager } from '../src/audio/manager';
+import { SOUND_IDS } from '../src/audio/sound-ids';
 import { Input } from '../src/core/input';
 import { SceneStack, type Scene } from '../src/core/scene';
 import { newGameAt } from '../src/content';
@@ -13,17 +14,42 @@ import type { StorageLike } from '../src/state/slots';
 /** 15/12/2026 14:32 (heure locale). */
 export const FIXED_NOW = new Date(2026, 11, 15, 14, 32).getTime();
 
+/** Son factice qui porte son id : permet de lire quels sons le backend factice a reçus. */
+interface NamedSound extends DecodedSound {
+  id: string;
+}
+
+const backends = new WeakMap<GameContext, MockBackend>();
+
+/** Gestionnaire audio branché sur un backend factice, avec les 23 sons du contrat (une variante chacun). */
+export function makeAudio(storage?: StorageLike): { audio: AudioManager; backend: MockBackend } {
+  const backend = new MockBackend();
+  const audio = new AudioManager(backend, { storage, random: () => 0.5 });
+  for (const id of SOUND_IDS) {
+    const sound: NamedSound = { duration: 1, id };
+    audio.register(id, { variants: [sound], volume: 1, pitchJitter: 0 });
+  }
+  return { audio, backend };
+}
+
+/** Ids des sons effectivement lancés sur le backend factice du contexte, dans l'ordre. */
+export function heard(ctx: GameContext): string[] {
+  return (backends.get(ctx)?.plays ?? []).map((p) => (p.sound as NamedSound).id);
+}
+
 export function makeContext(storage?: StorageLike): GameContext {
   const stack = new SceneStack();
+  const rig = makeAudio(storage);
   const ctx: GameContext = {
     stack,
     assets: {} as Assets,
-    audio: new AudioManager(new MockBackend(), { storage }),
+    audio: rig.audio,
     storage,
     now: () => FIXED_NOW,
     openGame: (state) => stack.replace(new GameScene(ctx, state)),
     openTitle: () => stack.replace(new TitleScene(ctx)),
   };
+  backends.set(ctx, rig.backend);
   return ctx;
 }
 

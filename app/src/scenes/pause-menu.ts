@@ -148,7 +148,7 @@ export class PauseMenu {
     const entry = this.root.selected;
     if (!input.pressed('confirm') || !entry) return undefined;
     if (!entry.enabled || (entry.id === 'items' && this.deps.state.inventory.length === 0)) this.sfx('error');
-    else this.sfx('menuConfirm');
+    else if (entry.id !== 'sound') this.sfx('menuConfirm');
     switch (entry.id) {
       case 'status':
         this.mode = { kind: 'status' };
@@ -165,6 +165,7 @@ export class PauseMenu {
       case 'sound':
         this.deps.audio.cycleLevel();
         entry.label = soundLabel(this.deps.audio);
+        this.sfx('menuConfirm'); // après le changement : audible au nouveau niveau, muet si « coupé »
         return undefined;
       case 'save':
         if (!entry.enabled) return { kind: 'say', text: MENU_MESSAGES.noStorage };

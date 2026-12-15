@@ -54,6 +54,8 @@ export class MockBackend implements AudioBackend {
   /** Un décodage qui renvoie `undefined` si cette fonction renvoie faux pour les octets donnés. */
   canDecode: (data: ArrayBuffer) => boolean = () => true;
   plays: { sound: DecodedSound; params: PlayParams }[] = [];
+  /** Vrai : chaque voix se termine aussitôt ; faux : le test les termine avec `endAll`. */
+  autoEnd = true;
   private ends: (() => void)[] = [];
 
   unlock(): void {
@@ -65,7 +67,8 @@ export class MockBackend implements AudioBackend {
   }
   play(sound: DecodedSound, params: PlayParams, onEnded: () => void): boolean {
     this.plays.push({ sound, params });
-    this.ends.push(onEnded);
+    if (this.autoEnd) onEnded();
+    else this.ends.push(onEnded);
     return true;
   }
   setMasterVolume(volume: number): void {

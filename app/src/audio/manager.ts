@@ -162,12 +162,18 @@ export class AudioManager {
     const rate = jitteredRate(sound.pitchJitter, this.random());
     this.voices++;
     let ended = false;
-    const started = this.backend.play(variant, { volume, rate, delay: Math.max(options.delay ?? 0, 0) }, () => {
-      if (!ended) {
-        ended = true;
-        this.voices--;
-      }
-    });
+    let started = false;
+    try {
+      started = this.backend.play(variant, { volume, rate, delay: Math.max(options.delay ?? 0, 0) }, () => {
+        if (!ended) {
+          ended = true;
+          this.voices--;
+        }
+      });
+    } catch (error) {
+      if (!ended) this.voices--; // ne jamais garder une voix fantôme
+      throw error;
+    }
     if (!started) {
       ended = true;
       this.voices--;
