@@ -50,3 +50,17 @@ Valide `data/**/*.json` contre `schemas/` (stdlib seule) + références croisée
 - [ ] `/lore ch1` crée une note sourcée dans `factory/lore/ch1/`
 - [ ] `/scenes ch1` affine les scènes sans contredire `docs/bible/chapitres.md`
 - [ ] `/factory ch3` s'arrête après `story` pour validation et met à jour `factory/state.json`
+
+## Sprites (SpriteForge Editor)
+
+Le connecteur MCP `spriteforge-editor` (`.mcp.json`, HTTP, sans compte) fournit un éditeur de pixels
+et de tilesets. Au premier lancement, Claude Code demande d'approuver ce serveur de projet.
+
+Pour les panneaux d'édition dans le terminal (optionnel, plugin à installer toi-même) :
+```text
+/plugin marketplace add OndrejKnizat/spriteforge-editor
+/plugin install spriteforge-editor@spriteforge-editor
+```
+
+Confidentialité : les liens d'édition et les cartes du chat envoient pixels + palette à spriteforge.tech
+(lien non devinable, expire 24 h après la dernière édition). Les panneaux du terminal n'envoient rien.
