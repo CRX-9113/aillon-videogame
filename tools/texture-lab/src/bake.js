@@ -7,18 +7,18 @@ import { tileMaterial, SPRITE_MATERIAL } from './materials.js';
 
 const BASE = {
   up: 'epx', quant: false, texA: 0, texH: 0, paint: 0, smooth: 0, region: 0, chamfer: 0, chamferAmp: 0.4, bevel: 0.5,
-  normalK: 1, relief: 0, cavity: 0, rim: 0, grade: 0, spec: 0, outline: 'keep', outlineTint: 0.5, aa: false, glow: 0,
+  normalK: 1, exposure: 0.99, hs: 0.4, relief: 0, cavity: 0, rim: 0, grade: 0, spec: 0, outline: 'keep', outlineTint: 0.5, aa: false, glow: 0,
   cracks: false, knots: false, variants: 1,
   overlay: null, // { O: échelle du calque d'ombres, ao, shadow, light, tilt }
 };
 
 export const VARIANTS = {
   0: { ...BASE, id: 0, S: 1, label: 'Actuel 16 px', short: 'v0-actuel', raw: true },
-  1: { ...BASE, id: 1, S: 2, label: 'V1 ×2 net', short: 'v1-x2-net', up: 'epx', quant: true, texA: 0.9, relief: 0.4, bevel: 0.45, normalK: 1.4, chamfer: 0.8, chamferAmp: 0.35, cavity: 0.3, rim: 0.2, grade: 0.4, outline: 'tint', outlineTint: 0.3, variants: 1 },
-  2: { ...BASE, id: 2, S: 3, label: 'V2 ×3 ombré lisse', short: 'v2-x3-ombre', up: 'epx', texA: 0.3, texH: 0.4, smooth: 0.7, region: 1, chamfer: 1.2, chamferAmp: 0.5, bevel: 0.7, normalK: 1.6, relief: 0.9, cavity: 0.6, rim: 0.5, grade: 0.9, spec: 0.5, outline: 'tint', outlineTint: 0.55, aa: true, variants: 2, overlay: { O: 1, ao: 0.5, shadow: 0.45 } },
-  3: { ...BASE, id: 3, S: 4, label: 'V3 ×4 peint', short: 'v3-x4-peint', up: 'epx', texA: 1.3, texH: 0.9, paint: 1, smooth: 0.5, region: 0.6, chamfer: 1, chamferAmp: 0.5, bevel: 0.6, normalK: 1.3, relief: 0.75, cavity: 0.5, rim: 0.7, grade: 1.3, spec: 0.6, outline: 'tint', outlineTint: 0.75, aa: true, cracks: true, knots: true, variants: 4, overlay: { O: 2, ao: 0.6, shadow: 0.5, paint: true } },
-  4: { ...BASE, id: 4, S: 2, label: 'V4 ×2 relief cuit', short: 'v4-x2-relief', up: 'epx', texA: 0.15, texH: 2.4, relief: 1.5, chamfer: 1.1, chamferAmp: 0.6, bevel: 0.6, normalK: 2.2, cavity: 0.9, rim: 0.15, spec: 0.3, outline: 'keep', cracks: true, variants: 3, overlay: { O: 2, ao: 0, shadow: 0.4, hard: true } },
-  5: { ...BASE, id: 5, S: 3, label: 'V5 ×3 HD-2D hybride', short: 'v5-x3-hd2d', up: 'epx', texA: 1, texH: 1.1, smooth: 0.35, region: 0.8, chamfer: 1.1, chamferAmp: 0.5, bevel: 0.65, normalK: 1.7, relief: 1, cavity: 0.8, rim: 0.7, grade: 1, spec: 0.8, outline: 'tint', outlineTint: 0.6, aa: true, cracks: true, knots: true, variants: 4, overlay: { O: 2, ao: 0.8, shadow: 0.55, light: true, tilt: true } },
+  1: { ...BASE, id: 1, S: 2, label: 'V1 ×2 net', short: 'v1-x2-net', up: 'epx', hs: 0.3, quant: true, texA: 0.9, relief: 0.4, bevel: 0.45, normalK: 1.4, chamfer: 0.8, chamferAmp: 0.35, cavity: 0.3, rim: 0.2, grade: 0.4, outline: 'tint', outlineTint: 0.3, variants: 1 },
+  2: { ...BASE, id: 2, S: 3, label: 'V2 ×3 ombré lisse', short: 'v2-x3-ombre', up: 'epx', exposure: 0.97, hs: 0.2, texA: 0.3, texH: 0.4, smooth: 0.7, region: 1, chamfer: 0.7, chamferAmp: 0.25, bevel: 0.7, normalK: 1.6, relief: 0.9, cavity: 0.6, rim: 0.5, grade: 0.9, spec: 0.5, outline: 'tint', outlineTint: 0.55, aa: true, variants: 2, overlay: { O: 1, ao: 0.5, shadow: 0.45 } },
+  3: { ...BASE, id: 3, S: 4, label: 'V3 ×4 peint', short: 'v3-x4-peint', up: 'epx', exposure: 0.94, hs: 0.3, texA: 1.3, texH: 0.9, paint: 1, smooth: 0.5, region: 0.6, chamfer: 0.8, chamferAmp: 0.3, bevel: 0.6, normalK: 1.3, relief: 0.75, cavity: 0.5, rim: 0.7, grade: 1.3, spec: 0.6, outline: 'tint', outlineTint: 0.75, aa: true, cracks: true, knots: true, variants: 4, overlay: { O: 2, ao: 0.6, shadow: 0.5, paint: true, patina: 0.9 } },
+  4: { ...BASE, id: 4, S: 2, label: 'V4 ×2 relief cuit', short: 'v4-x2-relief', up: 'epx', hs: 0.4, texA: 0.15, texH: 1.2, relief: 1.0, chamfer: 1.0, chamferAmp: 0.4, bevel: 0.6, normalK: 1.4, cavity: 0.9, rim: 0.15, spec: 0.3, outline: 'keep', cracks: true, variants: 3, overlay: { O: 2, ao: 0, shadow: 0.6, hard: true } },
+  5: { ...BASE, id: 5, S: 3, label: 'V5 ×3 HD-2D hybride', short: 'v5-x3-hd2d', up: 'epx', exposure: 0.94, hs: 0.3, texA: 1, texH: 1.1, smooth: 0.35, region: 0.55, chamfer: 0.8, chamferAmp: 0.3, bevel: 0.65, normalK: 1.7, relief: 1, cavity: 0.8, rim: 0.7, grade: 1, spec: 0.8, outline: 'tint', outlineTint: 0.6, aa: true, cracks: true, knots: true, variants: 4, overlay: { O: 2, ao: 0.8, shadow: 0.55, light: true, tilt: true, patina: 0.7 } },
 };
 
 /** Tuiles pleine case (sol, mur, tapis) vs objets à fond transparent. */
@@ -55,7 +55,7 @@ export function bakeTileAtlas(img, spec, V) {
     const o = {
       S, cfg: V, kind: isFloorLike(name) ? 'floor' : 'object', wrap: WRAP_TILES.has(name), seed,
       matOf: (ch) => tileMaterial(name, ch), orient: name === 'door' ? 'v' : 'h',
-      noRegion: !/^floor_(stone|wood)/.test(name), cracks: V.cracks && v % 2 === 1 && name.startsWith('floor_stone'),
+      noRegion: !/^floor_(stone|wood)/.test(name), despeckle: /^(floor|rug|wall)/.test(name), slab: name.startsWith('floor_stone') ? 8 : 0, plank: wood, cracks: V.cracks && v % 2 === 1 && name.startsWith('floor_stone'),
       knot: V.knots && wood && v > 0 ? [hash2(v, 1, 3) * 16, 1 + 4 * Math.floor(hash2(v, 2, 3) * 4)] : null,
     };
     return bakeCell(rows, spec.palette, o);

@@ -80,9 +80,10 @@ const TEX = {
   none() {}, outline() {},
   stone(c, x, y, T) {
     const A = c.A;
+    const slab = c.slab ? (hash2(Math.floor(c.lx / c.slab), Math.floor(c.ly / c.slab), c.seed + 3) - 0.5) : 0; // chaque dalle a sa propre teinte
     if (c.quant) {
       const n = quantHash(c, 1);
-      T.l = ((n - 0.5) * 0.06 + (n > 0.94 ? 0.04 : 0) - (n < 0.05 ? 0.05 : 0)) * A;
+      T.l = ((n - 0.5) * 0.06 + slab * 0.08 + (n > 0.94 ? 0.04 : 0) - (n < 0.05 ? 0.05 : 0)) * A;
       return;
     }
     const n1 = gN(c, x, y, 3, 3, 2, 1), g = gN(c, x, y, 0.5, 0.5, 1, 2);
@@ -94,13 +95,14 @@ const TEX = {
       if (m > 0.56) { const r = ridge(gN(c, x, y, 4, 4, 2, 6), 0.02); l -= r * 0.4; h -= r * 0.1; }
     }
     if (c.paint) l += ((gN(c, x, y, 2.5, 0.8, 1, 11) + gN(c, x, y, 0.8, 2.5, 1, 12)) * 0.5 - 0.5) * 0.14 * c.paint;
-    T.l = l * A; T.h = h; T.hue = (gN(c, x, y, 6, 6, 1, 13) - 0.5) * 0.10 * c.paint;
+    T.l = (l + slab * 0.22) * A; T.h = h; T.hue = (gN(c, x, y, 6, 6, 1, 13) - 0.5) * 0.10 * c.paint + slab * 0.05;
   },
   wood(c, x, y, T) {
     const A = c.A, v = c.orient === 'v';
+    const pk = c.plank ? hash2(Math.floor((c.lx + 5 * (c.ly >> 2)) / 7), c.ly >> 2, c.seed + 5) - 0.5 : 0; // chaque planche a sa teinte
     if (c.quant) {
       const n = quantHash(c, 2);
-      T.l = ((n - 0.5) * 0.07 + (c.orient === 'v' ? (c.lx & 1 ? 0.01 : -0.01) : (c.ly & 1 ? 0.01 : -0.01))) * A;
+      T.l = ((n - 0.5) * 0.07 + pk * 0.1 + (c.orient === 'v' ? (c.lx & 1 ? 0.01 : -0.01) : (c.ly & 1 ? 0.01 : -0.01))) * A;
       return;
     }
     const ax = v ? 0.5 : 12, ay = v ? 12 : 0.5;
@@ -115,7 +117,7 @@ const TEX = {
       if (d < 1.6) { const r = Math.sin(d * 5.5) * 0.5 + 0.5; l -= (1.6 - d) * 0.18 * (0.5 + r); h -= (1.6 - d) * 0.03; }
     }
     if (c.paint) l += ((gN(c, x, y, v ? 1 : 3, v ? 3 : 1, 1, 23)) - 0.5) * 0.12 * c.paint;
-    T.l = l * A; T.h = h; T.hue = (gN(c, x, y, 5, 5, 1, 24) - 0.5) * 0.10 * c.paint;
+    T.l = (l + pk * 0.2) * A; T.h = h; T.hue = (gN(c, x, y, 5, 5, 1, 24) - 0.5) * 0.10 * c.paint;
   },
   wool(c, x, y, T) {
     const A = c.A;
@@ -128,8 +130,8 @@ const TEX = {
     const weave = ((wx + wy) & 1) ? 1 : -1, twill = (((wx + 2 * wy) % 4) < 2) ? 1 : -1;
     const fuzz = hash2(x, y, c.seed + 31) - 0.5;
     const wear = gN(c, x, y, 5, 5, 2, 32);
-    T.l = (weave * 0.03 + twill * 0.025 + fuzz * 0.06 + (wear - 0.5) * 0.12 + (c.paint ? (gN(c, x, y, 2, 0.9, 1, 33) - 0.5) * 0.12 * c.paint : 0)) * A;
-    T.h = weave * 0.018 + twill * 0.012 + fuzz * 0.02;
+    T.l = (weave * 0.012 + twill * 0.01 + fuzz * 0.06 + (wear - 0.5) * 0.12 + (c.paint ? (gN(c, x, y, 2, 0.9, 1, 33) - 0.5) * 0.12 * c.paint : 0)) * A;
+    T.h = weave * 0.008 + twill * 0.005 + fuzz * 0.02;
     T.hue = (wear - 0.5) * 0.08 * c.paint;
   },
   plaster(c, x, y, T) {
@@ -149,7 +151,7 @@ const TEX = {
     const A = c.A;
     if (c.quant) { const n = quantHash(c, 6); T.l = (n - 0.5) * 0.05 * A; return; }
     const fold = c.drape ? gN(c, x, y, 2.5, 8, 2, 61) : gN(c, x, y, 4, 4, 2, 61);
-    const wv = (((Math.floor(x / (c.S * 0.5)) + Math.floor(y / (c.S * 0.5))) & 1) ? 1 : -1) * 0.02;
+    const wv = (((Math.floor(x / (c.S * 0.5)) + Math.floor(y / (c.S * 0.5))) & 1) ? 1 : -1) * 0.006;
     const fz = hash2(x, y, c.seed + 62) - 0.5;
     T.l = ((fold - 0.5) * 0.2 + wv + fz * 0.05 + (c.paint ? (gN(c, x, y, 1.5, 0.8, 1, 63) - 0.5) * 0.12 * c.paint : 0)) * A;
     T.h = (fold - 0.5) * 0.12 + wv * 0.5;

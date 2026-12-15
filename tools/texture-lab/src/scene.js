@@ -1,7 +1,7 @@
 // Composition de la salle (même règles que app/src/render/world-renderer.ts : calques `feuille:tuile+feuille:tuile`,
 // PNJ et héros triés par ordonnée) + calques de lumière cuits (AO, ombres portées, bloom, tilt-shift) pour V2-V5.
 import { VARIANT_TILES } from './bake.js';
-import { hash2 } from './noise.js';
+import { hash2, fbm } from './noise.js';
 
 export const LOGICAL_W = 320, LOGICAL_H = 240, TILE = 16;
 const LAYER_RE = /^[a-z_]+:[a-z_0-9]+(\+[a-z_]+:[a-z_0-9]+)*$/;
@@ -151,18 +151,25 @@ export class Scene {
   bakeShadows(ov) {
     const O = ov.O, { W, H, walls, objs } = this.occupancy(O);
     const shift = (a, dx, dy) => { const o = new Float32Array(a.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const sx = x - dx, sy = y - dy; if (sx >= 0 && sy >= 0 && sx < W && sy < H) o[y * W + x] = a[sy * W + sx]; } return o; };
-    const wShadow = boxBlurPlane(shift(walls, Math.round(2.4 * O), Math.round(3.2 * O)), W, H, Math.max(1, Math.round(1.1 * O)));
-    const oShadow = boxBlurPlane(shift(objs, Math.round(1.6 * O), Math.round(2.2 * O)), W, H, Math.max(1, Math.round(0.9 * O)));
+    const bl2 = (a, r) => boxBlurPlane(boxBlurPlane(a, W, H, r), W, H, r);
+    const hard = ov.hard ? 0.5 : 1; // V4 : ombres plus nettes
+    const wShadow = bl2(shift(walls, Math.round(3.4 * O), Math.round(4.4 * O)), Math.max(1, Math.round(1.5 * O * hard)));
+    const oShadow = bl2(shift(objs, Math.round(2 * O), Math.round(3 * O)), Math.max(1, Math.round(1.1 * O * hard)));
     const any = new Float32Array(W * H);
     for (let i = 0; i < any.length; i++) any[i] = Math.max(walls[i], objs[i]);
-    const ao = ov.ao ? boxBlurPlane(any, W, H, Math.max(1, Math.round(2.6 * O))) : null;
+    const ao = ov.ao ? bl2(any, Math.max(1, Math.round(2.2 * O))) : null;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const ctx = c.getContext('2d'), img = ctx.createImageData(W, H);
-    const col = ov.paint ? [58, 30, 62] : [26, 18, 44];
+    const col = ov.paint ? [58, 30, 62] : ov.patina ? [38, 28, 40] : [26, 18, 44];
     for (let i = 0; i < W * H; i++) {
-      let s = Math.max(wShadow[i] * 1.0, oShadow[i] * 0.85) * ov.shadow;
+      let s = Math.max(wShadow[i] * 1.0, oShadow[i] * 0.9) * ov.shadow * 1.35;
       if (ov.hard) s = s * s * (3 - 2 * Math.min(1, s / ov.shadow * 1.4)) * 0.9;
-      let a = 1 - (1 - Math.min(0.85, s)) * (1 - (ao ? ao[i] * ov.ao * 0.45 : 0));
+      let a = 1 - (1 - Math.min(0.85, s)) * (1 - (ao ? ao[i] * ov.ao * 0.8 : 0));
+      if (ov.patina) { // patine : taches basses fréquences cuites une fois, cassent la répétition des tuiles
+        const x = i % W, y = (i / W) | 0, n = fbm(x, y, 34 * O, 3, 5);
+        const p = Math.max(0, n - 0.42) * ov.patina;
+        a = 1 - (1 - a) * (1 - p);
+      }
       a *= 1 - any[i] * 0.97; // pas d'ombre sur l'occulteur lui-même (il a son propre ombrage cuit)
       img.data[i * 4] = col[0]; img.data[i * 4 + 1] = col[1]; img.data[i * 4 + 2] = col[2]; img.data[i * 4 + 3] = Math.max(0, a) * 255;
     }
@@ -184,11 +191,11 @@ export class Scene {
     for (let y = 0; y < Hl; y++) for (let x = 0; x < Wl; x++) {
       const i = y * Wl + x, v = y / Hl, ux = (x / Wl - 0.5) * 2, uy = (v - 0.5) * 2;
       const dist = Math.abs(v - 0.58);
-      const tilt = Math.min(1, Math.max(0, (dist - 0.30) / 0.14)); // bande nette au centre, flou aux bords
+      const tilt = Math.min(1, Math.max(0, (dist - 0.36) / 0.14)); // bande nette au centre, flou aux bords
       const vig = Math.min(1, Math.max(0, (Math.hypot(ux * 0.9, uy) - 0.55) / 0.75)) * 0.55;
       const k = 1 - vig * 0.7;
       px[i * 4] = R[i] * k; px[i * 4 + 1] = G[i] * k; px[i * 4 + 2] = B[i] * k * 1.0;
-      px[i * 4 + 3] = 255 * (1 - (1 - tilt * 0.92) * (1 - vig * 0.8));
+      px[i * 4 + 3] = 255 * (1 - (1 - tilt * 0.85) * (1 - vig * 0.8));
     }
     tctx.putImageData(id, 0, 0);
     return tmp;
@@ -203,8 +210,8 @@ export class Scene {
     const mctx = m.getContext('2d'); this.drawTiles(mctx);
     ctx.drawImage(m, 0, 0, Wl, Hl);
     const id = ctx.getImageData(0, 0, Wl, Hl), px = id.data;
-    const bright = [0, 1, 2].map((k) => { const a = new Float32Array(Wl * Hl); for (let i = 0; i < a.length; i++) { const l = (0.3 * px[i * 4] + 0.59 * px[i * 4 + 1] + 0.11 * px[i * 4 + 2]); a[i] = Math.max(0, l - 175) * (px[i * 4 + k] / Math.max(1, l)) * 2.2; } return boxBlurPlane(boxBlurPlane(a, Wl, Hl, 3), Wl, Hl, 3); });
-    const lights = [ { x: 4.5 * 16, y: 3 * 16, r: 80, c: [255, 140, 60], k: 0.30 }, { x: 12.5 * 16, y: 3 * 16, r: 52, c: [255, 190, 110], k: 0.20 } ];
+    const bright = [0, 1, 2].map((k) => { const a = new Float32Array(Wl * Hl); for (let i = 0; i < a.length; i++) { const l = (0.3 * px[i * 4] + 0.59 * px[i * 4 + 1] + 0.11 * px[i * 4 + 2]); a[i] = Math.max(0, l - 222) * (px[i * 4 + k] / Math.max(1, l)) * 3; } return boxBlurPlane(boxBlurPlane(a, Wl, Hl, 3), Wl, Hl, 3); });
+    const lights = [ { x: 4.5 * 16, y: 3 * 16, r: 80, c: [255, 140, 60], k: 0.20 }, { x: 12.5 * 16, y: 3 * 16, r: 50, c: [255, 190, 110], k: 0.13 } ];
     for (let y = 0; y < Hl; y++) for (let x = 0; x < Wl; x++) {
       const i = y * Wl + x, lx = (x + 0.5) / Wl * LOGICAL_W, ly = (y + 0.5) / Hl * LOGICAL_H;
       let r = bright[0][i], g = bright[1][i], b = bright[2][i];

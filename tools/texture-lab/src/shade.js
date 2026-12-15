@@ -33,15 +33,31 @@ function boxBlur(a, W, H, r, wrap, ids) {
   return out;
 }
 
+/** Remplace chaque pixel isolé (≤1 voisin identique en 4-connexité) par la lettre majoritaire de ses 8 voisins. */
+function despeckle(src) {
+  const { w, h, g } = src, out = g.slice(), at = (x, y) => g[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const c = g[y * w + x];
+    if (c === 46 || c === 111) continue;
+    let same = 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (at(x + dx, y + dy) === c) same++;
+    if (same > 1) continue;
+    const votes = new Map();
+    for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) { if (!j && !k) continue; const n = at(x + k, y + j); if (n !== 46 && n !== 111 && n !== c) votes.set(n, (votes.get(n) ?? 0) + 1); }
+    let best = c, bn = 0; for (const [n, v] of votes) if (v > bn) { best = n; bn = v; }
+    out[y * w + x] = best;
+  }
+  return { w, h, g: out };
+}
+
 /** Longueur de la série de clés identiques qui précède chaque pixel dans le sens (dx,dy). */
-function runLen(key, W, H, dx, dy, wrap) {
+function runLen(key, W, H, dx, dy, wrap, open) {
   const run = new Uint16Array(W * H);
   const passes = wrap ? 2 : 1;
   const xs = dx > 0 ? [...Array(W).keys()] : dx < 0 ? [...Array(W).keys()].reverse() : [...Array(W).keys()];
   const ys = dy > 0 ? [...Array(H).keys()] : dy < 0 ? [...Array(H).keys()].reverse() : [...Array(H).keys()];
   for (let p = 0; p < passes; p++) for (const y of ys) for (const x of xs) {
     let px = x - dx, py = y - dy;
-    if (wrap) { px = (px + W) % W; py = (py + H) % H; } else if (px < 0 || py < 0 || px >= W || py >= H) { run[y * W + x] = 0; continue; }
+    if (wrap) { px = (px + W) % W; py = (py + H) % H; } else if (px < 0 || py < 0 || px >= W || py >= H) { run[y * W + x] = open ? 900 : 0; continue; }
     const i = y * W + x, j = py * W + px;
     run[i] = key[i] === key[j] ? Math.min(run[j] + 1, 60000) : 0;
   }
@@ -56,6 +72,8 @@ export function bakeCell(rows, palette, o) {
   const { S, cfg } = o;
   const src = gridFromStrings(rows);
   const grid = upscale(src, S, cfg.up, o.wrap);
+  const gridH = o.despeckle ? upscale(despeckle(src), S, cfg.up, o.wrap) : grid; // grille « de relief » : sans pixels isolés (grain)
+  const gh = gridH.g;
   const W = grid.w, H = grid.h, N = W * H, gg = grid.g;
   const rgb = Object.fromEntries(Object.entries(palette).map(([k, v]) => [k.charCodeAt(0), hex(v)]));
   const mat = new Uint8Array(N), key = new Uint16Array(N);
@@ -72,27 +90,31 @@ export function bakeCell(rows, palette, o) {
     mat[i] = m; alphaBin[i] = 1;
     const c = rgb[gg[i]];
     alb[i * 3] = c[0]; alb[i * 3 + 1] = c[1]; alb[i * 3 + 2] = c[2];
-    const lum = (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255;
+    const ch2 = rgb[gh[i]] ?? c;
+    const lum = (0.3 * ch2[0] + 0.59 * ch2[1] + 0.11 * ch2[2]) / 255;
     if (m === MAT_ID.outline) { isOutline[i] = 1; h0[i] = 0.04; }
-    else h0[i] = 0.25 + 0.6 * clamp((lum - 0.12) / 0.8, 0, 1);
+    else h0[i] = 0.25 + cfg.hs * 0.6 * clamp((lum - 0.12) / 0.8, 0, 1);
     const P = MAT_PROPS[MATERIALS_NAME[m]];
     emis[i] = P.emissive ?? 0;
-    key[i] = (P.region === 'letter' ? gg[i] : 0) + 256 * m;
+    const rl = MATERIALS_NAME[m] === 'wood' && (gh[i] === 120) ? 119 : gh[i]; // bois : les veines 'x' font partie de la planche, seul 'y' (joint) la sépare
+    key[i] = (P.region === 'letter' ? rl : 0) + 256 * m;
+    if (MATERIALS_NAME[m] === 'wood' && gh[i] === 121) h0[i] -= 0.10;
     if (m === MAT_ID.outline) key[i] = 65535;
   }
 
   // 2. régions : distance au bord, position relative dans la zone (ombrage régional + chanfrein)
-  const up = runLen(key, W, H, 0, 1, o.wrap), dn = runLen(key, W, H, 0, -1, o.wrap);
-  const lf = runLen(key, W, H, 1, 0, o.wrap), rt = runLen(key, W, H, -1, 0, o.wrap);
+  const open = o.kind === 'floor'; // bords de tuile « ouverts » : la tuile voisine prolonge la zone
+  const up = runLen(key, W, H, 0, 1, o.wrap, open), dn = runLen(key, W, H, 0, -1, o.wrap, open);
+  const lf = runLen(key, W, H, 1, 0, o.wrap, open), rt = runLen(key, W, H, -1, 0, o.wrap, open);
   const gradMul = new Float32Array(N).fill(1);
   const cham = cfg.chamfer * S;
   for (let i = 0; i < N; i++) {
     if (!alphaBin[i] || isOutline[i]) continue;
     const e = Math.min(up[i], dn[i], lf[i], rt[i]);
-    if (cham > 0) h0[i] += cfg.chamferAmp * (smoothstep((e + 0.5) / cham) - 1);
+    if (cham > 0) h0[i] += cfg.chamferAmp * (mat[i] === MAT_ID.wood ? 0.3 : 1) * (smoothstep((e + 0.5) / cham) - 1);
     if (cfg.region > 0 && !o.noRegion) {
       const tv = (up[i] + 0.5) / (up[i] + dn[i] + 1), th = (lf[i] + 0.5) / (lf[i] + rt[i] + 1);
-      const reg = ((0.5 - tv) * 0.34 + (0.5 - th) * 0.22) * cfg.region;
+      const reg = ((0.5 - tv) * 0.2 + (0.5 - th) * 0.14) * cfg.region;
       // le centre d'une zone reste neutre, les bords haut-gauche s'éclairent, bas-droite s'assombrissent
       gradMul[i] = 1 + reg;
     }
@@ -100,7 +122,7 @@ export function bakeCell(rows, palette, o) {
 
   // 3. textures : albédo, relief, teinte
   const T = { l: 0, h: 0, hue: 0 };
-  const cx = { S, W, H, seed: o.seed, A: cfg.texA, quant: cfg.quant, paint: cfg.paint, orient: o.orient, drape: o.drape, knot: o.knot, cracks: o.cracks, ch: '', lx: 0, ly: 0 };
+  const cx = { slab: o.slab, plank: o.plank, S, W, H, seed: o.seed, A: cfg.texA, quant: cfg.quant, paint: cfg.paint, orient: o.orient, drape: o.drape, knot: o.knot, cracks: o.cracks, ch: '', lx: 0, ly: 0 };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x;
     if (!alphaBin[i] || isOutline[i]) continue;
@@ -161,7 +183,7 @@ export function bakeCell(rows, palette, o) {
       const sp = P.spec * cfg.spec * Math.pow(hd, P.pow * 2.2) * 255;
       r += sp; g += sp * 0.96; b += sp * 0.85;
     }
-    rgba[i * 4] = r; rgba[i * 4 + 1] = g; rgba[i * 4 + 2] = b; rgba[i * 4 + 3] = 255;
+    rgba[i * 4] = r * cfg.exposure; rgba[i * 4 + 1] = g * cfg.exposure; rgba[i * 4 + 2] = b * cfg.exposure; rgba[i * 4 + 3] = 255;
   }
 
   // 6. contours : teintés par la couleur voisine (au lieu d'un noir uniforme)
