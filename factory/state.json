@@ -17,48 +17,48 @@
     "ch1": {
       "title": "L'Ombre sur le Port",
       "steps": {
-        "lore": "todo",
-        "story": "canon",
-        "scenes": "canon",
+        "lore": "proposed",
+        "story": "approved",
+        "scenes": "proposed",
         "rpg": "todo",
         "level": "todo"
       }
     },
     "ch2": {
-      "title": "Les Bas-Fonds de la Ville Basse",
+      "title": "Sept contre les Baux",
       "steps": {
-        "lore": "todo",
-        "story": "canon",
-        "scenes": "canon",
+        "lore": "proposed",
+        "story": "approved",
+        "scenes": "proposed",
         "rpg": "todo",
         "level": "todo"
       }
     },
     "ch3": {
-      "title": "Le Jeu des Pouvoirs",
+      "title": "Sur les routes de Provence",
       "steps": {
-        "lore": "todo",
-        "story": "todo",
+        "lore": "proposed",
+        "story": "approved",
         "scenes": "todo",
         "rpg": "todo",
         "level": "todo"
       }
     },
     "ch4": {
-      "title": "Sur les Routes de Provence",
+      "title": "Le Château des Baux",
       "steps": {
-        "lore": "todo",
-        "story": "todo",
+        "lore": "proposed",
+        "story": "approved",
         "scenes": "todo",
         "rpg": "todo",
         "level": "todo"
       }
     },
     "ch5": {
-      "title": "La Délivrance du Vicomte",
+      "title": "La Vérité de Marseille",
       "steps": {
-        "lore": "todo",
-        "story": "todo",
+        "lore": "proposed",
+        "story": "approved",
         "scenes": "todo",
         "rpg": "todo",
         "level": "todo"
@@ -67,8 +67,8 @@
     "epilogue": {
       "title": "Le Chant du Troubadour",
       "steps": {
-        "lore": "todo",
-        "story": "todo",
+        "lore": "proposed",
+        "story": "approved",
         "scenes": "todo",
         "rpg": "todo",
         "level": "todo"
