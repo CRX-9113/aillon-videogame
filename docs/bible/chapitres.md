@@ -1,13 +1,86 @@
 ---
 status: canon
-source: docs/source/dossier-scenario.pdf (§5, §6, §7)
+source: docs/source/dossier-scenario.pdf (§5, §6, §7), révisé le 2026-12-15 selon factory/story/general/variant-A.md (approuvée) ; voir docs/bible/decisions.md
 ---
 
 # Découpage scénaristique & scènes
 
-Cinq chapitres et un épilogue : recrutement, enquête urbaine, exploration extérieure, donjons.
+Cinq chapitres et un épilogue, structure en miroir **Marseille, les Baux, Marseille** (variante A, « fidèle au roman »). Légende : **[roman]** fait du livre · **[adaptation]** choix du jeu · **[invention]** comblement minimal déjà posé dans la variante A · « à vérifier » : source unique, à confronter au livre (tout le dénouement repose sur une source faible : voir `docs/bible/decisions.md` et `factory/lore/general/`). Le dossier d'origine est conservé plus bas (« Historique »).
 
-## Vue globale (§5)
+## Vue globale
+
+| Chapitre | Résumé de l'intrigue et progression |
+|---|---|
+| **Ch. 1 : L'Ombre sur le Port** | Arrivée de Guilhem à Marseille (envoyé par le comte de Toulouse [roman]). Attaque de la maison de rendez-vous du vicomte : cadavres, dont Madeleine, et Roncelin introuvable [roman]. Recrutement d'Hugues de Fer et d'Averroès, combat tutoriel, indices (étoffe aux armes des Baux « trop évidente »). Constance, sœur de Madeleine, demande justice [roman]. |
+| **Ch. 2 : Sept contre les Baux** | Réunion des sept. Recrutement de Robert de Locksley, de Bartoloméo et Anna Maria (qui révèlent que Roncelin est prisonnier de Hugues des Baux [roman]) et de Nedjm Arslan, bateleur pris pour un sorcier. Mini-donjon des Tanneries. Guilhem affirme avoir vu Rostang des Baux enlever Roncelin [roman, à vérifier]. Plan d'infiltration à identités multiples. *Annexe facultative : caves des contrebandiers et Borgne de Gênes.* |
+| **Ch. 3 : Sur les routes de Provence** | Carte du monde, combats aléatoires, auberge (rumeurs sur la maladie de Hugues des Baux [roman]), camp d'écorcheurs, village-étape, vue sur le rocher des Baux. Détail du voyage absent du roman : entièrement [adaptation]. |
+| **Ch. 4 : Le Château des Baux** | Grand donjon en équipes séparées [adaptation] : médecin (Averroès, Locksley, Nedjm), saltimbanques, Guilhem déguisé [roman]. Concours d'archerie, capture d'Hugues de Fer puis de Bartoloméo, incendie à la poudre noire (« feu persan ») de Nedjm et Averroès, libération de Roncelin par Guilhem [roman, à vérifier]. |
+| **Ch. 5 : La Vérité de Marseille** | Retour à Marseille. Le récit de Roncelin contredit l'enlèvement par les Baux. Enquête dans les Tanneries : Aurélien, syndic des tanneurs, est démasqué comme coupable du meurtre de Madeleine et de l'enlèvement [roman, à vérifier]. Boss en deux phases [adaptation], cas de conscience de Guilhem, Aurélien est pendu [roman]. Lien Aurélien / Baux et mobile : à trancher (hypothèses H1-H3 en cours de choix). |
+| **Épilogue : Le Chant du Troubadour** | Taverne : chant de Guilhem, adieux. **Guilhem et Locksley partent pour Toulouse** [roman, à vérifier] ; clin d'œil à la suite *Paris, 1199* [roman]. Le « retour triomphal » du dossier d'origine est abandonné. |
+
+## Chapitre 1 — L'Ombre sur le Port (Tutoriel & Rassemblement)
+1. **L'arrivée du Troubadour** [conservé canon] : quais du Vieux-Port, exploration libre, PNJ (marchand génois, vieux pêcheur, garde du port). Guilhem est envoyé par le comte de Toulouse [roman] (simple mention).
+2. **Le Viguier et le Médecin de Damas** [conservé canon, modifié] : Hugues de Fer retrouve Averroès ; un garde annonce l'attaque de la maison de rendez-vous du vicomte, des cadavres, Roncelin introuvable [roman]. Recrutement : Hugues, Averroès.
+3. **Embuscade dans la ruelle** [conservé canon] : deux *Coupe-jarrets du port* ; combat tutoriel (épée, *Chant de vielle*, *Onguent d'Ibn Rushd*).
+4. **La maison de rendez-vous** [adaptation, petite carte] : inspection ; cadavres, dont Madeleine, une étoffe aux armes des Baux serrée dans sa main, jugée « trop évidente » [roman]. Indices du Carnet : *Étoffe des Baux* ; *Fiole de somnifère* (jusquiame et opium, [invention] conservée du dossier d'origine) ; *Ambition des Consuls* (dossier d'origine).
+5. **Constance et le serment** : Hugues annonce la mort de Madeleine à sa sœur Constance, tanneuse [roman] ; elle demande de retrouver les meurtriers [roman]. Indices : *Madeleine, tanneuse*, *Piste de la Ville Basse* (docker). Bourse du Viguier (100 deniers), sauvegarde, ouverture de la Ville Basse.
+
+Les dialogues du chapitre 1 ci-dessous (§7) sont inchangés ; `scene-designer` les adaptera à l'attaque de la maison de plaisir.
+
+## Chapitre 2 — Sept contre les Baux (Recrutement & Tanneries)
+1. **Le Marché et les Tavernes** [conservé canon] : équipement, repos, taverne *Le Sanglier Borgne* ; les habitués parlent du bateleur et des saltimbanques.
+2. **Locksley** [roman, ordre modifié vs dossier] : dépouillé par son écuyer à Marseille [roman], il aide Guilhem contre des ruffians depuis les toits ; Guilhem le présente à Hugues et Constance [roman]. Recrutement : Locksley. Indice : *Témoin : l'écuyer félon*.
+3. **Les Saltimbanques Romains** [conservé canon, motifs [roman]] : Bartoloméo et Anna Maria sauvés de trois *Ruffians des bas-fonds* ; ils disent que Roncelin est prisonnier de Hugues des Baux [roman]. Ils sont en réalité espions d'Innocent III [roman, à vérifier] : le jeu laisse planer le doute. Recrutement : Bartoloméo, Anna Maria.
+4. **Le Bateleur persan** [roman, lieu à vérifier] : Nedjm Arslan, pris pour un sorcier, menacé du bûcher par l'autorité religieuse, est arraché à la foule sur une place publique. Recrutement : Nedjm ; il évoque son « arme secrète » sans la montrer (nature : poudre noire d'après le roman, à vérifier).
+5. **Les Tanneries** [adaptation] : mini-donjon, hommes de main à repousser, atelier familial fouillé (premier passage, réutilisé en ch5). Indice dormant : *Odeur de tan et d'alun* [invention].
+6. **Le conseil de guerre** : Guilhem affirme avoir vu Rostang des Baux enlever Roncelin [roman, à vérifier : fausse piste ?]. Plan d'infiltration à identités multiples. Aurélien, syndic des tanneurs, aide Constance et fournit un guide [invention] ; son lien avec le château des Baux : à trancher (hypothèses H1-H3 en cours de choix).
+
+**Annexe facultative (hors trame principale) : Les caves des contrebandiers** [invention, canon d'origine conservé ; placement repris de la variante C] : placée après les beats 2.1 à 2.4 (recrutements), comme « 2a » de la variante C. Donjon à deux niveaux relié au port, combats aléatoires, coffres (Épée longue, Arc renforcé) et énigme d'accès (clé du contremaître ou levier actionné par Anna Maria). Mini-boss facultatif : **Le Borgne de Gênes** et deux mercenaires, payés par un intermédiaire inconnu. Indice facultatif : *Sceau de corporation* (variante C). Aucune conséquence sur la trame principale ; le Parchemin scellé du dossier d'origine n'est plus un élément de trame.
+
+## Chapitre 3 — Sur les routes de Provence
+Tout le chapitre est [adaptation] (le roman ne détaille pas le trajet) ; les écorcheurs sont attestés dans le roman, rôle exact non trouvé.
+1. **Sortie des remparts** : ouverture de la carte du monde, combats aléatoires.
+2. **Auberge de grand chemin** : rumeurs sur les Baux, maladie de Hugues des Baux [roman], attribution des rôles (médecin, saltimbanques, serviteurs).
+3. **Camp d'écorcheurs** : mini-donjon facultatif mais conseillé, montée de niveau ; première démonstration de la poudre noire de Nedjm hors combat (ouvrir une palissade) ; indice *Insigne des Baux sur un écorcheur* [invention].
+4. **Village-étape** : équipement, déguisements.
+5. **Pied des Baux** : vue sur le rocher ; Hugues de Fer s'engage à suivre « en retrait » [roman].
+
+## Chapitre 4 — Le Château des Baux (équipes séparées)
+Remplace le « bastion fortifié » du dossier d'origine. Le joueur bascule d'une équipe à l'autre [adaptation].
+1. **Entrée** : l'équipe du médecin et les saltimbanques sont admis sans peine [roman].
+2. **Hugues des Baux malade** : consultation par Averroès ; rencontre de Baralle, son épouse [roman, à vérifier].
+3. **Spectacle des saltimbanques** [adaptation] : mini-jeu, repérage des geôles.
+4. **Concours d'archerie** de Locksley contre un proche de Hugues des Baux [roman, issue à vérifier] : mini-jeu puis duel tour par tour.
+5. **Capture d'Hugues de Fer** [roman] : Hugues des Baux l'accuse d'avoir « volé » la vicomté à Baralle. Hugues quitte le groupe (verrou de scénario).
+6. **Bartoloméo capturé** [roman] ; Guilhem explore seul les étages et les geôles.
+7. **Incendie** [roman] : Nedjm et Averroès sabotent à la poudre noire, énigme de dosage / mèche avec minuteur [adaptation] ; libération d'Hugues et Bartoloméo.
+8. **Libération de Roncelin** [roman] : mini-boss, Rostang des Baux ou capitaine du château ([adaptation], rôle de Rostang à vérifier).
+9. **Fuite collective** : Hugues réintègre l'équipe.
+
+## Chapitre 5 — La Vérité de Marseille
+1. **Retour** : Roncelin sain et sauf mais évasif ; consuls et évêque exigent des comptes [roman, rôle détaillé non trouvé].
+2. **Récit de Roncelin** : il dément ou nuance l'enlèvement par Rostang [roman] ; synthèse du Carnet.
+3. **Recoupement** : tan et alun de la chambre de Madeleine, sceau de corporation, rôle d'Aurélien [roman, à vérifier] ; indices dormants posés dès ch1-2 [invention].
+4. **Confrontation dans les Tanneries** : Aurélien avoue ses plans [roman, à vérifier] ; boss en deux phases (Aurélien, puis ses hommes de la corporation) [adaptation]. Constance en PNJ. Lien avec les Baux et mobile : à trancher (hypothèses H1-H3 en cours de choix).
+5. **Cas de conscience** de Guilhem lié à son passé violent [roman] (choix sans effet sur la fin) ; Aurélien est pendu [roman].
+
+## Épilogue — Le Chant du Troubadour
+Taverne et quais : chant de Guilhem à la vielle, adieux. Guilhem et Locksley partent pour Toulouse [roman, à vérifier]. Devenir des autres compagnons (Nedjm, saltimbanques, Averroès, Hugues) : à vérifier / à définir par `story`.
+
+## Recrutements des sept compagnons
+| Compagnon | Moment |
+|---|---|
+| Guilhem d'Ussel | Départ |
+| Hugues de Fer | Ch1 ; quitte l'équipe pendant la capture (ch4, beats 5-8), revient au beat 9 |
+| Averroès | Ch1 |
+| Robert de Locksley | Ch2 (beat 2) |
+| Bartoloméo et Anna Maria | Ch2 (beat 3) |
+| Nedjm Arslan | Ch2 (beat 4) [adaptation, moment non trouvé dans le roman] |
+
+## Historique : dossier d'origine
+Contenu du dossier `docs/source/dossier-scenario.pdf` (§5 et §6), conservé tel quel, **remplacé** par la structure ci-dessus. Ne rien en tirer sans vérifier la section « Vue globale » ci-dessus.
+
+### Vue globale d'origine (§5)
 
 | Chapitre | Résumé de l'intrigue et progression |
 |---|---|
@@ -18,14 +91,14 @@ Cinq chapitres et un épilogue : recrutement, enquête urbaine, exploration ext�
 | **Ch. 5 : La Délivrance du Vicomte** | Assaut du bastion fortifié à travers plusieurs étages d'énigmes et de gardes. Révélation du véritable instigateur, combat de boss final en deux phases et libération de Roncelin. |
 | **Épilogue : Le Chant du Troubadour** | Retour triomphal à Marseille. L'équilibre de la cité est préservé. Guilhem célèbre la victoire à la vielle en taverne avec ses compagnons, ouvrant la voie à d'autres aventures. |
 
-## Chapitre 1 — L'Ombre sur le Port (Tutoriel & Rassemblement) (§6)
+### Chapitre 1 d'origine (§6)
 1. **L'arrivée du Troubadour** : Guilhem débarque sur les quais du Vieux-Port. Exploration libre et discussion avec les PNJ (marchand génois, vieux pêcheur, garde du port) pour situer le contexte politique.
 2. **Le Viguier et le Médecin de Damas** : à l'Hôtel du Viguier, Hugues de Fer retrouve son ami Averroès. Un garde annonce l'enlèvement de Roncelin. Guilhem accepte d'enquêter ; Hugues et Averroès rejoignent l'équipe.
 3. **Embuscade dans la ruelle** : deux *Coupe-jarrets du port* barrent la route. Combat tutoriel : attaque à l'épée, *Chant de vielle* de Guilhem, *Onguent d'Ibn Rushd* d'Averroès.
 4. **L'enquête de terrain** : inspection de la cour où le vicomte a été enlevé. Trois indices dans le Carnet : *Fiole de somnifère* (jusquiame et opium), *Piste de la Ville Basse* (témoignage du docker), *Ambition des Consuls*.
 5. **Le serment des compagnons** : conseil nocturne chez Hugues. Remise de la *Bourse du Viguier* (100 deniers), sauvegarde de fin de chapitre et ouverture de la Ville Basse.
 
-## Chapitre 2 — Les Bas-Fonds de la Ville Basse (Recrutement & Premier Donjon) (§6)
+### Chapitre 2 d'origine (§6)
 1. **Le Marché et les Tavernes** : achats d'équipement et repos à l'auberge. Les habitués de la taverne *Le Sanglier Borgne* orientent la troupe vers les saltimbanques romains.
 2. **Les Saltimbanques Romains** : sur la place, le groupe sauve **Bartoloméo et Anna Maria** de trois *Ruffians des bas-fonds*. Le duo rejoint l'équipe et révèle la cachette des ravisseurs près du port.
 3. **L'Archer d'Angleterre** : aux abords des entrepôts, **Robert de Locksley** neutralise des guetteurs depuis les toits et rejoint la troupe. Équipe complète de six compagnons (gestion éventuelle d'une réserve si le moteur limite à quatre combattants actifs).
