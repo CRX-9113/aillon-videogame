@@ -33,6 +33,11 @@ export class Input {
   private heldOrder: Direction[] = [];
   private pressedNow = new Set<Action>();
 
+  /** Touche reconnue par le jeu ? (le navigateur ne doit alors pas la traiter : défilement, etc.) */
+  handles(key: string): boolean {
+    return key in KEY_ACTIONS;
+  }
+
   keyDown(key: string, repeat = false): void {
     const action = KEY_ACTIONS[key];
     if (!action || repeat || this.keys.has(key)) return;

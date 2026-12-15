@@ -1,0 +1,42 @@
+import type { Assets } from '../assets';
+import { SCREEN_H, SCREEN_W, TILE } from '../core/constants';
+import { cameraOffset } from '../world/camera';
+import { pixelPosition, type Walker } from '../world/movement';
+import type { World } from '../world/world';
+import { drawSprite, drawTile, spriteFrame } from './sprites';
+
+const HERO_SPRITE = 'guilhem_d_ussel';
+
+/** Dessine la carte (tuiles puis personnages triés par ordonnée) avec la caméra centrée sur le héros. */
+export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: World, hero: Walker): void {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+
+  const { px, py } = pixelPosition(hero);
+  const { cx, cy } = cameraOffset(px, py, world.level.width, world.level.height);
+  ctx.save();
+  ctx.translate(-cx, -cy);
+
+  const x0 = Math.max(0, Math.floor(cx / TILE));
+  const y0 = Math.max(0, Math.floor(cy / TILE));
+  const x1 = Math.min(world.level.width - 1, Math.floor((cx + SCREEN_W - 1) / TILE));
+  const y1 = Math.min(world.level.height - 1, Math.floor((cy + SCREEN_H - 1) / TILE));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      for (const layer of world.layersAt(x, y)) {
+        const sheet = assets.sheets[layer.sheet];
+        if (sheet) drawTile(ctx, sheet, layer.index, x * TILE, y * TILE);
+      }
+    }
+  }
+
+  const actors = [
+    ...world.npcs.map((n) => ({ sprite: n.sprite, frame: spriteFrame(n.facing, 0), x: n.x * TILE, y: n.y * TILE })),
+    { sprite: HERO_SPRITE, frame: spriteFrame(hero.facing, hero.moving ? hero.walkFrame : 0), x: px, y: py },
+  ].sort((a, b) => a.y - b.y);
+  for (const actor of actors) {
+    const sheet = assets.sprites[actor.sprite];
+    if (sheet) drawSprite(ctx, sheet, actor.frame, actor.x, actor.y);
+  }
+  ctx.restore();
+}

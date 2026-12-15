@@ -35,3 +35,14 @@ export function startLoop(update: () => void, render: () => void): void {
   };
   requestAnimationFrame(frame);
 }
+
+/**
+ * Variante pilotée par `setInterval` pour les captures d'écran en Chrome headless : avec
+ * `--virtual-time-budget`, `requestAnimationFrame` n'avance presque pas alors que les timers si.
+ */
+export function startTimerLoop(update: () => void, render: () => void): void {
+  setInterval(() => {
+    update();
+    render();
+  }, STEP_MS);
+}

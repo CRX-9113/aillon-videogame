@@ -1,0 +1,56 @@
+import { loadAssets } from './assets';
+import { SCREEN_H, SCREEN_W } from './core/constants';
+import { Input } from './core/input';
+import { startLoop, startTimerLoop } from './core/loop';
+import { create2dContext, fitCanvas } from './core/renderer';
+import { KeyScript } from './core/script';
+import { SceneStack } from './core/scene';
+import { LEVELS, newGameAt } from './content';
+import { GameScene } from './scenes/game-scene';
+import { TitleScene } from './scenes/title-scene';
+import { browserStorage } from './state/save';
+import type { GameContext } from './scenes/context';
+
+async function main(): Promise<void> {
+  const canvas = document.getElementById('game');
+  if (!(canvas instanceof HTMLCanvasElement)) throw new Error('Canvas #game introuvable');
+  canvas.width = SCREEN_W;
+  canvas.height = SCREEN_H;
+  const ctx2d = create2dContext(canvas);
+  fitCanvas(canvas);
+  window.addEventListener('resize', () => fitCanvas(canvas));
+
+  const input = new Input();
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (input.handles(e.key)) e.preventDefault();
+    input.keyDown(e.key, e.repeat);
+  });
+  window.addEventListener('keyup', (e) => input.keyUp(e.key));
+  window.addEventListener('blur', () => input.releaseAll());
+
+  const stack = new SceneStack();
+  const game: GameContext = { stack, assets: await loadAssets(), storage: browserStorage() };
+
+  // `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
+  // `?keys=ArrowRight:16,Enter` rejoue des touches (voir core/script.ts).
+  const params = new URLSearchParams(window.location.search);
+  const autostart = `sandbox_${params.get('autostart') ?? ''}`;
+  stack.push(LEVELS.has(autostart) ? new GameScene(game, newGameAt(autostart)) : new TitleScene(game));
+  const script = params.has('keys') ? new KeyScript(params.get('keys') ?? '') : undefined;
+
+  // Avec `?keys=` (captures headless), boucle à timer : rAF n'avance pas en temps virtuel.
+  (script ? startTimerLoop : startLoop)(
+    () => {
+      script?.update(input);
+      stack.update(input);
+      input.endTick();
+    },
+    () => stack.render(ctx2d),
+  );
+}
+
+main().catch((error: unknown) => {
+  document.body.textContent = `Erreur au démarrage : ${error instanceof Error ? error.message : String(error)}`;
+  document.body.style.color = '#fff';
+});

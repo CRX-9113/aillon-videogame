@@ -1,4 +1,5 @@
-import { parseLevel, type Level } from './world/level';
+import { newGameState, type GameState } from './state/game-state';
+import { inLevel, parseLevel, type Level } from './world/level';
 import { TILE_INDEX } from './world/tilesets';
 
 export interface ItemDef {
@@ -31,4 +32,16 @@ export function getItem(id: string): ItemDef {
   const item = ITEMS.get(id);
   if (!item) throw new Error(`Objet inconnu : ${id}`);
   return item;
+}
+
+/** Position utilisable (carte connue, dans les bornes, case non solide) : sert à valider une sauvegarde. */
+export function isValidPosition(mapId: string, x: number, y: number): boolean {
+  const level = LEVELS.get(mapId);
+  return !!level && inLevel(level, x, y) && level.cells[y]?.[x]?.solid === false;
+}
+
+/** Nouvelle partie : Guilhem au point de spawn de la carte. */
+export function newGameAt(mapId: string): GameState {
+  const { spawn } = getLevel(mapId);
+  return newGameState(mapId, spawn.x, spawn.y);
 }
