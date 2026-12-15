@@ -46,8 +46,11 @@ cd app && npm install && npm run dev   # http://localhost:5173/
 npm test                               # tests Vitest ; npm run build pour un build statique
 ```
 Écran d'accueil, puis une sandbox (Hôtel du Viguier, Abbaye Saint-Victor) où l'on joue Guilhem d'Ussel :
-déplacement case par case, dialogues, menu de commandes, coffres, porte à clé, escaliers, sauvegarde locale.
-Touches, architecture et limites : `app/README.md`.
+déplacement case par case, dialogues, action contextuelle (A : parler, ouvrir un coffre, ouvrir la porte avec la clé),
+menu (Échap / M / X : Statut, Objets, Commandes, Sauvegarder, Charger, Quitter), escaliers, sauvegarde manuelle sur
+3 emplacements (pas d'autosauvegarde, stockage local du navigateur). Touches : Flèches/ZQSD/WASD pour bouger,
+Entrée/Espace/E = A, Échap/Retour/X = B ; la page « Commandes » (accueil et menu) les rappelle.
+Architecture, sauvegarde et limites : `app/README.md`.
 
 ## Validation des données
 ```bash
