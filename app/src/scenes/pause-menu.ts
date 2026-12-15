@@ -1,17 +1,19 @@
 import type { Input } from '../core/input';
 import { getItem } from '../content';
 import type { GameState } from '../state/game-state';
+import { HelpViewer, drawHelp } from '../ui/help';
 import { Menu, type MenuItem } from '../ui/menu';
 import { COLORS, drawText, textWidth } from '../ui/text';
 import { drawWindow } from '../ui/window';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
 import { MESSAGES, useItem } from '../world/interactions';
 
-export type MenuId = 'status' | 'items';
+export type MenuId = 'status' | 'items' | 'help';
 
 const ENTRIES: readonly { id: MenuId; label: string }[] = [
   { id: 'status', label: 'Statut' },
   { id: 'items', label: 'Objets' },
+  { id: 'help', label: 'Commandes' },
 ];
 
 /** Ce que le menu demande à la scène : se fermer, ou afficher un message dans la boîte de dialogue. */
@@ -20,7 +22,8 @@ export type PauseOutcome = { kind: 'close' } | { kind: 'say'; text: string };
 type Mode =
   | { kind: 'root' }
   | { kind: 'status' }
-  | { kind: 'items'; menu: Menu<string> };
+  | { kind: 'items'; menu: Menu<string> }
+  | { kind: 'help'; viewer: HelpViewer };
 
 const SUB_X = 112;
 
@@ -52,6 +55,9 @@ export class PauseMenu {
         return undefined;
       case 'items':
         return this.updateItems(input, mode.menu);
+      case 'help':
+        if (mode.viewer.update(input) === 'close') this.mode = { kind: 'root' };
+        return undefined;
     }
   }
 
@@ -71,6 +77,9 @@ export class PauseMenu {
         this.mode = { kind: 'items', menu: new Menu(items) };
         return undefined;
       }
+      case 'help':
+        this.mode = { kind: 'help', viewer: new HelpViewer() };
+        return undefined;
     }
   }
 
@@ -85,8 +94,9 @@ export class PauseMenu {
   }
 
   render(c: CanvasRenderingContext2D): void {
-    this.drawRoot(c);
     const mode = this.mode;
+    if (mode.kind === 'help') return drawHelp(c, mode.viewer);
+    this.drawRoot(c);
     if (mode.kind === 'status') this.drawStatus(c);
     else if (mode.kind === 'items') this.drawItems(c, mode.menu);
   }
