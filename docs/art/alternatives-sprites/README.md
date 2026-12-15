@@ -57,8 +57,8 @@ Budget d'une image à 60 Hz : 16,7 ms. VRAM = largeur × hauteur × 4 octets, at
 
 Lecture honnête : tous tiennent largement dans 16,7 ms et dans quelques Mo de VRAM. Le coût vient moins du nombre de `drawImage` (≈ 317 dans tous les cas,
 comme le moteur actuel) que des **calques plein écran mis à l'échelle avec lissage** (V2, V3, V5) et de la composition additive (V5) : en logiciel,
-V5 coûte 16 fois V0. Le mode « niveau pré-cuit » (une texture pour le décor statique) supprime presque tout le coût de dessin mais multiplie la VRAM
-par 5 à 10 et ne vaut que si les cartes sont découpées en blocs ; en GPU, les écarts se resserrent et la mesure est dominée par le bruit
+V5 coûte 16 fois V0. Le mode « niveau pré-cuit » (une texture pour le décor statique) supprime presque tout le coût de dessin mais ajoute une texture de décor de 5 à 10 fois l'atlas de tuiles
+(0,3 à 4,7 Mo par salle de 20×15 tuiles) et ne vaut que si les cartes sont découpées en blocs ; en GPU, les écarts se resserrent et la mesure est dominée par le bruit
 (V5 pré-cuit est même plus lent que V5 atlas, ce que je ne sais pas expliquer : probable surcoût de la lecture de pixel sur une grande texture). Aucune de ces
 mesures n'a été prise sur un appareil cible (mobile, Switch) : **inconnu**.
 
