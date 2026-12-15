@@ -1,0 +1,75 @@
+{
+  "id": "sandbox_abbaye",
+  "name": "Abbaye Saint-Victor (sandbox)",
+  "chapter": "ch1",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "A": "interieurs:wall_abbey|solid",
+    "r": "interieurs:arcade|solid|text=Une arcade de pierre, sombre et fraîche.",
+    "o": "interieurs:floor_abbey",
+    "O": "interieurs:floor_stone_b",
+    "p": "interieurs:floor_abbey+interieurs:cloister_pillar|solid|text=Un pilier massif. La pierre est froide sous la main.",
+    "L": "interieurs:floor_abbey+interieurs:altar|solid|text=L'autel de Saint-Victor. Une odeur d'encens flotte encore.",
+    "l": "interieurs:floor_abbey+interieurs:candelabra|solid|text=Les cierges brûlent pour le vicomte Roncelin.",
+    "P": "interieurs:floor_abbey+interieurs:pew|solid|text=Un banc poli par des siècles de prières.",
+    "n": "interieurs:floor_abbey+interieurs:fountain|solid|text=L'eau de la fontaine est claire et fraîche.",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "C": "interieurs:floor_abbey+interieurs:chest|solid|chest",
+    "S": "interieurs:floor_abbey+interieurs:stairs|stairs",
+    "@": "spawn|interieurs:rug_left"
+  },
+  "floors": [
+    {
+      "name": "Nef",
+      "tiles": [
+        "TTTTTTTTTTTTTTTTTTTTTTTT",
+        "AAArAAArAAArrAAArAAArAAA",
+        "AooooooooooooooooooooooA",
+        "AooooooooloLoolooooooCoA",
+        "AooopoooooooooooooopoooA",
+        "AooooOoooooooooooooooooA",
+        "AooooooooooooooooOoooooA",
+        "Aooopoooooo^^oooooopoooA",
+        "Aoooooooooo<>ooooooooooA",
+        "AoooooooPPP<>PPPooooOooA",
+        "Aooopoooooo<>oooooopoooA",
+        "AoooooooPPP<>PPPoooooooA",
+        "Aoooooooooo<>oooooOooooA",
+        "AooopoOoooo<>oooooopnooA",
+        "Aoooooooooo@>ooooooooooA",
+        "AoooooooOoo<>ooooooooooA",
+        "AoooooooooovvooooooooooA",
+        "TTTTTTTTTTTSTTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "averroes",
+          "at": [13, 5],
+          "sprite": "averroes",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Je suis Ibn Rushd, que les vôtres nomment Averroès.\nLes moines m'ont laissé examiner la retraite du vicomte. Cette abbaye sent l'encens… et autre chose.\nPrenez ces herbes, chevalier : elles pourraient vous servir."
+        }
+      ],
+      "chests": [
+        {
+          "at": [21, 3],
+          "item": "potion_d_herbes"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "sandbox_hotel",
+      "at": [11, 17],
+      "arrive": [9, 13],
+      "facing": "up",
+      "kind": "stairs"
+    }
+  ]
+}
