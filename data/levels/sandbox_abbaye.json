@@ -5,7 +5,7 @@
   "kind": "interior",
   "legend": {
     "T": "interieurs:wall_top|solid",
-    "A": "interieurs:wall_abbey|solid",
+    "A": "interieurs:wall_face|solid",
     "r": "interieurs:arcade|solid|text=Une arcade de pierre, sombre et fraîche.",
     "o": "interieurs:floor_abbey",
     "O": "interieurs:floor_stone_b",
