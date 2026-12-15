@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Item",
+  "type": "object",
+  "required": ["id", "name", "kind", "effect"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string"},
+    "kind": {"type": "string", "enum": ["weapon", "armor", "consumable", "key", "quest"]},
+    "price": {"type": ["integer", "null"]},
+    "effect": {"type": "string"}
+  }
+}

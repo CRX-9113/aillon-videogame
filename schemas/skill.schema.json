@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill",
+  "type": "object",
+  "required": ["id", "name", "owner", "kind", "target", "effect"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string"},
+    "owner": {"type": "string", "description": "id du personnage"},
+    "kind": {"type": "string", "enum": ["attack", "buff", "debuff", "heal", "cure", "steal", "utility"]},
+    "target": {"type": "string", "enum": ["self", "ally", "party", "enemy", "all_enemies"]},
+    "mp_cost": {"type": ["integer", "null"]},
+    "effect": {"type": "string"},
+    "learned_at": {"type": ["string", "null"]}
+  }
+}

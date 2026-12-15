@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene",
+  "type": "object",
+  "required": ["id", "chapter", "title", "location", "objective"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^(ch[1-5]|epilogue)_s[0-9]+$"},
+    "chapter": {"type": "string", "pattern": "^(ch[1-5]|epilogue)$"},
+    "title": {"type": "string"},
+    "location": {"type": "string"},
+    "party": {"type": "array", "items": {"type": "string"}},
+    "objective": {"type": "string"},
+    "npcs": {"type": "array", "items": {"type": "string"}},
+    "combat": {"type": "array", "items": {"type": "string"}},
+    "clues": {"type": "array", "items": {"type": "string"}},
+    "rewards": {"type": "array", "items": {"type": "string"}},
+    "next": {"type": ["string", "null"]}
+  }
+}
