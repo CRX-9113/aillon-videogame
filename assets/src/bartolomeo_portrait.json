@@ -1,0 +1,50 @@
+{
+ "id": "bartolomeo_portrait",
+ "kind": "sprite",
+ "palette": {
+  "k": "#2a1f2d",
+  "o": "#d9722b",
+  "O": "#a24d17",
+  "g": "#2f6b4a",
+  "c": "#d8c9a3",
+  "h": "#3a2a2a",
+  "s": "#d9a57a",
+  "S": "#b17c58"
+ },
+ "frames": [
+  [
+   ".......................kccck....",
+   ".....................kkoccck....",
+   "...................kkooookk.....",
+   "................kkkooooook......",
+   ".............kkkooooooook.......",
+   "...........kkooooooooook........",
+   ".........kkooooooooooook........",
+   "........koooooooooooooook.......",
+   "........kOoooooooooooooOk.......",
+   "........kOOOOOOOOOOOOOhOk.......",
+   "........khhshshsshhhhhhhk.......",
+   "........khhhhhsssssssshhk.......",
+   "........khhssssssssssshhk.......",
+   ".......ksssccksssscckSSSSk......",
+   ".......ksssccksssscckSSSSk......",
+   ".......ksssssssssssSSSSSSk......",
+   "........kssSssssSsSSSSSSk.......",
+   ".........ksksssSSSSSSkSk........",
+   "..........ksskkkkkkkSSk.........",
+   "...........ksscccccSSk..........",
+   "............kssOOOSSk...........",
+   "..........kkkkSSSSSkkkk.........",
+   "........kkccccSSSSScccck........",
+   ".......kgocccccccccccccgk.......",
+   "......koooocococococOcOOOk......",
+   ".....koggooggooggooggOOggOk.....",
+   "....kggggggggggggggggggggggk....",
+   "....kooggooggooggooggOOggOOk....",
+   "....kooooooooooooooOOOOOOOOk....",
+   "....kooggooggooggooggOOggOOk....",
+   "....kggggggggggggggggggggggk....",
+   "....kooggooggooggooggOOggOOk...."
+  ]
+ ]
+}
