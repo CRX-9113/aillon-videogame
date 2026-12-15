@@ -49,12 +49,12 @@
    "atlas": {
     "draws": 317,
     "submitMs": 0.20000004768371582,
-    "flushMs": 2
+    "flushMs": 2.0999999046325684
    },
    "baked": {
     "draws": 3,
     "submitMs": 0,
-    "flushMs": 1.3000000715255737
+    "flushMs": 1.399999976158142
    },
    "st": {
     "rows": [
@@ -91,12 +91,12 @@
    "atlas": {
     "draws": 318,
     "submitMs": 0.30000007152557373,
-    "flushMs": 2.8000000715255737
+    "flushMs": 3
    },
    "baked": {
     "draws": 3,
     "submitMs": 0,
-    "flushMs": 2
+    "flushMs": 2.100000023841858
    },
    "st": {
     "rows": [
@@ -139,13 +139,13 @@
   "3": {
    "atlas": {
     "draws": 318,
-    "submitMs": 0.5,
-    "flushMs": 3.899999976158142
+    "submitMs": 0.5999999046325684,
+    "flushMs": 5.600000023841858
    },
    "baked": {
     "draws": 3,
     "submitMs": 0,
-    "flushMs": 2.8000000715255737
+    "flushMs": 2.9000000953674316
    },
    "st": {
     "rows": [
@@ -189,12 +189,12 @@
    "atlas": {
     "draws": 318,
     "submitMs": 0.2999999523162842,
-    "flushMs": 2
+    "flushMs": 2.399999976158142
    },
    "baked": {
     "draws": 3,
     "submitMs": 0,
-    "flushMs": 1.3000000715255737
+    "flushMs": 1.5
    },
    "st": {
     "rows": [
@@ -221,16 +221,16 @@
      },
      {
       "name": "calque ao",
-      "w": 640,
-      "h": 480,
-      "vram": 1228800,
-      "png": 15757
+      "w": 320,
+      "h": 240,
+      "vram": 307200,
+      "png": 7111
      }
     ],
-    "totalVram": 1527808,
-    "totalPng": 143493,
+    "totalVram": 606208,
+    "totalPng": 134847,
     "bakedMapVram": 1228800,
-    "bakedMapPng": 365161,
+    "bakedMapPng": 371146,
     "tile": 32
    }
   },
@@ -238,12 +238,12 @@
    "atlas": {
     "draws": 320,
     "submitMs": 0.30000007152557373,
-    "flushMs": 2.899999976158142
+    "flushMs": 2.9000000953674316
    },
    "baked": {
     "draws": 4,
     "submitMs": 0,
-    "flushMs": 5.100000023841858
+    "flushMs": 5.399999976158142
    },
    "st": {
     "rows": [

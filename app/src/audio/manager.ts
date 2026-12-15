@@ -1,0 +1,141 @@
+import { MAX_VOICES, type AudioBackend, type DecodedSound } from './backend';
+import type { SoundId } from './sound-ids';
+
+/** Un son prêt à jouer : variantes décodées + réglages du manifeste. */
+export interface LoadedSound {
+  variants: readonly DecodedSound[];
+  volume: number;
+  pitchJitter: number;
+}
+
+export interface PlayOptions {
+  /** Multiplicateur de volume (0..1) appliqué en plus de celui du manifeste. */
+  volume?: number;
+  /** Délai avant le début, en secondes (enchaîner deux sons sans minuterie). */
+  delay?: number;
+}
+
+export interface AudioManagerOptions {
+  /** Tirage dans [0, 1[ : injecté pour des tests déterministes. */
+  random?: () => number;
+  /** Horloge en ms (limitation de fréquence). */
+  now?: () => number;
+  maxVoices?: number;
+  /** Intervalle minimum entre deux lectures d'un même son, en ms. */
+  minIntervalMs?: Partial<Record<SoundId, number>>;
+}
+
+/** Sons qui peuvent être déclenchés en rafale (pivoter contre un mur avec la touche maintenue). */
+export const DEFAULT_MIN_INTERVALS: Partial<Record<SoundId, number>> = { bump: 350 };
+
+/**
+ * Choisit une variante parmi `count` sans jamais renvoyer deux fois de suite la même (si `count` > 1).
+ * `last` = variante précédente, `r` = tirage dans [0, 1[.
+ */
+export function pickVariant(count: number, last: number | undefined, r: number): number {
+  if (count <= 1) return 0;
+  if (last === undefined || last < 0 || last >= count) return Math.min(Math.floor(r * count), count - 1);
+  const index = Math.min(Math.floor(r * (count - 1)), count - 2);
+  return index >= last ? index + 1 : index;
+}
+
+/** Vitesse de lecture aléatoire : 1 ± `jitter` (0,05 = ± 5 %). */
+export function jitteredRate(jitter: number, r: number): number {
+  return 1 + (r * 2 - 1) * jitter;
+}
+
+/**
+ * Moteur d'effets sonores : ne connaît que `AudioBackend`. `play` ne lève jamais et ne fait rien
+ * (silence) si le son est inconnu, muet, trop fréquent ou si trop de voix jouent déjà.
+ */
+export class AudioManager {
+  private readonly sounds = new Map<string, LoadedSound>();
+  private readonly lastVariant = new Map<string, number>();
+  private readonly lastPlayed = new Map<string, number>();
+  private readonly random: () => number;
+  private readonly now: () => number;
+  private readonly maxVoices: number;
+  private readonly minIntervals: Partial<Record<SoundId, number>>;
+  private voices = 0;
+  private volume = 1;
+  private muted = false;
+
+  constructor(
+    private readonly backend: AudioBackend,
+    options: AudioManagerOptions = {},
+  ) {
+    this.random = options.random ?? Math.random;
+    this.now = options.now ?? Date.now;
+    this.maxVoices = options.maxVoices ?? MAX_VOICES;
+    this.minIntervals = options.minIntervalMs ?? DEFAULT_MIN_INTERVALS;
+  }
+
+  register(id: string, sound: LoadedSound): void {
+    if (sound.variants.length > 0) this.sounds.set(id, sound);
+  }
+
+  has(id: string): boolean {
+    return this.sounds.has(id);
+  }
+
+  /** Nombre de sons (ids) prêts à jouer. */
+  get soundCount(): number {
+    return this.sounds.size;
+  }
+
+  get activeVoices(): number {
+    return this.voices;
+  }
+
+  /** À appeler au premier geste de l'utilisateur. */
+  unlock(): void {
+    this.backend.unlock();
+  }
+
+  /** Volume maître (0..1) et coupure ; ne lève jamais. */
+  configure(settings: { volume: number; muted: boolean }): void {
+    this.volume = Math.min(Math.max(Number.isFinite(settings.volume) ? settings.volume : 1, 0), 1);
+    this.muted = settings.muted;
+    this.backend.setMasterVolume(this.muted ? 0 : this.volume);
+  }
+
+  play(id: SoundId, options: PlayOptions = {}): void {
+    try {
+      this.playUnsafe(id, options);
+    } catch (error) {
+      console.warn(`[audio] lecture de « ${id} » impossible :`, error);
+    }
+  }
+
+  private playUnsafe(id: SoundId, options: PlayOptions): void {
+    const sound = this.sounds.get(id);
+    if (!sound || this.muted || this.volume === 0) return;
+    if (this.voices >= this.maxVoices) return;
+    const interval = this.minIntervals[id];
+    const t = this.now();
+    if (interval !== undefined) {
+      const last = this.lastPlayed.get(id);
+      if (last !== undefined && t - last < interval) return;
+    }
+    const index = pickVariant(sound.variants.length, this.lastVariant.get(id), this.random());
+    const variant = sound.variants[index];
+    if (!variant) return;
+    const volume = Math.min(Math.max(sound.volume * (options.volume ?? 1), 0), 1);
+    const rate = jitteredRate(sound.pitchJitter, this.random());
+    this.voices++;
+    let ended = false;
+    const started = this.backend.play(variant, { volume, rate, delay: Math.max(options.delay ?? 0, 0) }, () => {
+      if (!ended) {
+        ended = true;
+        this.voices--;
+      }
+    });
+    if (!started) {
+      ended = true;
+      this.voices--;
+      return;
+    }
+    this.lastVariant.set(id, index);
+    this.lastPlayed.set(id, t);
+  }
+}
