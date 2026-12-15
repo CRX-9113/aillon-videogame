@@ -1,6 +1,7 @@
 'use strict';
 const { app, BrowserWindow, Menu, protocol, session } = require('electron');
 const fs = require('node:fs/promises');
+const nodeFs = require('node:fs');
 const path = require('node:path');
 
 const SCHEME = 'app';
@@ -141,6 +142,55 @@ function lockNavigation(contents) {
   contents.on('will-attach-webview', block);
 }
 
+// Modes de vérification, activés uniquement par ces options de ligne de commande :
+//   --screenshot <fichier.png>  capture la fenêtre après rendu puis quitte (code 0)
+//   --selftest                  vérifie localStorage/isolation, affiche un JSON puis quitte
+function cliValue(flag) {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 ? process.argv[i + 1] || null : null;
+}
+const SCREENSHOT_FILE = cliValue('--screenshot');
+const SELFTEST = process.argv.includes('--selftest');
+const TEST_MODE = Boolean(SCREENSHOT_FILE) || SELFTEST;
+const SETTLE_MS = 2500;
+
+const SELFTEST_SCRIPT = `(async () => {
+  const key = 'desktop-selftest-launches';
+  const previous = Number(localStorage.getItem(key) || '0');
+  localStorage.setItem(key, String(previous + 1));
+  const missing = await fetch('/assets/__absent__.png').then((r) => r.status).catch(() => -1);
+  return {
+    origin: location.origin,
+    launchesBefore: previous,
+    launchesNow: Number(localStorage.getItem(key)),
+    nodeExposed: typeof require !== 'undefined' || typeof process !== 'undefined',
+    missingAssetStatus: missing,
+    canvasCount: document.querySelectorAll('canvas').length,
+    gameSaveKeys: Object.keys(localStorage).filter((k) => k !== key),
+  };
+})()`;
+
+async function runTestMode(win) {
+  try {
+    await new Promise((r) => setTimeout(r, SETTLE_MS));
+    if (SELFTEST) {
+      const report = await win.webContents.executeJavaScript(SELFTEST_SCRIPT);
+      process.stdout.write(`SELFTEST ${JSON.stringify(report)}\n`);
+    }
+    if (SCREENSHOT_FILE) {
+      const image = await win.webContents.capturePage();
+      const out = path.resolve(SCREENSHOT_FILE);
+      nodeFs.writeFileSync(out, image.toPNG());
+      const { width, height } = image.getSize();
+      process.stdout.write(`SCREENSHOT ${out} ${width}x${height}\n`);
+    }
+    app.exit(0);
+  } catch (err) {
+    process.stderr.write(`Test mode failed: ${err && err.stack ? err.stack : err}\n`);
+    app.exit(1);
+  }
+}
+
 let mainWindow = null;
 
 function createWindow() {
@@ -175,6 +225,13 @@ function createWindow() {
   win.webContents.on('did-finish-load', () => win.webContents.setZoomFactor(1));
   lockNavigation(win.webContents);
   win.loadURL(`${ORIGIN}/index.html`);
+  if (TEST_MODE) {
+    win.webContents.once('did-finish-load', () => runTestMode(win));
+    win.webContents.once('did-fail-load', (_e, code, desc) => {
+      process.stderr.write(`Load failed: ${code} ${desc}\n`);
+      app.exit(1);
+    });
+  }
   return win;
 }
 
