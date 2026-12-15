@@ -14,6 +14,8 @@ Chaque entrée est une décision explicite de l'utilisateur. Les faits du roman 
 | 2026-12 (antérieur) | Nedjm Arslan ajouté comme septième compagnon | Déjà validé et présent dans `personnages.md`. Moment de recrutement : ch2 (place publique) [adaptation]. |
 | 2026-12-15 | **Variante A « fidèle au roman » retenue** | 5 chapitres + épilogue : Marseille, Baux, Marseille. Voir `factory/story/general/variant-A.md` (`approved`). `chapitres.md`, `lieux.md`, `antagonistes.md`, `personnages.md` alignés. Les scènes de ch1-ch2 du dossier d'origine sont à refaire (`scenes` repasse en `proposed`). |
 | 2026-12-15 | **Borgne de Gênes et caves des contrebandiers : conservés, FACULTATIFS** | Annexes optionnelles hors trame principale, placement repris de la variante C (annexe de ch2, après le recrutement des compagnons, chapitre sans impact sur la trame). Ils restent [invention] du dossier d'origine (non attestés dans le roman). Récompenses du canon (Épée longue, Arc renforcé) conservées. |
+| 2026-12-15 | **Sort de Rostang** | Rostang meurt à la fin du ch4 (décision utilisateur). |
+| 2026-12-15 | **Ambiance sonore** | Chaque scène note son ambiance sonore (musique, sons d'ambiance, effets) ; rien n'est produit pour l'instant. |
 | 2026-12-15 | **Pitch aligné** | Le pitch reflète la variante A : disparition après le meurtre de Madeleine, sept compagnons, piste des Baux, vérité à Marseille. |
 | 2026-12-15 | **Mobile d'Aurélien** | **TRANCHÉ** : ambition des métiers dans la commune [adaptation], parmi les options de `factory/lore/general/mobile-aurelien.md`. |
 | 2026-12-15 | **Épilogue du roman** | Guilhem et Locksley partent pour Toulouse [roman, à vérifier]. Le « retour triomphal » du dossier est abandonné. |
