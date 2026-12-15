@@ -35,4 +35,4 @@ L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factor
 - Chaque agent lit `CLAUDE.md` et la bible avant d'agir.
 - Un agent ne modifie que sa zone de sortie ; l'orchestrateur seul met à jour `state.json`.
 - Les trous / contradictions sont listés dans une section « Points ouverts » de chaque livrable.
-- Les chapitres 1-2 ont déjà leurs scènes dans la bible (`canon`) : `scene-designer` les affine (détail), ne les réécrit pas.
+- Les scènes des chapitres 1-2 du dossier d'origine sont conservées dans `docs/bible/chapitres.md` (section « Historique ») mais la variante A approuvée les remanie : `scene-designer` les refond d'après `factory/story/general/variant-A.md` (statut `proposed`, à valider).
