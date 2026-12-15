@@ -37,7 +37,7 @@ export const MAP_START = 'sandbox_hotel';
 export const SANDBOX_HERO: Readonly<Hero> = {
   name: "Guilhem d'Ussel",
   level: 1,
-  hp: 18,
+  hp: 12,
   maxHp: 30,
   mp: 6,
   maxMp: 6,

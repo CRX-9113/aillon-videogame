@@ -28,7 +28,7 @@ describe('inventaire', () => {
   it('healHero plafonne aux PV max', () => {
     const { state } = setup();
     expect(state.hero.hp).toBeLessThan(state.hero.maxHp);
-    expect(healHero(state, 999)).toBe(state.hero.maxHp - 18);
+    expect(healHero(state, 999)).toBe(state.hero.maxHp - 12);
     expect(state.hero.hp).toBe(state.hero.maxHp);
   });
 });
@@ -114,7 +114,7 @@ describe('Objets', () => {
     const { state } = setup();
     addItem(state, 'potion_d_herbes');
     const msg = useItem(state, 'potion_d_herbes', getItem);
-    expect(state.hero.hp).toBe(18 + 15);
+    expect(state.hero.hp).toBe(12 + 15);
     expect(msg).toMatch(/15 PV/);
     expect(countItem(state, 'potion_d_herbes')).toBe(0);
   });
