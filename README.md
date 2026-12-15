@@ -3,8 +3,8 @@
 Usine agentique de conception pour un JRPG rétro (style Dragon Quest) inspiré du roman
 *Marseille, 1198* de Jean d'Aillon (aventures de Guilhem d'Ussel).
 
-Le repo ne contient pas (encore) de code de jeu : il produit les documents et données de design
-(lore, scénario, scènes, mécaniques RPG, niveaux) via une équipe d'agents Claude Code.
+Le repo produit les documents et données de design (lore, scénario, scènes, mécaniques RPG, niveaux)
+via une équipe d'agents Claude Code, plus une **v0 jouable** dans `app/` (voir « Lancer le jeu » ci-dessous).
 
 Source de vérité : `docs/source/dossier-scenario.pdf`, dérivée dans `docs/bible/`.
 
@@ -39,6 +39,15 @@ Les sous-agents ne pouvant pas en lancer d'autres, l'orchestrateur tourne dans l
 (`/factory`) ou comme agent principal : `claude --agent orchestrator`.
 
 Les livrables sont produits en `status: proposed` ; vous les passez à `approved`.
+
+## Lancer le jeu (v0)
+```bash
+cd app && npm install && npm run dev   # http://localhost:5173/
+npm test                               # tests Vitest ; npm run build pour un build statique
+```
+Écran d'accueil, puis une sandbox (Hôtel du Viguier, Abbaye Saint-Victor) où l'on joue Guilhem d'Ussel :
+déplacement case par case, dialogues, menu de commandes, coffres, porte à clé, escaliers, sauvegarde locale.
+Touches, architecture et limites : `app/README.md`.
 
 ## Validation des données
 ```bash
