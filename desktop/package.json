@@ -9,10 +9,80 @@
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "start": "electron .",
-    "dist:mac": "npm run build:web && electron-builder --mac --arm64 --publish never"
+    "dist:mac": "npm run build:web && electron-builder --mac --arm64 --publish never",
+    "dist:win": "npm run build:web && electron-builder --win --x64 --publish never",
+    "dist:linux": "npm run build:web && electron-builder --linux --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "fr.marseille1198.jeu",
+    "productName": "Marseille, 1198",
+    "artifactName": "Marseille-1198-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "web/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.role-playing-games",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "sign": false
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Game",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
