@@ -7,3 +7,9 @@ Le repo ne contient pas (encore) de code de jeu : il produit les documents et do
 (lore, scénario, scènes, mécaniques RPG, niveaux) via une équipe d'agents Claude Code.
 
 Source de vérité : `docs/source/dossier-scenario.pdf`.
+
+## Validation des données
+```bash
+python3 -I scripts/validate.py
+```
+Valide `data/**/*.json` contre `schemas/` (stdlib seule) + références croisées.
