@@ -55,7 +55,7 @@ app/
     core/              loop (pas fixe 60 Hz), keys (table des touches), input (clavier -> actions), scene (pile), renderer (échelle entière), script (touches rejouées)
     ui/                font-data (police 5×7 en données), text, window, dialogue (pagination + machine à états), menu, help (page Commandes), hint (indice contextuel), confirm (Oui/Non), slot-picker (3 emplacements)
     world/             level (parse de carte), world (collisions dynamiques), movement, camera, interactions (règles pures), tilesets
-    state/             game-state (héros, inventaire, coffres/portes ouverts), save (localStorage, versionnée)
+    state/             game-state (héros, inventaire, coffres/portes ouverts, temps de jeu), slots (3 emplacements localStorage, versionnés, slots illisibles, migration v0)
     render/            sprites, world-renderer
     scenes/            title-scene (accueil : lancer, charger, commandes), game-scene (exploration + menu + dialogue + fondu), pause-menu (menu du jeu : statut, objets, aide, sauvegarde, chargement, quitter), context (services : pile, assets, stockage, horloge, openGame/openTitle)
   tests/               Vitest : boucle, entrées, police, dialogue, menu, cartes, mouvement, caméra, interactions, emplacements, menus et confirmations
