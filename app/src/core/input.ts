@@ -69,12 +69,6 @@ export class Input {
     return this.heldOrder[this.heldOrder.length - 1] ?? null;
   }
 
-  /** Direction pressée ce tick (pour les menus), priorité à la plus récente. */
-  pressedDirection(): Direction | null {
-    for (const d of DIRECTIONS) if (this.pressedNow.has(d)) return d;
-    return null;
-  }
-
   endTick(): void {
     this.pressedNow.clear();
   }
