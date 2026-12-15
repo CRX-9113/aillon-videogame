@@ -11,7 +11,7 @@ Ouverture progressive : d'abord les quais, puis la Ville Basse et les Tanneries,
 |---|---|---|
 | **Quais du Vieux-Port** | Ch. 1 & Épilogue | Zone d'introduction animée (nefs, marchands génois, pêcheurs, gardes). Prise en main et collecte des premières rumeurs. |
 | **Hôtel du Viguier & Abbaye Saint-Victor** | Ch. 1 & Ch. 5 | Quartier général d'Hugues de Fer et abbaye d'origine du vicomte Roncelin. Conseils de guerre ; en ch5, retour de Roncelin et synthèse du Carnet. |
-| **Maison de rendez-vous du vicomte** | Ch. 1 | Petite carte, [adaptation]. Scène de crime du raid de Rostang : cadavres, dont Madeleine, étoffe aux armes des Baux (piste vraie) [roman]. Appelée « la tour » dans la décision de l'utilisateur : identité exacte à confirmer. |
+| **Maison de rendez-vous du vicomte** | Ch. 1 | Petite carte, [adaptation]. Scène de crime du raid de Rostang : cadavres, dont Madeleine, étoffe aux armes des Baux (piste vraie) [roman]. Appelée aussi « la tour » (identité confirmée par l'utilisateur, 2026-12-15). |
 | **La Ville Basse** | Ch. 2 | Hub urbain : armurerie, apothicaire, taverne *Le Sanglier Borgne*, Place des Saltimbanques. Achats, repos et recrutement. |
 | **Place publique (bateleur)** | Ch. 2 | Place où Nedjm, pris pour un sorcier, est menacé du bûcher [roman, lieu à vérifier]. |
 | **Tanneries** | Ch. 2 & Ch. 5 | Nouvelle carte [adaptation], deux passages : mini-donjon d'enquête (ch2), puis confrontation avec Aurélien (complice et financeur des Baux) et boss en deux phases (ch5). |
