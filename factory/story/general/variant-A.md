@@ -53,7 +53,7 @@ Tout le chapitre est **[adaptation]** : le roman ne détaille pas le trajet. Les
 |---|---|---|---|---|---|
 | 3.1 | Sortie des remparts, ouverture de la carte, combats aléatoires | Carte du monde | exploration / combat | — | Locksley |
 | 3.2 | Auberge de grand chemin : rumeurs sur les Baux, la maladie de Hugues des Baux **[roman]**, attribution des rôles (médecin, saltimbanques, serviteurs) | Auberge | dialogue / exploration | *Hugues des Baux est malade* | Averroès |
-| 3.3 | Camp d'écorcheurs (mini-donjon facultatif mais conseillé, montée de niveau) ; première démonstration de **Nedjm : poudre noire** hors combat (ouvrir une palissade) | Camp d'écorcheurs | combat / exploration | *Insigne des Baux sur un écorcheur* (rouage à la fausse piste) **[invention]** | Nedjm |
+| 3.3 | Camp d'écorcheurs (mini-donjon facultatif mais conseillé, montée de niveau) ; première démonstration de **Nedjm : poudre noire** hors combat (ouvrir une palissade) | Camp d'écorcheurs | combat / exploration | *Insigne des Baux sur un écorcheur* (confirme la piste des Baux) **[invention]** | Nedjm |
 | 3.4 | Village-étape : équipement, déguisements | Village-étape | exploration | — | Bartoloméo, Anna |
 | 3.5 | Vue sur le rocher des Baux ; Hugues de Fer s'engage à suivre « en retrait » **[roman]** | Pied des Baux | dialogue | *Plan du château (rumeurs)* | Hugues |
 
