@@ -1,0 +1,7 @@
+{
+  "id": "cle_du_viguier",
+  "name": "Clé du viguier",
+  "kind": "key",
+  "price": null,
+  "effect": "Ouvre le cabinet verrouillé de l'Hôtel du Viguier (objet de sandbox)."
+}

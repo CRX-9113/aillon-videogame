@@ -1,0 +1,7 @@
+{
+  "id": "potion_d_herbes",
+  "name": "Potion d'herbes",
+  "kind": "consumable",
+  "price": 8,
+  "effect": "Guilhem récupère 15 PV."
+}
