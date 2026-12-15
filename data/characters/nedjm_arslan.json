@@ -1,0 +1,16 @@
+{
+  "id": "nedjm_arslan",
+  "name": "Nedjm Arslan",
+  "class": "Bateleur persan",
+  "role": "mystic",
+  "joins": "tbd",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [],
+  "notes": "Septième compagnon (roman). Bateleur pris pour un sorcier ; « arme secrète » à vérifier. Recrutement à définir."
+}

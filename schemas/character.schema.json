@@ -8,7 +8,7 @@
     "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
     "name": {"type": "string"},
     "class": {"type": "string"},
-    "role": {"type": "string", "enum": ["hero", "tank", "healer", "rogue", "ranger"]},
+    "role": {"type": "string", "enum": ["hero", "tank", "healer", "rogue", "ranger", "mystic"]},
     "joins": {"type": "string", "description": "chapitre.scene, ex. ch1.s2"},
     "stats": {
       "type": "object",
