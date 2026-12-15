@@ -15,5 +15,6 @@ scene: N
 - **Combat** (ennemis, nombre, enseignement) :
 - **Indices / objets gagnés** :
 - **Dialogues-ébauche** (style Dragon Quest, phrases courtes) :
-- **Système** (messages, sauvegarde, musique) :
+- **Système** (messages, sauvegarde) :
+- **Ambiance sonore** (musique : humeur, instruments d'époque, tempo, boucle ou non ; sons d'ambiance ; effets clés et stingers ; transition avec la scène précédente) — NOTÉ SEULEMENT, rien n'est produit :
 - **Points ouverts** :
