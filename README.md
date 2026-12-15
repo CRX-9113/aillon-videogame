@@ -17,6 +17,7 @@ Source de vérité : `docs/source/dossier-scenario.pdf`, dérivée dans `docs/bi
 | `scene-designer` | Découpage précis scène à scène | `factory/scenes/` |
 | `rpg-systems` | Classes, stats, compétences, ennemis, équilibrage | `data/`, `factory/rpg/` |
 | `level-designer` | Cartes, donjons, rencontres, énigmes | `data/levels/`, `factory/levels/` |
+| `sprite-artist` | Sprites, tuiles et tilesets pixel art à partir de descriptions | `assets/src/`, `assets/sprites/`, `assets/tiles/` |
 | `orchestrator` | Pilote la chaîne, tient `factory/state.json`, revue | `factory/review-<ch>.md` |
 
 Pipeline et contrats : `docs/workflow.md`. Conventions : `CLAUDE.md`.
@@ -31,6 +32,7 @@ Pipeline et contrats : `docs/workflow.md`. Conventions : `CLAUDE.md`.
 /scenes ch3
 /rpg ch3
 /level ch3
+/sprite guilhem_d_ussel   # sprite à partir d'une fiche ou d'une description libre
 ```
 
 Les sous-agents ne pouvant pas en lancer d'autres, l'orchestrateur tourne dans la session principale
@@ -44,9 +46,12 @@ python3 -I scripts/validate.py
 ```
 Valide `data/**/*.json` contre `schemas/` (stdlib seule) + références croisées.
 
+Conversion sprite ↔ PNG : `python3 -I scripts/sprite_tool.py render|import` (voir `docs/art-style.md`).
+
 ## Checklist de smoke test
 - [ ] `python3 -I scripts/validate.py` → `OK`
-- [ ] `/agents` liste les 6 agents
+- [ ] `/agents` liste les 7 agents
+- [ ] `/mcp` montre `spriteforge-editor` connecté ; `/sprite coffre en bois` crée `assets/sprites/*.png`
 - [ ] `/lore ch1` crée une note sourcée dans `factory/lore/ch1/`
 - [ ] `/scenes ch1` affine les scènes sans contredire `docs/bible/chapitres.md`
 - [ ] `/factory ch3` s'arrête après `story` pour validation et met à jour `factory/state.json`

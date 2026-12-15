@@ -23,6 +23,7 @@ L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factor
 | scene-designer | variante `approved`, lore | `factory/scenes/<ch>/scene-N.md` | `scene-sheet.md` |
 | rpg-systems | scènes, bible | `data/{characters,enemies,skills,items}/`, `factory/rpg/<ch>/balance.md` | `rpg-balance-sheet.md` |
 | level-designer | scènes, données RPG | `data/levels/<id>.json`, `factory/levels/<ch>/brief.md` | `level-brief.md` |
+| sprite-artist | bible, `docs/art-style.md`, brief de niveau (hors chaîne, à la demande : `/sprite`) | `assets/src/<id>.json`, `assets/{sprites,tiles}/<id>.png` | — |
 | orchestrator | tous | `factory/state.json`, `factory/review-<ch>.md` | — |
 
 ## Points de validation humaine
