@@ -134,7 +134,6 @@ describe('chargement depuis le jeu', () => {
     const game = setup(withSave());
     menuAt(game, LOAD);
     game.press('Enter');
-    game.press('ArrowUp'); // emplacement 3
     game.press('Enter');
     const scene = game.ctx.stack.top as GameScene;
     expect(scene).not.toBe(game.scene);
@@ -145,8 +144,7 @@ describe('chargement depuis le jeu', () => {
     const game = setup(withSave());
     addItem(game.state, 'potion_d_herbes');
     menuAt(game, LOAD);
-    game.press('Enter');
-    game.press('ArrowUp');
+    game.press('Enter'); // le curseur démarre sur l’emplacement 3, seule partie lisible
     game.press('Enter');
     const menu = (game.scene as unknown as { mode: { menu: { view: string; confirmMessage?: string } } }).mode.menu;
     expect(menu.view).toBe('confirm');
@@ -181,6 +179,7 @@ describe('chargement depuis le jeu', () => {
     menuAt(game, LOAD);
     game.press('Enter');
     const picker = () => (game.scene as unknown as { mode: { menu: { picker: { notice: string } } } }).mode.menu.picker;
+    game.press('ArrowDown');
     game.press('Enter'); // emplacement 1 : libre
     expect(picker().notice).toBe(MENU_MESSAGES.emptySlot);
     game.press('ArrowDown');
@@ -257,11 +256,13 @@ describe('écran titre', () => {
     const t = title(storage);
     press(t, 'ArrowDown', 'Enter');
     expect(t.scene.view).toBe('load');
-    press(t, 'ArrowUp', 'Enter'); // emplacement 3 illisible
+    expect(t.scene.picker?.selectedSlot).toBe(2); // première partie lisible
+    press(t, 'ArrowDown', 'Enter'); // emplacement 3 illisible
     expect(t.scene.picker?.notice).toBe(TITLE_MESSAGES.unreadable);
     expect(t.ctx.stack.top).toBe(t.scene);
-    press(t, 'Enter'); // encore 3
-    press(t, 'ArrowUp', 'Enter'); // emplacement 2
+    press(t, 'ArrowDown', 'Enter'); // emplacement 1 libre
+    expect(t.scene.picker?.notice).toBe(TITLE_MESSAGES.emptySlot);
+    press(t, 'ArrowDown', 'Enter'); // emplacement 2
     expect(t.ctx.stack.top).toBeInstanceOf(GameScene);
   });
   it('le rappel des touches vient de la table unique', () => {

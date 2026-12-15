@@ -94,10 +94,10 @@ export class TitleScene implements Scene {
 
   render(c: CanvasRenderingContext2D): void {
     const mode = this.mode;
-    if (mode.kind === 'help') return drawHelp(c, mode.viewer);
-    if (mode.kind === 'load') return drawSlotPicker(c, mode.picker, (id) => getLevel(id).name);
     c.fillStyle = '#0a1030';
     c.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    if (mode.kind === 'help') return drawHelp(c, mode.viewer);
+    if (mode.kind === 'load') return drawSlotPicker(c, mode.picker, (id) => getLevel(id).name);
     for (const s of STARS) {
       c.fillStyle = s.bright ? '#efe6d0' : '#5a6aa0';
       c.fillRect(s.x, s.y, 1, 1);

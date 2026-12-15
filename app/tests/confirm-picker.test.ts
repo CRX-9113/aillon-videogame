@@ -57,15 +57,23 @@ describe('SlotPicker', () => {
     expect(EMPTY_LABEL).toBe('Libre');
     expect(UNREADABLE_LABEL).toBe('Données illisibles');
   });
+  it('pour charger, le curseur démarre sur la première partie lisible ; pour sauvegarder, sur l’emplacement 1', () => {
+    expect(pick([]).picker.selectedSlot).toBe(2);
+    const storage = memory();
+    const slots = readSlots(storage, isValidPosition);
+    expect(new SlotPicker('load', slots).selectedSlot).toBe(1);
+    writeSlot(storage, 3, newGameAt('sandbox_hotel'), 1);
+    expect(new SlotPicker('save', readSlots(storage, isValidPosition)).selectedSlot).toBe(1);
+  });
   it('haut/bas bouclent sur 3 emplacements', () => {
-    expect(pick(['ArrowDown']).picker.selectedSlot).toBe(2);
-    expect(pick(['ArrowUp']).picker.selectedSlot).toBe(3);
-    expect(pick(['ArrowDown', 'ArrowDown', 'ArrowDown']).picker.selectedSlot).toBe(1);
+    expect(pick(['ArrowDown']).picker.selectedSlot).toBe(3);
+    expect(pick(['ArrowUp']).picker.selectedSlot).toBe(1);
+    expect(pick(['ArrowDown', 'ArrowDown', 'ArrowDown']).picker.selectedSlot).toBe(2);
   });
   it('A renvoie l’emplacement et son contenu ; B ferme', () => {
-    const r = pick(['ArrowDown', 'Enter']).result;
+    const r = pick(['Enter']).result;
     expect(r).toMatchObject({ kind: 'pick', slot: 2, content: { status: 'ok' } });
     expect(pick(['Escape']).result).toEqual({ kind: 'close' });
-    expect(pick(['ArrowUp', 'Enter']).result).toMatchObject({ kind: 'pick', slot: 3, content: { status: 'unreadable' } });
+    expect(pick(['ArrowDown', 'Enter']).result).toMatchObject({ kind: 'pick', slot: 3, content: { status: 'unreadable' } });
   });
 });

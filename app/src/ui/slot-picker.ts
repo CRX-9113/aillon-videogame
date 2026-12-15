@@ -22,7 +22,10 @@ export class SlotPicker {
   constructor(
     readonly purpose: PickerPurpose,
     readonly slots: readonly SlotContent[],
-  ) {}
+  ) {
+    // Pour charger, le curseur démarre sur la première partie lisible.
+    if (purpose === 'load') this.index = Math.max(0, slots.findIndex((s) => s.status === 'ok'));
+  }
 
   get selectedSlot(): SlotNumber {
     return SLOT_NUMBERS[this.index] ?? 1;
