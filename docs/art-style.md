@@ -35,3 +35,16 @@ Limite de l'éditeur : 64×64 en panneau terminal, 128×128 en lien d'édition ;
 - PNG générés : `assets/sprites/<id>.png` (sprites) et `assets/tiles/<id>.png` (tiles/tilesets).
 - `id` en `snake_case` ASCII, aligné sur `data/` (`guilhem_d_ussel`, `coupe_jarret_port`, `tuile_pave_vieux_port`).
 - Convention : `<id>` pour la planche d'un personnage (frames dans l'ordre ci-dessus), `<id>_portrait`, `<id>_battle`.
+
+## Décision d'échelle HD — option C (2026-12-15)
+
+Décision de l'utilisateur après `docs/research/hd2d-remake.md` : cible visuelle « remaster HD-2D » en **option C**.
+
+| Élément | Valeur retenue |
+|---|---|
+| Tuile | **48×48 px** |
+| Personnage | **48×72 px** (planche : 8 frames, bas×2, haut×2, gauche×2, droite×2) |
+| Résolution logique de l'app | **960×720** (20×15 tuiles de 48 px), facteur d'échelle ×1 |
+| Portrait de dialogue | à redéfinir à l'échelle (≥ 96×96) |
+
+Contraintes : tout est **cuit hors ligne** en atlas PNG (aucun filtre par frame au runtime), budgets de la note de recherche (≈ moins de 100 `drawImage` par frame, atlas ≤ 1024×1024). Les tailles 16 px ci-dessus restent valables pour l'état actuel de la v0 jusqu'à migration. Prochaines étapes : choisir le traitement de texture parmi les échantillons de `docs/art/alternatives-sprites/` (en cours), prototyper une salle, puis migrer l'app (taille de tuile et résolution paramétrables) avant de redessiner les 7 protagonistes et les tuiles. Aucun asset définitif à cette échelle n'existe encore.
