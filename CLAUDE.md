@@ -19,10 +19,10 @@ Tout livrable de `factory/` porte un frontmatter `status:` parmi `draft` → `pr
 - Chapitres : `ch1`…`ch5`, `epilogue`. Dossiers de sortie : `factory/<étape>/<chapitre>/`.
 - Identifiants de données : `snake_case` ASCII (`guilhem_d_ussel`, `coupe_jarret_port`).
 - Style de jeu : Dragon Quest — textes courts, boîtes de dialogue rétro, menu Attaquer / Compétences / Objets / Fuir.
-- Données structurées dans `data/` doivent valider `schemas/` : `python3 -I scripts/validate.py`.
+- Données structurées (JSON, stdlib seule) dans `data/` doivent valider `schemas/` : `python3 -I scripts/validate.py`.
 
 ## Pipeline
 `lore → story → scenes → rpg → level` (voir `docs/workflow.md`). Orchestrateur : `/factory <chapitre>`.
 
 ## Définition de « fait »
-Un livrable est fini quand : gabarit `docs/templates/` respecté, canon cohérent, sources citées, données validées, `state.yaml` mis à jour, points ouverts listés pour l'humain.
+Un livrable est fini quand : gabarit `docs/templates/` respecté, canon cohérent, sources citées, données validées, `state.json` mis à jour, points ouverts listés pour l'humain.

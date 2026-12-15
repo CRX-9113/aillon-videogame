@@ -14,5 +14,5 @@ level: <id>
 - **Coffres / objets** :
 - **Énigmes** (solution, compagnon requis) :
 - **PNJ / indices** :
-- **Données** : `data/levels/<id>.yaml`
+- **Données** : `data/levels/<id>.json`
 - **Points ouverts** :

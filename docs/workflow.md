@@ -12,7 +12,7 @@ flowchart LR
   LV --> O
 ```
 
-L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factory/state.yaml` et arrête la chaîne aux points de validation humaine.
+L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factory/state.json` et arrête la chaîne aux points de validation humaine.
 
 ## Contrats
 
@@ -22,8 +22,8 @@ L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factor
 | story-architect | bible, lore | `factory/story/<ch>/` : 2-3 variantes de découpage + recommandation | `story-beats.md` |
 | scene-designer | variante `approved`, lore | `factory/scenes/<ch>/scene-N.md` | `scene-sheet.md` |
 | rpg-systems | scènes, bible | `data/{characters,enemies,skills,items}/`, `factory/rpg/<ch>/balance.md` | `rpg-balance-sheet.md` |
-| level-designer | scènes, données RPG | `data/levels/<id>.yaml`, `factory/levels/<ch>/brief.md` | `level-brief.md` |
-| orchestrator | tous | `factory/state.yaml`, `factory/review-<ch>.md` | — |
+| level-designer | scènes, données RPG | `data/levels/<id>.json`, `factory/levels/<ch>/brief.md` | `level-brief.md` |
+| orchestrator | tous | `factory/state.json`, `factory/review-<ch>.md` | — |
 
 ## Points de validation humaine
 1. Après `story` : choix de la variante de découpage (`proposed` → `approved`).
@@ -32,6 +32,6 @@ L'**orchestrator** pilote la chaîne pour un chapitre donné, lit/écrit `factor
 
 ## Règles transverses
 - Chaque agent lit `CLAUDE.md` et la bible avant d'agir.
-- Un agent ne modifie que sa zone de sortie ; l'orchestrateur seul met à jour `state.yaml`.
+- Un agent ne modifie que sa zone de sortie ; l'orchestrateur seul met à jour `state.json`.
 - Les trous / contradictions sont listés dans une section « Points ouverts » de chaque livrable.
 - Les chapitres 1-2 ont déjà leurs scènes dans la bible (`canon`) : `scene-designer` les affine (détail), ne les réécrit pas.
