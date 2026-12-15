@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "sounds": {
+    "step_stone": {
+      "files": [
+        "step_stone_1.wav",
+        "step_stone_2.wav",
+        "step_stone_3.wav"
+      ],
+      "volume": 0.5,
+      "pitchJitter": 0.06
+    },
+    "step_wood": {
+      "files": [
+        "step_wood_1.wav",
+        "step_wood_2.wav",
+        "step_wood_3.wav"
+      ],
+      "volume": 0.55,
+      "pitchJitter": 0.06
+    },
+    "step_rug": {
+      "files": [
+        "step_rug_1.wav",
+        "step_rug_2.wav",
+        "step_rug_3.wav"
+      ],
+      "volume": 0.5,
+      "pitchJitter": 0.05
+    },
+    "bump": {
+      "files": [
+        "bump.wav"
+      ],
+      "volume": 0.7,
+      "pitchJitter": 0.04
+    },
+    "door_open": {
+      "files": [
+        "door_open.wav"
+      ],
+      "volume": 0.65,
+      "pitchJitter": 0.03
+    },
+    "door_close": {
+      "files": [
+        "door_close.wav"
+      ],
+      "volume": 0.7,
+      "pitchJitter": 0.03
+    },
+    "door_locked": {
+      "files": [
+        "door_locked.wav"
+      ],
+      "volume": 0.6,
+      "pitchJitter": 0.03
+    },
+    "door_unlock": {
+      "files": [
+        "door_unlock.wav"
+      ],
+      "volume": 0.6,
+      "pitchJitter": 0.02
+    },
+    "chest_open": {
+      "files": [
+        "chest_open.wav"
+      ],
+      "volume": 0.65,
+      "pitchJitter": 0.02
+    },
+    "chest_close": {
+      "files": [
+        "chest_close.wav"
+      ],
+      "volume": 0.65,
+      "pitchJitter": 0.03
+    },
+    "menu_move": {
+      "files": [
+        "menu_move.wav"
+      ],
+      "volume": 0.35,
+      "pitchJitter": 0.0
+    },
+    "menu_confirm": {
+      "files": [
+        "menu_confirm.wav"
+      ],
+      "volume": 0.4,
+      "pitchJitter": 0.0
+    },
+    "menu_cancel": {
+      "files": [
+        "menu_cancel.wav"
+      ],
+      "volume": 0.4,
+      "pitchJitter": 0.0
+    },
+    "menu_open": {
+      "files": [
+        "menu_open.wav"
+      ],
+      "volume": 0.4,
+      "pitchJitter": 0.02
+    },
+    "menu_close": {
+      "files": [
+        "menu_close.wav"
+      ],
+      "volume": 0.4,
+      "pitchJitter": 0.02
+    },
+    "text_blip": {
+      "files": [
+        "text_blip_1.wav",
+        "text_blip_2.wav",
+        "text_blip_3.wav"
+      ],
+      "volume": 0.25,
+      "pitchJitter": 0.08
+    },
+    "text_advance": {
+      "files": [
+        "text_advance.wav"
+      ],
+      "volume": 0.3,
+      "pitchJitter": 0.0
+    },
+    "item_get": {
+      "files": [
+        "item_get.wav"
+      ],
+      "volume": 0.5,
+      "pitchJitter": 0.0
+    },
+    "potion_use": {
+      "files": [
+        "potion_use.wav"
+      ],
+      "volume": 0.55,
+      "pitchJitter": 0.0
+    },
+    "stairs_step": {
+      "files": [
+        "stairs_step.wav"
+      ],
+      "volume": 0.5,
+      "pitchJitter": 0.04
+    },
+    "transition_fade": {
+      "files": [
+        "transition_fade.wav"
+      ],
+      "volume": 0.45,
+      "pitchJitter": 0.0
+    },
+    "save_ok": {
+      "files": [
+        "save_ok.wav"
+      ],
+      "volume": 0.5,
+      "pitchJitter": 0.0
+    },
+    "error": {
+      "files": [
+        "error.wav"
+      ],
+      "volume": 0.4,
+      "pitchJitter": 0.0
+    }
+  }
+}
