@@ -1,0 +1,301 @@
+{
+ "mode": "software (--disable-gpu)",
+ "chrome": "Chrome/159.0.0.0",
+ "runs": 3,
+ "variants": {
+  "0": {
+   "atlas": {
+    "draws": 317,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 0.5
+   },
+   "baked": {
+    "draws": 3,
+    "submitMs": 0,
+    "flushMs": 0
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 128,
+      "h": 64,
+      "vram": 32768,
+      "png": 3952
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 128,
+      "h": 16,
+      "vram": 8192,
+      "png": 1399
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 128,
+      "h": 16,
+      "vram": 8192,
+      "png": 1260
+     }
+    ],
+    "totalVram": 49152,
+    "totalPng": 6611,
+    "bakedMapVram": 307200,
+    "bakedMapPng": 15005,
+    "tile": 16
+   }
+  },
+  "1": {
+   "atlas": {
+    "draws": 317,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 0.7999999523162842
+   },
+   "baked": {
+    "draws": 3,
+    "submitMs": 0,
+    "flushMs": 0.10000002384185791
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 256,
+      "h": 128,
+      "vram": 131072,
+      "png": 53484
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 320,
+      "h": 40,
+      "vram": 51200,
+      "png": 11363
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 320,
+      "h": 40,
+      "vram": 51200,
+      "png": 11815
+     }
+    ],
+    "totalVram": 233472,
+    "totalPng": 76662,
+    "bakedMapVram": 1228800,
+    "bakedMapPng": 154217,
+    "tile": 32
+   }
+  },
+  "2": {
+   "atlas": {
+    "draws": 318,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 3.200000047683716
+   },
+   "baked": {
+    "draws": 3,
+    "submitMs": 0,
+    "flushMs": 0.20000004768371582
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 384,
+      "h": 240,
+      "vram": 368640,
+      "png": 171011
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 480,
+      "h": 60,
+      "vram": 115200,
+      "png": 25244
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 480,
+      "h": 60,
+      "vram": 115200,
+      "png": 26341
+     },
+     {
+      "name": "calque ao",
+      "w": 320,
+      "h": 240,
+      "vram": 307200,
+      "png": 14929
+     }
+    ],
+    "totalVram": 906240,
+    "totalPng": 237525,
+    "bakedMapVram": 2764800,
+    "bakedMapPng": 664443,
+    "tile": 48
+   }
+  },
+  "3": {
+   "atlas": {
+    "draws": 318,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 5.299999952316284
+   },
+   "baked": {
+    "draws": 3,
+    "submitMs": 0,
+    "flushMs": 0.3999999761581421
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 512,
+      "h": 448,
+      "vram": 917504,
+      "png": 457309
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 640,
+      "h": 80,
+      "vram": 204800,
+      "png": 42539
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 640,
+      "h": 80,
+      "vram": 204800,
+      "png": 45207
+     },
+     {
+      "name": "calque ao",
+      "w": 640,
+      "h": 480,
+      "vram": 1228800,
+      "png": 190273
+     }
+    ],
+    "totalVram": 2555904,
+    "totalPng": 735328,
+    "bakedMapVram": 4915200,
+    "bakedMapPng": 2323273,
+    "tile": 64
+   }
+  },
+  "4": {
+   "atlas": {
+    "draws": 318,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 0.8999999761581421
+   },
+   "baked": {
+    "draws": 3,
+    "submitMs": 0,
+    "flushMs": 0.10000002384185791
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 256,
+      "h": 192,
+      "vram": 196608,
+      "png": 104235
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 320,
+      "h": 40,
+      "vram": 51200,
+      "png": 11575
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 320,
+      "h": 40,
+      "vram": 51200,
+      "png": 11926
+     },
+     {
+      "name": "calque ao",
+      "w": 640,
+      "h": 480,
+      "vram": 1228800,
+      "png": 15757
+     }
+    ],
+    "totalVram": 1527808,
+    "totalPng": 143493,
+    "bakedMapVram": 1228800,
+    "bakedMapPng": 365161,
+    "tile": 32
+   }
+  },
+  "5": {
+   "atlas": {
+    "draws": 320,
+    "submitMs": 0.20000004768371582,
+    "flushMs": 8
+   },
+   "baked": {
+    "draws": 4,
+    "submitMs": 0,
+    "flushMs": 2.700000047683716
+   },
+   "st": {
+    "rows": [
+     {
+      "name": "atlas tuiles",
+      "w": 384,
+      "h": 336,
+      "vram": 516096,
+      "png": 278327
+     },
+     {
+      "name": "sprites guilhem_d_ussel",
+      "w": 480,
+      "h": 60,
+      "vram": 115200,
+      "png": 26898
+     },
+     {
+      "name": "sprites hugues_de_fer",
+      "w": 480,
+      "h": 60,
+      "vram": 115200,
+      "png": 28620
+     },
+     {
+      "name": "calque ao",
+      "w": 640,
+      "h": 480,
+      "vram": 1228800,
+      "png": 166928
+     },
+     {
+      "name": "calque tilt",
+      "w": 320,
+      "h": 240,
+      "vram": 307200,
+      "png": 110659
+     },
+     {
+      "name": "calque light",
+      "w": 240,
+      "h": 180,
+      "vram": 172800,
+      "png": 28022
+     }
+    ],
+    "totalVram": 2455296,
+    "totalPng": 639454,
+    "bakedMapVram": 2764800,
+    "bakedMapPng": 1671121,
+    "tile": 48
+   }
+  }
+ }
+}
