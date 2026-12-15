@@ -1,30 +1,32 @@
 import { chestKey, doorKey, addItem, countItem, healHero, removeItem, type GameState } from '../state/game-state';
 import type { ItemDef } from '../content';
-import { front } from './movement';
-import type { ExitDef } from './level';
+import { OPPOSITE, front } from './movement';
 import type { NpcRuntime, World } from './world';
 
-export type CommandId = 'talk' | 'status' | 'items' | 'search' | 'door' | 'stairs';
-
-export const COMMANDS: readonly { id: CommandId; label: string }[] = [
-  { id: 'talk', label: 'Parler' },
-  { id: 'status', label: 'Statut' },
-  { id: 'items', label: 'Objets' },
-  { id: 'search', label: 'Fouiller' },
-  { id: 'door', label: 'Porte' },
-  { id: 'stairs', label: 'Escalier' },
-];
-
 export const MESSAGES = {
-  nobody: 'Il n’y a personne ici.',
-  noDoor: 'Il n’y a pas de porte ici.',
-  noStairs: 'Il n’y a pas d’escalier ici.',
-  nothing: 'Guilhem ne trouve rien.',
+  locked: 'C’est verrouillé.',
   emptyBag: 'Guilhem ne porte rien.',
-  locked: 'Elle est verrouillée.',
   noEffect: 'Cela n’a aucun effet.',
   fullHp: 'Guilhem est déjà en pleine forme.',
 } as const;
+
+/** Ce qui se trouve devant le héros, et donc ce que fera la touche A. */
+export type ActionContext =
+  | { kind: 'npc'; npc: NpcRuntime }
+  | { kind: 'chest'; x: number; y: number; item: string }
+  | { kind: 'door'; x: number; y: number; keyId: string }
+  | { kind: 'readable'; text: string }
+  | { kind: 'none' };
+
+export type ActionKind = Exclude<ActionContext['kind'], 'none'>;
+
+/** Libellés d'action : indice affiché près du héros et tableau « En face de… → Action » de la page Commandes. */
+export const ACTION_LABELS: Readonly<Record<ActionKind, string>> = {
+  npc: 'Parler',
+  chest: 'Ouvrir',
+  door: 'Ouvrir',
+  readable: 'Fouiller',
+};
 
 type ItemLookup = (id: string) => ItemDef;
 
@@ -38,58 +40,56 @@ function target(state: GameState): { x: number; y: number } {
   return front(state.x, state.y, state.facing);
 }
 
-export function npcInFront(world: World, state: GameState): NpcRuntime | undefined {
+/**
+ * Résout la case en face du héros. Les escaliers n'en font pas partie : ils se prennent automatiquement
+ * en marchant dessus (voir `GameScene.onStepFinished`). Rien d'actionnable (mur nu, sol, coffre déjà vide
+ * sans texte) = `none` : la touche A ne fait alors rien.
+ */
+export function resolveContext(world: World, state: GameState): ActionContext {
   const t = target(state);
-  return world.npcAt(t.x, t.y);
-}
-
-/** Escalier sous les pieds ou juste devant. */
-export function stairsNearby(world: World, state: GameState): ExitDef | undefined {
-  const t = target(state);
-  return world.exitAt(state.x, state.y) ?? world.exitAt(t.x, t.y);
-}
-
-function doorInFront(world: World, state: GameState): { x: number; y: number; keyId: string } | undefined {
-  const t = target(state);
+  const npc = world.npcAt(t.x, t.y);
+  if (npc) return { kind: 'npc', npc };
   const cell = world.cell(t.x, t.y);
-  if (!cell?.door || !cell.keyId || world.isOpened(t.x, t.y)) return undefined;
-  return { x: t.x, y: t.y, keyId: cell.keyId };
+  if (!cell) return { kind: 'none' };
+  const opened = world.isOpened(t.x, t.y);
+  const chest = cell.chest && !opened ? world.level.chests.find((c) => c.x === t.x && c.y === t.y) : undefined;
+  if (chest) return { kind: 'chest', x: t.x, y: t.y, item: chest.item };
+  if (cell.door && cell.keyId && !opened) return { kind: 'door', x: t.x, y: t.y, keyId: cell.keyId };
+  if (cell.text) return { kind: 'readable', text: cell.text };
+  return { kind: 'none' };
 }
 
-/** Quelles commandes sont utilisables maintenant (les autres sont grisées, mais répondent par un message). */
-export function availability(world: World, state: GameState): Record<CommandId, boolean> {
-  return {
-    talk: npcInFront(world, state) !== undefined,
-    status: true,
-    items: state.inventory.length > 0,
-    search: true,
-    door: doorInFront(world, state) !== undefined,
-    stairs: stairsNearby(world, state) !== undefined,
-  };
+/** Libellé de l'indice contextuel (« Parler », « Ouvrir »…), ou `undefined` s'il n'y a rien à faire. */
+export function contextLabel(context: ActionContext): string | undefined {
+  return context.kind === 'none' ? undefined : ACTION_LABELS[context.kind];
 }
 
-/** Fouiller la case en face : coffre (donne l'objet), texte de décor, sinon rien. */
-export function search(world: World, state: GameState, getItem: ItemLookup): string {
-  const t = target(state);
-  const cell = world.cell(t.x, t.y);
-  const chest = world.level.chests.find((c) => c.x === t.x && c.y === t.y);
-  if (cell?.chest && chest && !world.isOpened(t.x, t.y)) {
-    const item = getItem(chest.item);
-    state.openedChests.add(chestKey(world.level.id, t.x, t.y));
-    addItem(state, item.id);
-    return `Guilhem trouve « ${item.name} » !`;
+/**
+ * Exécute l'action contextuelle (touche A). Renvoie le message à afficher, ou `undefined` si rien ne se passe.
+ * Coffre : donne l'objet. Porte : la clé la déverrouille et est consommée, sinon « C'est verrouillé. ».
+ */
+export function interact(world: World, state: GameState, getItem: ItemLookup): string | undefined {
+  const context = resolveContext(world, state);
+  switch (context.kind) {
+    case 'npc':
+      context.npc.facing = OPPOSITE[state.facing]; // le PNJ se tourne vers le héros
+      return context.npc.dialogue;
+    case 'chest': {
+      const item = getItem(context.item);
+      state.openedChests.add(chestKey(world.level.id, context.x, context.y));
+      addItem(state, item.id);
+      return `Guilhem trouve « ${item.name} » !`;
+    }
+    case 'door':
+      if (countItem(state, context.keyId) === 0) return MESSAGES.locked;
+      removeItem(state, context.keyId);
+      state.openedDoors.add(doorKey(world.level.id, context.x, context.y));
+      return `Guilhem déverrouille la porte avec « ${getItem(context.keyId).name} ».`;
+    case 'readable':
+      return context.text;
+    case 'none':
+      return undefined;
   }
-  return cell?.text ?? MESSAGES.nothing;
-}
-
-/** Commande Porte : la clé déverrouille (et est consommée), la porte devient franchissable. */
-export function openDoor(world: World, state: GameState, getItem: ItemLookup): string {
-  const door = doorInFront(world, state);
-  if (!door) return MESSAGES.noDoor;
-  if (countItem(state, door.keyId) === 0) return MESSAGES.locked;
-  removeItem(state, door.keyId);
-  state.openedDoors.add(doorKey(world.level.id, door.x, door.y));
-  return `Guilhem déverrouille la porte avec « ${getItem(door.keyId).name} ».`;
 }
 
 /** Utilise un objet de l'inventaire ; les pages sont séparées par `\n`. */

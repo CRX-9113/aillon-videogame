@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getItem, getLevel } from '../src/content';
 import { addItem, countItem, healHero, newGameState, removeItem, type GameState } from '../src/state/game-state';
 import { SAVE_KEY, loadSave, parseSave, serializeSave, writeSave, type StorageLike } from '../src/state/save';
-import { MESSAGES, availability, openDoor, search, stairsNearby, useItem } from '../src/world/interactions';
+import { ACTION_LABELS, MESSAGES, contextLabel, interact, resolveContext, useItem } from '../src/world/interactions';
 import { World } from '../src/world/world';
 
 function setup(mapId = 'sandbox_hotel') {
@@ -33,79 +33,82 @@ describe('inventaire', () => {
   });
 });
 
-describe('Parler / disponibilité des commandes', () => {
-  it('Parler n’est dispo que face à un PNJ', () => {
+describe('contexte d’action (touche A)', () => {
+  const doorSpot = (state: GameState) => stand(state, 13, 11, 'right');
+
+  it('PNJ en face : parler, le PNJ se tourne vers le héros', () => {
     const { state, world, level } = setup();
     const npc = level.npcs[0]!;
     stand(state, npc.x, npc.y + 1, 'up');
-    expect(availability(world, state).talk).toBe(true);
+    expect(resolveContext(world, state)).toMatchObject({ kind: 'npc' });
+    expect(contextLabel(resolveContext(world, state))).toBe('Parler');
+    expect(interact(world, state, getItem)).toBe(npc.dialogue);
+    expect(world.npcAt(npc.x, npc.y)?.facing).toBe('down');
+  });
+  it('dos au PNJ : rien', () => {
+    const { state, world, level } = setup();
+    const npc = level.npcs[0]!;
     stand(state, npc.x, npc.y + 1, 'down');
-    expect(availability(world, state).talk).toBe(false);
+    expect(resolveContext(world, state).kind).not.toBe('npc');
   });
-  it('Objets grisé quand l’inventaire est vide', () => {
-    const { state, world } = setup();
-    expect(availability(world, state).items).toBe(false);
-    addItem(state, 'potion_d_herbes');
-    expect(availability(world, state).items).toBe(true);
-  });
-});
-
-describe('Fouiller', () => {
-  it('ouvre le coffre en face, donne l’objet, une seule fois', () => {
+  it('coffre en face : l’ouvre, donne l’objet, une seule fois', () => {
     const { state, world, level } = setup();
     const chest = level.chests.find((c) => c.item === 'potion_d_herbes')!;
     stand(state, chest.x, chest.y + 1, 'up');
-    expect(search(world, state, getItem)).toBe('Guilhem trouve « Potion d\'herbes » !');
+    expect(contextLabel(resolveContext(world, state))).toBe('Ouvrir');
+    expect(interact(world, state, getItem)).toBe('Guilhem trouve « Potion d\'herbes » !');
     expect(countItem(state, 'potion_d_herbes')).toBe(1);
     expect(world.isBlocked(chest.x, chest.y)).toBe(false);
-    expect(search(world, state, getItem)).toBe(MESSAGES.nothing);
+    expect(resolveContext(world, state).kind).toBe('none');
+    expect(interact(world, state, getItem)).toBeUndefined();
     expect(countItem(state, 'potion_d_herbes')).toBe(1);
   });
-  it('affiche le texte du décor, sinon « rien »', () => {
-    const { state, world } = setup();
-    stand(state, 1, 3, 'up'); // étagère en (1,2)
-    expect(search(world, state, getItem)).toMatch(/registres/);
-    stand(state, 10, 10, 'down');
-    expect(search(world, state, getItem)).toBe(MESSAGES.nothing);
-  });
-});
-
-describe('Porte', () => {
-  const doorSpot = (state: GameState) => stand(state, 13, 11, 'right');
-  it('verrouillée sans clé', () => {
+  it('porte verrouillée sans clé : « C’est verrouillé. », la porte reste fermée', () => {
     const { state, world } = setup();
     doorSpot(state);
-    expect(availability(world, state).door).toBe(true);
-    expect(openDoor(world, state, getItem)).toBe(MESSAGES.locked);
+    expect(resolveContext(world, state)).toMatchObject({ kind: 'door', keyId: 'cle_du_viguier' });
+    expect(contextLabel(resolveContext(world, state))).toBe('Ouvrir');
+    expect(interact(world, state, getItem)).toBe(MESSAGES.locked);
     expect(world.isBlocked(14, 11)).toBe(true);
   });
-  it('s’ouvre avec la clé (consommée) puis devient franchissable', () => {
+  it('porte avec la clé : l’ouvre, consomme la clé, devient franchissable', () => {
     const { state, world } = setup();
     addItem(state, 'cle_du_viguier');
     doorSpot(state);
-    expect(openDoor(world, state, getItem)).toMatch(/déverrouille/);
+    expect(interact(world, state, getItem)).toMatch(/déverrouille/);
     expect(countItem(state, 'cle_du_viguier')).toBe(0);
     expect(world.isBlocked(14, 11)).toBe(false);
-    expect(availability(world, state).door).toBe(false);
-    expect(openDoor(world, state, getItem)).toBe(MESSAGES.noDoor);
+    expect(resolveContext(world, state).kind).toBe('none');
+    expect(interact(world, state, getItem)).toBeUndefined();
   });
-  it('« pas de porte ici » ailleurs', () => {
+  it('décor avec texte : fouiller affiche le texte', () => {
     const { state, world } = setup();
-    expect(openDoor(world, state, getItem)).toBe(MESSAGES.noDoor);
+    stand(state, 1, 3, 'up'); // étagère en (1,2)
+    expect(contextLabel(resolveContext(world, state))).toBe('Fouiller');
+    expect(interact(world, state, getItem)).toMatch(/registres/);
   });
-});
-
-describe('Escalier', () => {
-  it('trouve la sortie sous les pieds ou devant, avec arrivée et orientation', () => {
+  it('rien en face (sol, mur nu) : aucune action ni indice', () => {
+    const { state, world } = setup();
+    stand(state, 10, 10, 'down');
+    expect(resolveContext(world, state)).toEqual({ kind: 'none' });
+    expect(contextLabel({ kind: 'none' })).toBeUndefined();
+    expect(interact(world, state, getItem)).toBeUndefined();
+  });
+  it('escalier en face : pas d’action (il se prend en marchant dessus)', () => {
     const { state, world, level } = setup();
     const exit = level.exits[0]!;
     stand(state, exit.x, exit.y - 1, 'down');
-    expect(stairsNearby(world, state)).toBe(exit);
-    stand(state, exit.x, exit.y, 'down');
-    expect(stairsNearby(world, state)).toBe(exit);
-    stand(state, 10, 10, 'up');
-    expect(stairsNearby(world, state)).toBeUndefined();
+    expect(resolveContext(world, state)).toEqual({ kind: 'none' });
+    expect(world.exitAt(exit.x, exit.y)).toBe(exit);
     expect(exit).toMatchObject({ to: 'sandbox_abbaye', facing: 'up' });
+  });
+  it('hors carte en face : rien', () => {
+    const { state, world } = setup();
+    stand(state, 0, 0, 'up');
+    expect(resolveContext(world, state)).toEqual({ kind: 'none' });
+  });
+  it('chaque action a un libellé', () => {
+    expect(ACTION_LABELS).toEqual({ npc: 'Parler', chest: 'Ouvrir', door: 'Ouvrir', readable: 'Fouiller' });
   });
 });
 
