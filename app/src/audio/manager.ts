@@ -1,4 +1,5 @@
 import { MAX_VOICES, type AudioBackend, type DecodedSound } from './backend';
+import { cuesFor, type SfxEvent } from './events';
 import {
   loadSettings,
   nextLevel,
@@ -112,6 +113,11 @@ export class AudioManager {
     this.volume = Math.min(Math.max(Number.isFinite(settings.volume) ? settings.volume : 1, 0), 1);
     this.muted = settings.muted;
     this.backend.setMasterVolume(this.muted ? 0 : this.volume);
+  }
+
+  /** Joue les sons d'un événement du jeu (voir `cuesFor`). */
+  emit(event: SfxEvent): void {
+    for (const cue of cuesFor(event)) this.play(cue.id, { delay: cue.delay });
   }
 
   get settings(): AudioSettings {

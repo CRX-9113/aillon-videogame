@@ -13,3 +13,12 @@ function indexNames(rows: readonly (readonly string[])[]): ReadonlyMap<string, n
 export const TILE_INDEX: Readonly<Record<string, ReadonlyMap<string, number>>> = {
   interieurs: indexNames(interieurs.tiles),
 };
+
+const TILE_NAMES: Readonly<Record<string, ReadonlyMap<number, string>>> = {
+  interieurs: new Map([...TILE_INDEX.interieurs!].map(([name, index]) => [index, name] as const)),
+};
+
+/** Nom de légende d'une tuile (`floor_wood`, `rug_top`…), à partir de sa feuille et de son index. */
+export function tileName(sheet: string, index: number): string | undefined {
+  return TILE_NAMES[sheet]?.get(index);
+}
