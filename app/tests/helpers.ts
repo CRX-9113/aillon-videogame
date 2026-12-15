@@ -4,11 +4,24 @@ import { SceneStack, type Scene } from '../src/core/scene';
 import { newGameAt } from '../src/content';
 import type { GameContext } from '../src/scenes/context';
 import { GameScene } from '../src/scenes/game-scene';
+import { TitleScene } from '../src/scenes/title-scene';
 import type { GameState } from '../src/state/game-state';
 import type { StorageLike } from '../src/state/slots';
 
-export function makeContext(): GameContext {
-  return { stack: new SceneStack(), assets: {} as Assets, storage: undefined };
+/** 15/12/2026 14:32 (heure locale). */
+export const FIXED_NOW = new Date(2026, 11, 15, 14, 32).getTime();
+
+export function makeContext(storage?: StorageLike): GameContext {
+  const stack = new SceneStack();
+  const ctx: GameContext = {
+    stack,
+    assets: {} as Assets,
+    storage,
+    now: () => FIXED_NOW,
+    openGame: (state) => stack.replace(new GameScene(ctx, state)),
+    openTitle: () => stack.replace(new TitleScene(ctx)),
+  };
+  return ctx;
 }
 
 /** Partie de test : Guilhem sur `mapId`, avec la position/orientation données (le reste est un nouvel état). */

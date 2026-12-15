@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getItem, getLevel } from '../src/content';
 import { addItem, countItem, healHero, newGameState, removeItem, type GameState } from '../src/state/game-state';
-import { SAVE_KEY, loadSave, parseSave, serializeSave, writeSave } from '../src/state/save';
-import type { StorageLike } from '../src/state/slots';
 import { ACTION_LABELS, MESSAGES, contextLabel, interact, resolveContext, useItem } from '../src/world/interactions';
 import { World } from '../src/world/world';
 
@@ -134,59 +132,5 @@ describe('Objets', () => {
     addItem(state, 'cle_du_viguier');
     expect(useItem(state, 'cle_du_viguier', getItem)).toBe(MESSAGES.noEffect);
     expect(countItem(state, 'cle_du_viguier')).toBe(1);
-  });
-});
-
-describe('sauvegarde', () => {
-  const valid = (mapId: string, x: number, y: number) => {
-    const level = getLevel(mapId);
-    return x >= 0 && y >= 0 && x < level.width && y < level.height;
-  };
-  const memory = (): StorageLike & { data: Map<string, string> } => {
-    const data = new Map<string, string>();
-    return { data, getItem: (k) => data.get(k) ?? null, setItem: (k, v) => void data.set(k, v) };
-  };
-
-  it('aller-retour sérialisation / désérialisation', () => {
-    const { state } = setup();
-    addItem(state, 'potion_d_herbes', 2);
-    state.openedChests.add('sandbox_hotel:18,6');
-    state.openedDoors.add('sandbox_hotel:14,11');
-    Object.assign(state, { x: 5, y: 7, facing: 'left' as const });
-    state.hero.gold = 42;
-    const back = parseSave(serializeSave(state), valid);
-    expect(back).toEqual(state);
-  });
-  it('rejette JSON invalide, mauvaise version, champs manquants, position hors carte', () => {
-    const { state } = setup();
-    const good = JSON.parse(serializeSave(state));
-    expect(parseSave('pas du json', valid)).toBeNull();
-    expect(parseSave('null', valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, version: 99 }), valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, hero: { name: 'x' } }), valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, x: 999 }), valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, mapId: 'inconnue' }), () => false)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, facing: 'nord' }), valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, inventory: [{ id: 'a', qty: 0 }] }), valid)).toBeNull();
-    expect(parseSave(JSON.stringify({ ...good, hero: { ...good.hero, hp: 99 } }), valid)).toBeNull();
-  });
-  it('écrit puis recharge via un stockage', () => {
-    const { state } = setup();
-    const storage = memory();
-    expect(loadSave(storage, valid)).toBeNull();
-    expect(writeSave(storage, state)).toBe(true);
-    expect(storage.data.has(SAVE_KEY)).toBe(true);
-    expect(loadSave(storage, valid)).toEqual(state);
-  });
-  it('attrape les erreurs de stockage', () => {
-    const { state } = setup();
-    const broken: StorageLike = {
-      getItem: () => { throw new Error('SecurityError'); },
-      setItem: () => { throw new Error('QuotaExceededError'); },
-    };
-    expect(writeSave(broken, state)).toBe(false);
-    expect(loadSave(broken, valid)).toBeNull();
-    expect(writeSave(undefined, state)).toBe(false);
-    expect(loadSave(undefined, valid)).toBeNull();
   });
 });

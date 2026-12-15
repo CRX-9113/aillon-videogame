@@ -2,22 +2,35 @@ import { SCREEN_H, SCREEN_W } from '../core/constants';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
 import { MAP_START } from '../state/game-state';
-import { isValidPosition, newGameAt } from '../content';
-import { loadSave } from '../state/save';
+import { getLevel, isValidPosition, newGameAt } from '../content';
+import { readSlots, type SlotContent } from '../state/slots';
+import { BUTTON_KEYS, buttonKeysText, keyLabel, moveKeysText } from '../core/keys';
+import { HelpViewer, drawHelp } from '../ui/help';
 import { Menu } from '../ui/menu';
+import { SlotPicker, drawSlotPicker } from '../ui/slot-picker';
 import { COLORS, drawText, textWidth } from '../ui/text';
 import { drawWindow } from '../ui/window';
 import { drawSprite, spriteFrame } from '../render/sprites';
 import type { GameContext } from './context';
-import { GameScene } from './game-scene';
 
-type TitleChoice = 'start' | 'continue';
+export type TitleChoice = 'start' | 'load' | 'help';
 
-const HINTS = [
-  'Flèches, ZQSD ou WASD : se déplacer',
-  'Entrée, Espace ou E : valider',
-  'Esc, Retour ou X : annuler',
-];
+export const TITLE_MESSAGES = {
+  noSave: 'Aucune partie sauvegardée.',
+  emptySlot: 'Cet emplacement est vide.',
+  unreadable: 'Données illisibles : cet emplacement ne peut pas être chargé.',
+} as const;
+
+/** Rappel des touches, construit depuis la table unique `core/keys.ts`. */
+export function titleHints(): string[] {
+  return [
+    `${moveKeysText()} : se déplacer`,
+    `${buttonKeysText('confirm')} : valider`,
+    `${BUTTON_KEYS.cancel.map(keyLabel).join(' / ')} : annuler`,
+  ];
+}
+
+type Mode = { kind: 'root' } | { kind: 'help'; viewer: HelpViewer } | { kind: 'load'; picker: SlotPicker };
 
 /** Quelques étoiles à positions fixes (générateur congruentiel : même ciel à chaque lancement). */
 function makeStars(count: number): { x: number; y: number; bright: boolean }[] {
@@ -28,27 +41,61 @@ function makeStars(count: number): { x: number; y: number; bright: boolean }[] {
 const STARS = makeStars(48);
 
 export class TitleScene implements Scene {
-  private readonly menu: Menu<TitleChoice>;
-  private readonly saved;
+  readonly menu: Menu<TitleChoice>;
+  private mode: Mode = { kind: 'root' };
+  private notice = '';
 
   constructor(private readonly ctx: GameContext) {
-    this.saved = loadSave(ctx.storage, isValidPosition);
+    const hasSave = readSlots(ctx.storage, isValidPosition).some((s) => s.status === 'ok');
     this.menu = new Menu<TitleChoice>([
       { id: 'start', label: 'Lancer le jeu', enabled: true },
-      { id: 'continue', label: 'Continuer', enabled: this.saved !== null },
+      { id: 'load', label: 'Charger', enabled: hasSave },
+      { id: 'help', label: 'Commandes', enabled: true },
     ]);
   }
 
+  get view(): Mode['kind'] {
+    return this.mode.kind;
+  }
+
+  get picker(): SlotPicker | undefined {
+    return this.mode.kind === 'load' ? this.mode.picker : undefined;
+  }
+
   update(input: Input): void {
+    const mode = this.mode;
+    if (mode.kind === 'help') {
+      if (mode.viewer.update(input) === 'close') this.mode = { kind: 'root' };
+    } else if (mode.kind === 'load') {
+      const result = mode.picker.update(input);
+      if (result?.kind === 'close') this.mode = { kind: 'root' };
+      else if (result?.kind === 'pick') this.pick(mode.picker, result.content);
+    } else this.updateRoot(input);
+  }
+
+  private pick(picker: SlotPicker, content: SlotContent): void {
+    if (content.status === 'ok') this.ctx.openGame(content.save.state);
+    else picker.notice = content.status === 'empty' ? TITLE_MESSAGES.emptySlot : TITLE_MESSAGES.unreadable;
+  }
+
+  private updateRoot(input: Input): void {
     if (input.pressed('up')) this.menu.move(-1);
     if (input.pressed('down')) this.menu.move(1);
+    if (input.pressed('up') || input.pressed('down')) this.notice = '';
     if (!input.pressed('confirm')) return;
     const choice = this.menu.selected;
-    if (choice?.id === 'start') this.ctx.stack.replace(new GameScene(this.ctx, newGameAt(MAP_START)));
-    else if (choice?.id === 'continue' && this.saved) this.ctx.stack.replace(new GameScene(this.ctx, this.saved));
+    if (choice?.id === 'start') this.ctx.openGame(newGameAt(MAP_START));
+    else if (choice?.id === 'help') this.mode = { kind: 'help', viewer: new HelpViewer() };
+    else if (choice?.id === 'load') {
+      if (choice.enabled) this.mode = { kind: 'load', picker: new SlotPicker('load', readSlots(this.ctx.storage, isValidPosition)) };
+      else this.notice = TITLE_MESSAGES.noSave;
+    }
   }
 
   render(c: CanvasRenderingContext2D): void {
+    const mode = this.mode;
+    if (mode.kind === 'help') return drawHelp(c, mode.viewer);
+    if (mode.kind === 'load') return drawSlotPicker(c, mode.picker, (id) => getLevel(id).name);
     c.fillStyle = '#0a1030';
     c.fillRect(0, 0, SCREEN_W, SCREEN_H);
     for (const s of STARS) {
@@ -66,13 +113,14 @@ export class TitleScene implements Scene {
     const hero = this.ctx.assets.sprites.guilhem_d_ussel;
     if (hero) drawSprite(c, hero, spriteFrame('down', 0), SCREEN_W / 2 - 16, 90, 2);
 
-    drawWindow(c, 92, 130, 136, 52);
+    drawWindow(c, 92, 130, 136, 68);
     this.menu.items.forEach((item, i) => {
       const y = 140 + i * 16;
       if (i === this.menu.index) drawText(c, '▶', 104, y, COLORS.text);
       drawText(c, item.label, 116, y, item.enabled ? COLORS.text : COLORS.disabled);
     });
 
-    HINTS.forEach((line, i) => drawText(c, line, Math.floor((SCREEN_W - textWidth(line)) / 2), 196 + i * 12, COLORS.disabled));
+    if (this.notice) drawText(c, this.notice, Math.floor((SCREEN_W - textWidth(this.notice)) / 2), 202, COLORS.accent);
+    else titleHints().forEach((line, i) => drawText(c, line, Math.floor((SCREEN_W - textWidth(line)) / 2), 204 + i * 11, COLORS.disabled));
   }
 }

@@ -5,10 +5,10 @@ import { startLoop, startTimerLoop } from './core/loop';
 import { create2dContext, fitCanvas } from './core/renderer';
 import { KeyScript } from './core/script';
 import { SceneStack } from './core/scene';
-import { LEVELS, newGameAt } from './content';
+import { LEVELS, isValidPosition, newGameAt } from './content';
 import { GameScene } from './scenes/game-scene';
 import { TitleScene } from './scenes/title-scene';
-import { browserStorage } from './state/slots';
+import { browserStorage, migrateLegacySave } from './state/slots';
 import type { GameContext } from './scenes/context';
 
 async function main(): Promise<void> {
@@ -30,7 +30,16 @@ async function main(): Promise<void> {
   window.addEventListener('blur', () => input.releaseAll());
 
   const stack = new SceneStack();
-  const game: GameContext = { stack, assets: await loadAssets(), storage: browserStorage() };
+  const storage = browserStorage();
+  migrateLegacySave(storage, isValidPosition, Date.now()); // ancienne sauvegarde unique de la v0 -> emplacement 1
+  const game: GameContext = {
+    stack,
+    assets: await loadAssets(),
+    storage,
+    now: Date.now,
+    openGame: (state) => stack.replace(new GameScene(game, state)),
+    openTitle: () => stack.replace(new TitleScene(game)),
+  };
 
   // `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
   // `?keys=ArrowRight:16,Enter` rejoue des touches (voir core/script.ts).

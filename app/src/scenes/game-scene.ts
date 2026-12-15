@@ -4,7 +4,7 @@ import type { Scene } from '../core/scene';
 import { getItem, getLevel } from '../content';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
-import { writeSave } from '../state/save';
+import { progressSignature } from '../state/slots';
 import { Dialogue } from '../ui/dialogue';
 import { drawHint } from '../ui/hint';
 import { drawText } from '../ui/text';
@@ -16,7 +16,7 @@ import type { ExitDef } from '../world/level';
 import { advanceStep, createWalker, pixelPosition, tryStartMove, type Walker } from '../world/movement';
 import { World } from '../world/world';
 import type { GameContext } from './context';
-import { PauseMenu } from './pause-menu';
+import { PauseMenu, type PauseDeps } from './pause-menu';
 
 const FADE_TICKS = 15;
 const DIALOGUE_BOX = { x: 8, y: 168, w: 304, h: 64 };
@@ -35,6 +35,8 @@ export class GameScene implements Scene {
   private mode: Mode = { kind: 'explore' };
   private confirmBuffered = false;
   private menuBuffered = false;
+  /** Signature de la progression à la dernière sauvegarde ou au dernier chargement. */
+  private savedSignature: string;
 
   constructor(
     private readonly ctx: GameContext,
@@ -42,6 +44,7 @@ export class GameScene implements Scene {
   ) {
     this.world = new World(getLevel(state.mapId), state);
     this.walker = createWalker(state.x, state.y, state.facing);
+    this.savedSignature = progressSignature(state);
   }
 
   get currentMode(): Mode['kind'] {
@@ -49,6 +52,7 @@ export class GameScene implements Scene {
   }
 
   update(input: Input): void {
+    this.state.playTicks++;
     switch (this.mode.kind) {
       case 'explore':
         this.updateExplore(input);
@@ -57,6 +61,8 @@ export class GameScene implements Scene {
         const outcome = this.mode.menu.update(input);
         if (outcome?.kind === 'close') this.mode = { kind: 'explore' };
         else if (outcome?.kind === 'say') this.say(outcome.text);
+        else if (outcome?.kind === 'load') this.ctx.openGame(outcome.state);
+        else if (outcome?.kind === 'quit') this.ctx.openTitle();
         break;
       }
       case 'dialogue':
@@ -82,14 +88,13 @@ export class GameScene implements Scene {
     // Les appuis pendant un pas sont gardés en mémoire et traités à l'arrêt, à la case.
     if (this.menuBuffered) {
       this.confirmBuffered = this.menuBuffered = false;
-      this.mode = { kind: 'menu', menu: new PauseMenu(this.state) };
+      this.mode = { kind: 'menu', menu: new PauseMenu(this.pauseDeps()) };
       return;
     }
     if (this.confirmBuffered) {
       this.confirmBuffered = false;
       const message = interact(this.world, this.state, getItem);
       if (message !== undefined) {
-        this.autosave();
         this.say(message);
         return;
       }
@@ -116,9 +121,16 @@ export class GameScene implements Scene {
     this.state.facing = this.walker.facing;
   }
 
-  private autosave(): void {
-    this.syncState();
-    writeSave(this.ctx.storage, this.state);
+  private pauseDeps(): PauseDeps {
+    return {
+      state: this.state,
+      storage: this.ctx.storage,
+      now: this.ctx.now,
+      hasUnsavedProgress: () => progressSignature(this.state) !== this.savedSignature,
+      markSaved: () => {
+        this.savedSignature = progressSignature(this.state);
+      },
+    };
   }
 
   private say(text: string): void {
@@ -135,7 +147,6 @@ export class GameScene implements Scene {
       Object.assign(this.state, { mapId: exit.to, x: exit.arriveX, y: exit.arriveY, facing: exit.facing });
       this.world = new World(getLevel(exit.to), this.state);
       this.walker = createWalker(exit.arriveX, exit.arriveY, exit.facing);
-      this.autosave();
       mode.phase = 'in';
       mode.t = 0;
     } else {
