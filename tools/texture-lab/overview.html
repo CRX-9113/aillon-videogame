@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Laboratoire de textures — aperçu des 6 rendus</title>
+<style>
+  html, body { margin: 0; background: #17131d; color: #e8dfc8; font: 13px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  h1 { font-size: 17px; margin: 0; padding: 12px 16px 4px; font-weight: 600; }
+  p.sub { margin: 0; padding: 0 16px 10px; color: #a79f8c; }
+  .grid { display: grid; grid-template-columns: repeat(3, 480px); gap: 10px; padding: 0 16px 16px; }
+  .panel { background: #221c2b; border: 1px solid #3a3146; }
+  .panel canvas { display: block; width: 480px; height: 360px; }
+  .cap { padding: 7px 10px 9px; }
+  .cap b { font-size: 14px; }
+  .cap .row { color: #bdb4a0; font-variant-numeric: tabular-nums; }
+  .cap .row span { color: #f0e6c8; }
+</style>
+</head>
+<body>
+<h1>Hôtel du Viguier — rendu actuel et 5 traitements de remaster cuits</h1>
+<p class="sub">Même scène 320×240 logique, mêmes sprites et tuiles sources 16 px. VRAM = RGBA 4 octets/pixel (atlas + 2 sprites + calques). ms/frame : Chrome 159 headless, rendu logiciel, flush forcé.</p>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { loadAssets, buildVariant, present, atlasStats, fmtKB } from './src/lab.js';
+import { VARIANTS } from './src/bake.js';
+const PERF_URL = '../../docs/art/alternatives-sprites/perf-software.json';
+const grid = document.getElementById('grid');
+const assets = await loadAssets();
+let perf = null;
+try { perf = await (await fetch(PERF_URL)).json(); } catch {}
+const NOTES = { 0: 'pixels carrés, aucun traitement', 1: 'EPX ×2 + grain discret, contours teintés', 2: 'Scale3x + dégradés régionaux + relief doux + AO', 3: 'Scale4x + coups de pinceau + patine + fissures', 4: 'quasi sans couleur ajoutée : normales + lumière cuite', 5: 'matériaux + AO + ombres + lueurs, bloom, tilt-shift' };
+for (let v = 0; v <= 5; v++) {
+  const build = buildVariant(v, assets), st = await atlasStats(build);
+  const panel = document.createElement('div'); panel.className = 'panel';
+  const c = document.createElement('canvas'); c.width = 960; c.height = 720; present(build, c);
+  const p = perf?.variants?.[v];
+  const ms = p ? `${p.atlas.flushMs.toFixed(1)} ms` : 'n/a';
+  panel.innerHTML = '';
+  panel.appendChild(c);
+  const cap = document.createElement('div'); cap.className = 'cap';
+  cap.innerHTML = `<b>${VARIANTS[v].label}</b> — ${NOTES[v]}
+    <div class="row">tuile <span>${st.tile} px</span> · atlas <span>${build.atlas.canvas.width}×${build.atlas.canvas.height}</span> · ${p ? `<span>${p.atlas.draws}</span> drawImage/frame · <span>${ms}</span>/frame` : ''}</div>
+    <div class="row">VRAM totale <span>${fmtKB(st.totalVram)}</span> · PNG <span>${fmtKB(st.totalPng)}</span> · variante « map pré-cuite » : <span>${fmtKB(st.bakedMapVram)}</span></div>`;
+  panel.appendChild(cap); grid.appendChild(panel);
+}
+window.__ready = true;
+</script>
+</body>
+</html>
