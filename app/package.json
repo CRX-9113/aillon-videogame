@@ -1,0 +1,19 @@
+{
+  "name": "marseille-1198-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Marseille, 1198 : Le Chant du Troubadour — v0 (écran d'accueil + sandbox)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
