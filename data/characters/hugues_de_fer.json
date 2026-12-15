@@ -1,0 +1,16 @@
+{
+  "id": "hugues_de_fer",
+  "name": "Hugues de Fer",
+  "class": "Viguier / Croisé",
+  "role": "tank",
+  "joins": "ch1.s2",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [],
+  "notes": "Gros PV, protège les alliés, ouvre l'accès aux quartiers officiels."
+}

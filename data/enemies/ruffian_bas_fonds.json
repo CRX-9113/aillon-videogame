@@ -1,0 +1,20 @@
+{
+  "id": "ruffian_bas_fonds",
+  "name": "Ruffian des bas-fonds",
+  "tier": "base",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Rackette les témoins ; attaque en groupe de trois.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

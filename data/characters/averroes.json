@@ -1,0 +1,18 @@
+{
+  "id": "averroes",
+  "name": "Averroès (Ibn Rushd)",
+  "class": "Médecin-Philosophe",
+  "role": "healer",
+  "joins": "ch1.s2",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [
+    "onguent_d_ibn_rushd"
+  ],
+  "notes": "Soins par les plantes, guérit le poison, analyse les indices."
+}

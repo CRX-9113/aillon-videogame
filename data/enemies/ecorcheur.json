@@ -1,0 +1,20 @@
+{
+  "id": "ecorcheur",
+  "name": "Écorcheur",
+  "tier": "base",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Bande armée des routes de Provence.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

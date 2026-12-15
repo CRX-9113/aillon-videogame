@@ -1,0 +1,10 @@
+{
+  "id": "vol_a_la_tire",
+  "name": "Vol à la tire",
+  "owner": "bartolomeo",
+  "kind": "steal",
+  "target": "enemy",
+  "mp_cost": null,
+  "effect": "Dérobe un objet à un ennemi en combat.",
+  "learned_at": "ch2.s2"
+}

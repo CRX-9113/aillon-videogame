@@ -1,0 +1,20 @@
+{
+  "id": "mercenaire_genois",
+  "name": "Mercenaire génois",
+  "tier": "dungeon",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Escorte du Borgne de Gênes.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

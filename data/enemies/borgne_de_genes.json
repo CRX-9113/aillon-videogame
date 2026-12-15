@@ -1,0 +1,20 @@
+{
+  "id": "borgne_de_genes",
+  "name": "Le Borgne de Gênes",
+  "tier": "mini_boss",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Chef des mercenaires, hache redoutable, fuit à la nage et lâche le Parchemin scellé.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

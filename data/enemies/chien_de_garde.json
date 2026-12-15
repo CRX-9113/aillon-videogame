@@ -1,0 +1,20 @@
+{
+  "id": "chien_de_garde",
+  "name": "Chien de garde",
+  "tier": "dungeon",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Accompagne les contrebandiers.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

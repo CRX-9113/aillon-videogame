@@ -1,0 +1,20 @@
+{
+  "id": "commanditaire_final",
+  "name": "Commanditaire final",
+  "tier": "boss",
+  "chapters": [
+    "ch5"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Instigateur retranché dans le bastion ; combat en deux phases. Identité à définir (story).",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

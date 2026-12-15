@@ -1,0 +1,20 @@
+{
+  "id": "contrebandier_genois",
+  "name": "Contrebandier génois",
+  "tier": "dungeon",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Garde des entrepôts et des caves.",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

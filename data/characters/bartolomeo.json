@@ -1,0 +1,18 @@
+{
+  "id": "bartolomeo",
+  "name": "Bartoloméo",
+  "class": "Saltimbanque",
+  "role": "rogue",
+  "joins": "ch2.s2",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [
+    "vol_a_la_tire"
+  ],
+  "notes": "Esquive, vol en combat, rumeurs. Duo avec Anna Maria."
+}

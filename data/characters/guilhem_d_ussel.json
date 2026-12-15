@@ -1,0 +1,18 @@
+{
+  "id": "guilhem_d_ussel",
+  "name": "Guilhem d'Ussel",
+  "class": "Chevalier Troubadour",
+  "role": "hero",
+  "joins": "ch1.s1",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [
+    "chant_de_vielle"
+  ],
+  "notes": "Héros, épée polyvalente, meneur de l'enquête."
+}

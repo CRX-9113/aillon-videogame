@@ -1,0 +1,20 @@
+{
+  "id": "coupe_jarret_port",
+  "name": "Coupe-jarret du port",
+  "tier": "base",
+  "chapters": [
+    "ch1"
+  ],
+  "stats": {
+    "hp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "behavior": "Intimide le viguier ; ennemi tutoriel (attaque simple).",
+  "rewards": {
+    "exp": null,
+    "deniers": null,
+    "drops": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "anna_maria",
+  "name": "Anna Maria",
+  "class": "Saltimbanque",
+  "role": "rogue",
+  "joins": "ch2.s2",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [],
+  "notes": "Agile, franchit obstacles et leviers (énigme des caves). Duo avec Bartoloméo."
+}

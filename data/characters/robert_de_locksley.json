@@ -1,0 +1,16 @@
+{
+  "id": "robert_de_locksley",
+  "name": "Robert de Locksley",
+  "class": "Archer d'Angleterre",
+  "role": "ranger",
+  "joins": "ch2.s3",
+  "stats": {
+    "hp": null,
+    "mp": null,
+    "atk": null,
+    "def": null,
+    "agi": null
+  },
+  "skills": [],
+  "notes": "Dégâts critiques à distance, neutralise ennemis agiles et guetteurs."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bourse_du_viguier",
+  "name": "Bourse du Viguier",
+  "kind": "quest",
+  "price": 100,
+  "effect": "Contient 100 deniers (récompense fin ch1)."
+}
