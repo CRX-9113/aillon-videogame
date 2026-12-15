@@ -26,6 +26,8 @@ export interface GameState {
   /** Clés `carte:x,y` des coffres déjà ouverts / des portes déjà déverrouillées. */
   openedChests: Set<string>;
   openedDoors: Set<string>;
+  /** Temps de jeu cumulé, en ticks de 1/60 s. */
+  playTicks: number;
 }
 
 export const MAP_START = 'sandbox_hotel';
@@ -67,6 +69,7 @@ export function newGameState(mapId: string, x: number, y: number, facing: Direct
     inventory: [],
     openedChests: new Set(),
     openedDoors: new Set(),
+    playTicks: 0,
   };
 }
 

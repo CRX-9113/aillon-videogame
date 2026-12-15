@@ -1,13 +1,9 @@
 import type { Direction } from '../core/input';
 import type { GameState, Hero, InventoryEntry } from './game-state';
+import type { StorageLike } from './slots';
 
 export const SAVE_KEY = 'marseille1198.save';
 export const SAVE_VERSION = 1;
-
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
 
 const FACINGS: readonly string[] = ['up', 'down', 'left', 'right'];
 const HERO_FIELDS = ['level', 'hp', 'maxHp', 'mp', 'maxMp', 'gold', 'exp'] as const;
@@ -81,16 +77,8 @@ export function parseSave(raw: string, isValidPosition: (mapId: string, x: numbe
     inventory,
     openedChests: new Set(data.openedChests),
     openedDoors: new Set(data.openedDoors),
+    playTicks: 0,
   };
-}
-
-/** `localStorage` peut être absent ou lever (navigation privée, quota) : on retombe sur `undefined`. */
-export function browserStorage(): StorageLike | undefined {
-  try {
-    return window.localStorage;
-  } catch {
-    return undefined;
-  }
 }
 
 export function writeSave(storage: StorageLike | undefined, state: GameState): boolean {

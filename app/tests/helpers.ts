@@ -5,6 +5,7 @@ import { newGameAt } from '../src/content';
 import type { GameContext } from '../src/scenes/context';
 import { GameScene } from '../src/scenes/game-scene';
 import type { GameState } from '../src/state/game-state';
+import type { StorageLike } from '../src/state/slots';
 
 export function makeContext(): GameContext {
   return { stack: new SceneStack(), assets: {} as Assets, storage: undefined };
@@ -41,3 +42,9 @@ export function drive(scene: Scene, input: Input, keys: string[]): void {
     input.keyUp(key);
   }
 }
+
+/** Stockage en mémoire ; `data` permet d'inspecter ou de corrompre les clés. */
+export const memory = (): StorageLike & { data: Map<string, string> } => {
+  const data = new Map<string, string>();
+  return { data, getItem: (k) => data.get(k) ?? null, setItem: (k, v) => void data.set(k, v) };
+};

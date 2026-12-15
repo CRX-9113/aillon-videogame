@@ -8,7 +8,7 @@ import { SceneStack } from './core/scene';
 import { LEVELS, newGameAt } from './content';
 import { GameScene } from './scenes/game-scene';
 import { TitleScene } from './scenes/title-scene';
-import { browserStorage } from './state/save';
+import { browserStorage } from './state/slots';
 import type { GameContext } from './scenes/context';
 
 async function main(): Promise<void> {

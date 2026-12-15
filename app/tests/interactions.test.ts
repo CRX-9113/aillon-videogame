@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getItem, getLevel } from '../src/content';
 import { addItem, countItem, healHero, newGameState, removeItem, type GameState } from '../src/state/game-state';
-import { SAVE_KEY, loadSave, parseSave, serializeSave, writeSave, type StorageLike } from '../src/state/save';
+import { SAVE_KEY, loadSave, parseSave, serializeSave, writeSave } from '../src/state/save';
+import type { StorageLike } from '../src/state/slots';
 import { ACTION_LABELS, MESSAGES, contextLabel, interact, resolveContext, useItem } from '../src/world/interactions';
 import { World } from '../src/world/world';
 
