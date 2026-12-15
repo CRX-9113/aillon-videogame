@@ -1,6 +1,7 @@
 import { NullBackend, WebAudioBackend, type AudioBackend } from './backend';
 import { describeReport, loadSfx, type LoadReport } from './loader';
 import { AudioManager } from './manager';
+import type { SettingsStorage } from './settings';
 import { bundledSfxSource } from './sfx-files';
 
 export interface AudioSystem {
@@ -14,9 +15,9 @@ export interface AudioSystem {
  * Démarre l'audio : manager + backend Web Audio (ou muet si indisponible) et chargement des sons en arrière-plan.
  * Le jeu n'attend pas ce chargement ; tout échec est journalisé discrètement et laisse le jeu silencieux.
  */
-export function startAudio(): AudioSystem {
+export function startAudio(storage?: SettingsStorage): AudioSystem {
   const backend: AudioBackend = WebAudioBackend.isSupported() ? new WebAudioBackend() : new NullBackend();
-  const manager = new AudioManager(backend);
+  const manager = new AudioManager(backend, { storage });
   const ready = loadSfx(manager, backend, bundledSfxSource())
     .then((report) => {
       console.info(`[audio] ${describeReport(report)}`);

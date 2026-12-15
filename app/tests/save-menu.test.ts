@@ -28,16 +28,16 @@ const menuAt = (game: ReturnType<typeof setup>, index: number) => {
   game.press('Escape');
   for (let i = 0; i < index; i++) game.press('ArrowDown');
 };
-const SAVE = 3;
-const LOAD = 4;
-const QUIT = 5;
+const SAVE = 4;
+const LOAD = 5;
+const QUIT = 6;
 
 describe('menu du jeu : entrées', () => {
-  it('Statut, Objets, Commandes, Sauvegarder, Charger, Quitter', () => {
+  it('Statut, Objets, Commandes, Son, Sauvegarder, Charger, Quitter', () => {
     const game = setup();
     game.press('Escape');
     const menu = (game.scene as unknown as { mode: { menu: { root: { items: { label: string }[] } } } }).mode.menu;
-    expect(menu.root.items.map((i) => i.label)).toEqual(['Statut', 'Objets', 'Commandes', 'Sauvegarder', 'Charger', 'Quitter']);
+    expect(menu.root.items.map((i) => i.label)).toEqual(['Statut', 'Objets', 'Commandes', 'Son : 100 %', 'Sauvegarder', 'Charger', 'Quitter']);
   });
   it('Charger est grisé sans sauvegarde et répond par un message', () => {
     const game = setup();

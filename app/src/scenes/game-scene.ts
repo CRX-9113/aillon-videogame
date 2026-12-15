@@ -124,6 +124,7 @@ export class GameScene implements Scene {
   private pauseDeps(): PauseDeps {
     return {
       state: this.state,
+      audio: this.ctx.audio,
       storage: this.ctx.storage,
       now: this.ctx.now,
       hasUnsavedProgress: () => progressSignature(this.state) !== this.savedSignature,

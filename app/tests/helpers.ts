@@ -1,4 +1,6 @@
 import type { Assets } from '../src/assets';
+import { MockBackend } from '../src/audio/backend';
+import { AudioManager } from '../src/audio/manager';
 import { Input } from '../src/core/input';
 import { SceneStack, type Scene } from '../src/core/scene';
 import { newGameAt } from '../src/content';
@@ -16,6 +18,7 @@ export function makeContext(storage?: StorageLike): GameContext {
   const ctx: GameContext = {
     stack,
     assets: {} as Assets,
+    audio: new AudioManager(new MockBackend(), { storage }),
     storage,
     now: () => FIXED_NOW,
     openGame: (state) => stack.replace(new GameScene(ctx, state)),

@@ -1,3 +1,5 @@
+import { SOUND_LEVEL_LABELS } from '../audio/settings';
+import type { AudioManager } from '../audio/manager';
 import type { Input } from '../core/input';
 import { getItem, getLevel, isValidPosition } from '../content';
 import type { GameState } from '../state/game-state';
@@ -11,12 +13,13 @@ import { drawWindow } from '../ui/window';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
 import { MESSAGES, useItem } from '../world/interactions';
 
-export type MenuId = 'status' | 'items' | 'help' | 'save' | 'load' | 'quit';
+export type MenuId = 'status' | 'items' | 'help' | 'sound' | 'save' | 'load' | 'quit';
 
 const ENTRIES: readonly { id: MenuId; label: string }[] = [
   { id: 'status', label: 'Statut' },
   { id: 'items', label: 'Objets' },
   { id: 'help', label: 'Commandes' },
+  { id: 'sound', label: 'Son' },
   { id: 'save', label: 'Sauvegarder' },
   { id: 'load', label: 'Charger' },
   { id: 'quit', label: 'Quitter' },
@@ -44,6 +47,7 @@ export type PauseOutcome =
 /** Ce dont le menu a besoin du jeu en cours (injecté : testable sans canvas ni navigateur). */
 export interface PauseDeps {
   state: GameState;
+  audio: AudioManager;
   storage: StorageLike | undefined;
   now: () => number;
   /** Vrai si la progression a changé depuis la dernière sauvegarde ou le dernier chargement. */
@@ -61,6 +65,11 @@ type Mode =
 
 const SUB_X = 112;
 
+/** Libellé de l'entrée « Son » : `Son : 100 %`, `Son : 50 %` ou `Son : coupé`. */
+export function soundLabel(audio: AudioManager): string {
+  return `Son : ${SOUND_LEVEL_LABELS[audio.level]}`;
+}
+
 /** Menu du joueur (Échap / M / X) : fenêtre de commandes à gauche, sous-fenêtres à droite. */
 export class PauseMenu {
   readonly root: Menu<MenuId>;
@@ -72,11 +81,12 @@ export class PauseMenu {
       status: true,
       items: deps.state.inventory.length > 0,
       help: true,
+      sound: true,
       save: deps.storage !== undefined,
       load: canLoad,
       quit: true,
     };
-    const items: MenuItem<MenuId>[] = ENTRIES.map((e) => ({ id: e.id, label: e.label, enabled: enabled[e.id] }));
+    const items: MenuItem<MenuId>[] = ENTRIES.map((e) => ({ id: e.id, label: e.id === 'sound' ? soundLabel(deps.audio) : e.label, enabled: enabled[e.id] }));
     this.root = new Menu(items);
   }
 
@@ -131,6 +141,10 @@ export class PauseMenu {
       }
       case 'help':
         this.mode = { kind: 'help', viewer: new HelpViewer() };
+        return undefined;
+      case 'sound':
+        this.deps.audio.cycleLevel();
+        entry.label = soundLabel(this.deps.audio);
         return undefined;
       case 'save':
         if (!entry.enabled) return { kind: 'say', text: MENU_MESSAGES.noStorage };

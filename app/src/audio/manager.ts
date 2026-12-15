@@ -1,4 +1,14 @@
 import { MAX_VOICES, type AudioBackend, type DecodedSound } from './backend';
+import {
+  loadSettings,
+  nextLevel,
+  saveSettings,
+  settingsForLevel,
+  soundLevel,
+  type AudioSettings,
+  type SettingsStorage,
+  type SoundLevel,
+} from './settings';
 import type { SoundId } from './sound-ids';
 
 /** Un son prêt à jouer : variantes décodées + réglages du manifeste. */
@@ -23,6 +33,8 @@ export interface AudioManagerOptions {
   maxVoices?: number;
   /** Intervalle minimum entre deux lectures d'un même son, en ms. */
   minIntervalMs?: Partial<Record<SoundId, number>>;
+  /** Stockage des réglages (volume, mute) ; sans lui, les réglages ne durent que la session. */
+  storage?: SettingsStorage;
 }
 
 /** Sons qui peuvent être déclenchés en rafale (pivoter contre un mur avec la touche maintenue). */
@@ -59,6 +71,7 @@ export class AudioManager {
   private voices = 0;
   private volume = 1;
   private muted = false;
+  private readonly storage: SettingsStorage | undefined;
 
   constructor(
     private readonly backend: AudioBackend,
@@ -68,6 +81,8 @@ export class AudioManager {
     this.now = options.now ?? Date.now;
     this.maxVoices = options.maxVoices ?? MAX_VOICES;
     this.minIntervals = options.minIntervalMs ?? DEFAULT_MIN_INTERVALS;
+    this.storage = options.storage;
+    this.configure(loadSettings(this.storage));
   }
 
   register(id: string, sound: LoadedSound): void {
@@ -97,6 +112,23 @@ export class AudioManager {
     this.volume = Math.min(Math.max(Number.isFinite(settings.volume) ? settings.volume : 1, 0), 1);
     this.muted = settings.muted;
     this.backend.setMasterVolume(this.muted ? 0 : this.volume);
+  }
+
+  get settings(): AudioSettings {
+    return { volume: this.volume, muted: this.muted };
+  }
+
+  get level(): SoundLevel {
+    return soundLevel(this.settings);
+  }
+
+  /** Entrée « Son » du menu : 100 % -> 50 % -> coupé ; applique et persiste. Renvoie le nouveau niveau. */
+  cycleLevel(): SoundLevel {
+    const level = nextLevel(this.level);
+    const settings = settingsForLevel(level);
+    this.configure(settings);
+    saveSettings(this.storage, settings);
+    return level;
   }
 
   play(id: SoundId, options: PlayOptions = {}): void {
