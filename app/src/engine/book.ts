@@ -1,6 +1,6 @@
 import type { GameState } from '../state/game-state';
 import { evaluate } from './conditions';
-import type { AddedNpc, CellRule, ChapterBook, EnterHook, Guard, MapScripts, ScriptRef, Trigger } from './types';
+import type { AddedNpc, CellRule, ChapterBook, EncounterZone, EnterHook, Guard, MapScripts, ScriptRef, Trigger } from './types';
 
 const doneFlag = (id: string): string => `done_${id}`;
 
@@ -22,6 +22,14 @@ export class Book {
 
   triggerAt(mapId: string, x: number, y: number): Trigger | undefined {
     return (this.map(mapId).triggers ?? []).find((t) => within(t.at, x, y) && this.available(t.id, t.once, t.when));
+  }
+
+  /** Rencontre aléatoire à tirer sur cette case : zone applicable, groupe choisi, ou rien. `rng` renvoie [0, 1). */
+  rollEncounter(mapId: string, x: number, y: number, rng: () => number): { zone: EncounterZone; enemies: readonly string[] } | undefined {
+    const zone = (this.map(mapId).encounters ?? []).find((z) => within(z.at, x, y) && evaluate(this.state, z.when));
+    if (!zone || zone.groups.length === 0 || rng() >= zone.rate) return undefined;
+    const enemies = zone.groups[Math.min(zone.groups.length - 1, Math.floor(rng() * zone.groups.length))];
+    return enemies ? { zone, enemies } : undefined;
   }
 
   /** Dialogue scripté d'un PNJ (premier `talk` dont la condition est vraie). */

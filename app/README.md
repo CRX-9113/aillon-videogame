@@ -149,13 +149,19 @@ Chaque emplacement affiche lieu, niveau, PV, or, date/heure et temps de jeu.
 
 Un chapitre = un JSON `src/content/chN.json` (types dans `src/engine/types.ts`), sans code spécifique : `Lancer le jeu` ouvre `ch1` (`?autostart=ch1` en dev).
 
-- `scripts` : commandes `say`, `system`, `card`, `choice` (`again` repose la question), `set/clear/if/run/end`, `join/leave` (compagnons), `clue` (Carnet, +8 EXP à l'équipe), `give/take/gold/exp/heal`, `battle` (combat scripté, `onVictory/onFlee`, défaite = on recommence), `fade/wait/teleport`, `save` (point `sv_*`), `showNpc/hideNpc/moveNpc/faceNpc`, `openChest`, `night`.
+- `scripts` : commandes `say`, `system`, `card`, `choice` (`again` repose la question), `set/clear/if/run/end`, `join/leave` (compagnons), `clue` (Carnet, +8 EXP à l'équipe), `give/take/gold/exp/heal`, `battle` (combat scripté, `onVictory/onFlee` ; `onDefeat` : `checkpoint` par défaut = retour au dernier point `sv_*` du chapitre ou au début de la scène, équipe soignée, `retry` = on recommence le combat, `continue`), `fade/wait/teleport`, `save` (point `sv_*`), `showNpc/hideNpc/moveNpc/faceNpc`, `openChest`, `openDoor` (déverrouille une porte sans clé), `night`, `chapter` (enchaîne sur le livre d'un autre chapitre, état conservé).
 - `maps.<carte>` : `onEnter` (`once`), `triggers` (case ou rectangle), `npcs` (visibilité, dialogues conditionnels), `addNpcs`, `cells` (remplace texte/coffre), `guards` (case infranchissable tant que la condition est fausse).
-- Conditions : `flag`, `!flag`, `item:x`, `clue:x`, `party:x`, tableau = ET, `{or}`, `{not}`.
+- `maps.<carte>.encounters` : zones de rencontres aléatoires (`at` = rectangle, `rate` par pas, `groups` d'ennemis tirés au hasard, `when`, `intro`) ; 6 pas de grâce après chaque arrivée/combat, fuite possible, défaite = équipe remise sur pied.
+- `start` peut porter l'état d'entrée d'un chapitre : `level`, `companions`, `flags`, `clues` (utilisé par `?autostart=chN`).
+- Conditions : `flag`, `!flag`, `item:x`, `clue:x`, `party:x`, `gold:n` (au moins n deniers), tableau = ET, `{or}`, `{not}`.
 - `engine/validate.ts` vérifie un livre (références, coordonnées, drapeaux jamais posés, glyphes de la police) : `tests/chapter.test.ts`. Pas de capitales accentuées dans les textes (la police n'en a pas).
 - Le Carnet (menu pause) liste les indices ; l'état de partie sauvegarde drapeaux, indices et compagnons.
 
-Pour ajouter ch2 : écrire `ch2.json` et ajouter ses cartes `loc_*` au glob de `src/content.ts`.
+**ch3** (« Les Chemins de Provence », `?autostart=ch3`) : carte du monde, auberge, camp d'écorcheurs (poudre/feu persan, 3 vagues, chef facultatif), village-étape (costumier, boutique), pied des Baux. Boutiques et repos d'auberge sont écrits en JSON (`choice` + `gold:n` + `gold` négatif + `give`). Feu persan : objet de combat de zone (40 dégâts, brûlure 30 %), sans tir ami. Au plus 4 combattants (Guilhem + 3 premiers compagnons) ; les autres restent en réserve et gagnent l'EXP.
+Limites ch3 : équipement (costumes exceptés, sans effet), compétences nouvelles (Anna, Locksley, Hugues, Nedjm), phases du chef, flèches/résine en combat et composition d'équipe non gérés.
+
+**ch2** (« Sept contre les Baux », fin de ch1 → ch2 automatique, ou `?autostart=ch2`) : Ville Basse (achats et repos écrits en JSON), recrutements de Locksley, Bartolomeo, Anna et Nedjm, tanneries (3 vagues), conseil de guerre, annexe facultative (entrepôt, caves, Borgne de Gênes). Équipe : Guilhem + 3 compagnons combattent ; menu pause **Equipe** pour échanger actifs et réserve (la réserve gagne la moitié de l'EXP de combat). Le point de reprise après défaite n'est gardé qu'en mémoire (après un chargement : début de la scène).
+Limites ch2 : équipement sans effet sur les stats, compétences nouvelles (tir précis, vol à la tire…) non gérées, enchaînement ch2 → ch3 non câblé.
 
 ## Limites connues de la v0
 
@@ -168,3 +174,16 @@ Pour ajouter ch2 : écrire `ch2.json` et ajouter ses cartes `loc_*` au glob de `
 - Les stats de départ (PV 12/30…) sont des placeholders et s'affichent telles quelles dans les emplacements.
 - Son : rien n'a été écouté par les développeurs de l'app ; l'équilibre des volumes, le rythme des pas et la hauteur des variantes sont à valider à l'oreille. Le premier appui de touche sert à débloquer l'audio (son éventuel de cet appui perdu). Pas de musique, pas de curseur de volume fin (3 positions).
 - Assets manquants : coffre ouvert, porte ouverte (intérieur), escalier montant/descendant distincts, panneau, coins de tapis, PNJ génériques.
+
+## Chapitre 4 (château des Baux)
+
+`?autostart=ch4` — contenu : `src/content/ch4.json`. Extensions du moteur (toutes optionnelles) :
+- `team` (op + `start.team`) : équipe active ; `partyFromState` ne garde que ces ids. Sans `team`, comportement inchangé.
+- `minigame` (`rhythm` | `archery` | `dosage`, `onWin`, `onFail`, `retry`) ; logique pure dans `src/core/minigames.ts`.
+- `timer` / `timerStop` : compte à rebours d'exploration (en pause pendant les combats), `onExpire`.
+- `battle` : `enemyHp` (fraction initiale du boss), `atkMult`, `phase {below?, turns?}` + `onPhase` pour les combats de boss en phases.
+- Une sortie vers une carte non chargée est ignorée ; `arrive` est facultatif.
+
+## Chapitre 5 et épilogue
+
+`?autostart=ch5` (hôtel du Viguier, niveau 11, 6 compagnons) et `?autostart=epilogue` (quais, niveau 14) — contenu : `src/content/ch5.json`, `src/content/epilogue.json`. Sans extension du moteur : enquête finale (Ville Basse reliée par `triggers`/`guards` du livre), tanneries en vagues, recoupement du Carnet en choix, boss Aurélien en 2 phases (`phase` + `onPhase`, puis `enemyHp: 0.5`), jugement, adieux, mini-jeu de rythme facultatif (`minigame rhythm`) et carton FIN. Limite : la défense −30 % de la phase 2 n'est pas gérée par le moteur de phases.

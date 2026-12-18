@@ -3,6 +3,7 @@ import type { SfxEvent } from '../audio/events';
 import type { AudioManager } from '../audio/manager';
 import type { Input } from '../core/input';
 import { getClue, getItem, getLevel, isValidPosition } from '../content';
+import { ACTIVE_COMPANIONS } from '../core/progression';
 import { countItem, type GameState } from '../state/game-state';
 import { readSlots, writeSlot, type SlotNumber, type StorageLike } from '../state/slots';
 import { Carnet, drawCarnet } from '../ui/carnet';
@@ -15,10 +16,11 @@ import { drawWindow } from '../ui/window';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
 import { MESSAGES, useItem } from '../world/interactions';
 
-export type MenuId = 'status' | 'items' | 'carnet' | 'help' | 'sound' | 'save' | 'load' | 'quit';
+export type MenuId = 'status' | 'team' | 'items' | 'carnet' | 'help' | 'sound' | 'save' | 'load' | 'quit';
 
 const ENTRIES: readonly { id: MenuId; label: string }[] = [
   { id: 'status', label: 'Statut' },
+  { id: 'team', label: 'Equipe' },
   { id: 'items', label: 'Objets' },
   { id: 'carnet', label: 'Carnet' },
   { id: 'help', label: 'Commandes' },
@@ -35,6 +37,7 @@ export const MENU_MESSAGES = {
   noSave: 'Il n’y a aucune partie sauvegardée.',
   emptySlot: 'Cet emplacement est vide.',
   unreadable: 'Données illisibles : cet emplacement ne peut pas être chargé.',
+  teamFull: 'Toute l’équipe combat déjà.',
   confirmQuit: 'Retourner à l’écran titre ? (la progression non sauvegardée sera perdue)',
   confirmLoad: 'Charger cette partie ? (la progression non sauvegardée sera perdue)',
   confirmOverwrite: (slot: SlotNumber) => `Remplacer la sauvegarde de l’emplacement ${slot} ?`,
@@ -62,6 +65,7 @@ type Mode =
   | { kind: 'root' }
   | { kind: 'status' }
   | { kind: 'items'; menu: Menu<string> }
+  | { kind: 'team'; menu: Menu<string>; picked?: number }
   | { kind: 'carnet'; carnet: Carnet }
   | { kind: 'help'; viewer: HelpViewer }
   | { kind: 'slots'; picker: SlotPicker }
@@ -87,6 +91,7 @@ export class PauseMenu {
     const canLoad = readSlots(deps.storage, isValidPosition).some((s) => s.status === 'ok');
     const enabled: Record<MenuId, boolean> = {
       status: true,
+      team: deps.state.companions.length > ACTIVE_COMPANIONS,
       items: deps.state.inventory.length > 0,
       carnet: true,
       help: true,
@@ -95,7 +100,7 @@ export class PauseMenu {
       load: canLoad,
       quit: true,
     };
-    const items: MenuItem<MenuId>[] = ENTRIES.filter((e) => e.id !== 'carnet' || deps.state.chapter !== undefined).map((e) => ({ id: e.id, label: e.id === 'sound' ? soundLabel(deps.audio) : e.label, enabled: enabled[e.id] }));
+    const items: MenuItem<MenuId>[] = ENTRIES.filter((e) => (e.id !== 'carnet' && e.id !== 'team') || deps.state.chapter !== undefined).map((e) => ({ id: e.id, label: e.id === 'sound' ? soundLabel(deps.audio) : e.label, enabled: enabled[e.id] }));
     this.root = new Menu(items);
     if (start === 'save') this.openSlots('save');
   }
@@ -130,6 +135,8 @@ export class PauseMenu {
         return undefined;
       case 'items':
         return this.updateItems(input, mode.menu);
+      case 'team':
+        return this.updateTeam(input, mode);
       case 'carnet': {
         const { sound, close } = mode.carnet.update(input);
         if (sound) this.sfx(sound);
@@ -167,6 +174,10 @@ export class PauseMenu {
     switch (entry.id) {
       case 'status':
         this.mode = { kind: 'status' };
+        return undefined;
+      case 'team':
+        if (!entry.enabled) return { kind: 'say', text: MENU_MESSAGES.teamFull };
+        this.mode = { kind: 'team', menu: new Menu(this.teamItems()) };
         return undefined;
       case 'items': {
         if (this.deps.state.inventory.length === 0) return { kind: 'say', text: MESSAGES.emptyBag };
@@ -210,6 +221,42 @@ export class PauseMenu {
       const text = useItem(state, id, getItem);
       this.sfx(countItem(state, id) < before ? 'potionUse' : 'error'); // rien consommé = sans effet
       return { kind: 'say', text };
+    }
+    return undefined;
+  }
+
+  private teamItems(picked?: number): MenuItem<string>[] {
+    return this.deps.state.companions.map((c, i) => ({
+      id: c.id,
+      label: `${i === picked ? '*' : ''}${c.name}  ${i < ACTIVE_COMPANIONS ? 'Actif' : 'Reserve'}`,
+      enabled: true,
+    }));
+  }
+
+  /** Équipe : choisir deux compagnons pour échanger leur place ; les trois premiers combattent, les autres restent en réserve. */
+  private updateTeam(input: Input, mode: Extract<Mode, { kind: 'team' }>): PauseOutcome | undefined {
+    const { menu } = mode;
+    if (input.pressed('up')) menu.move(-1);
+    if (input.pressed('down')) menu.move(1);
+    if (input.pressed('up') || input.pressed('down')) this.sfx('menuMove');
+    if (input.pressed('cancel')) {
+      this.sfx('menuCancel');
+      this.mode = { kind: 'root' };
+    } else if (input.pressed('confirm')) {
+      this.sfx('menuConfirm');
+      const { companions } = this.deps.state;
+      const index = menu.index;
+      if (mode.picked === undefined) mode.picked = index;
+      else {
+        const from = mode.picked;
+        const a = companions[from];
+        const b = companions[index];
+        if (a && b && from !== index) [companions[from], companions[index]] = [b, a];
+        mode.picked = undefined;
+      }
+      const next = new Menu(this.teamItems(mode.picked));
+      next.index = index;
+      mode.menu = next;
     }
     return undefined;
   }
@@ -300,9 +347,11 @@ export class PauseMenu {
       case 'root':
       case 'status':
       case 'items':
+      case 'team':
       case 'carnet':
         this.drawRoot(c);
         if (mode.kind === 'status') this.drawStatus(c);
+        else if (mode.kind === 'team') this.drawTeam(c, mode.menu);
         else if (mode.kind === 'items') this.drawItems(c, mode.menu);
         else if (mode.kind === 'carnet') drawCarnet(c, mode.carnet);
     }
@@ -348,15 +397,28 @@ export class PauseMenu {
     const y = 8;
     const w = 200;
     const members = [hero, ...companions];
-    drawWindow(c, x, y, w, 24 + members.length * 3 * LINE_HEIGHT);
+    const per = members.length > 5 ? 2 : 3;
+    drawWindow(c, x, y, w, 24 + members.length * per * LINE_HEIGHT);
     members.forEach((m, i) => {
-      const ty = y + 10 + i * 3 * LINE_HEIGHT;
+      const ty = y + 10 + i * per * LINE_HEIGHT;
       drawText(c, m.name, x + 12, ty);
       const level = `Niv ${m.level}`;
       drawText(c, level, x + w - 12 - textWidth(level), ty);
       drawText(c, `PV ${m.hp}/${m.maxHp}   PM ${m.mp}/${m.maxMp}`, x + 12, ty + LINE_HEIGHT);
     });
-    drawText(c, `Or ${hero.gold}`, x + 12, y + 10 + members.length * 3 * LINE_HEIGHT - LINE_HEIGHT);
+    drawText(c, `Or ${hero.gold}`, x + 12, y + 10 + members.length * per * LINE_HEIGHT - (per === 3 ? LINE_HEIGHT : 0));
+  }
+
+  private drawTeam(c: CanvasRenderingContext2D, menu: Menu<string>): void {
+    const x = SUB_X;
+    const y = 8;
+    drawWindow(c, x, y, 196, 40 + menu.items.length * LINE_HEIGHT);
+    drawText(c, 'Echanger deux compagnons', x + 8, y + 10);
+    menu.items.forEach((item, i) => {
+      const ty = y + 28 + i * LINE_HEIGHT;
+      if (i === menu.index) drawText(c, '▶', x + 8, ty);
+      drawText(c, item.label, x + 8 + ADVANCE * 2, ty);
+    });
   }
 
   private drawItems(c: CanvasRenderingContext2D, menu: Menu<string>): void {

@@ -46,6 +46,8 @@ export interface GameState {
   clues: string[];
   /** Compagnons de l'équipe, dans l'ordre de recrutement (le héros n'en fait pas partie). */
   companions: Companion[];
+  /** Équipe scindée (ch4) : ids de ceux qui jouent et combattent (Guilhem compris s'il en fait partie), le premier est dessiné ; absent = tout le monde. */
+  team?: string[];
   /** Temps de jeu cumulé, en ticks de 1/60 s. */
   playTicks: number;
 }

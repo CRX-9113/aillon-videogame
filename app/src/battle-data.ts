@@ -1,4 +1,4 @@
-import { Battle, DEFAULT_SKILLS, buildCharacter, buildEnemy, buildSkill, labelDuplicates, type Combatant, type Rng, type SkillDef } from './core/battle';
+import { Battle, DEFAULT_SKILLS, MAX_PARTY, buildCharacter, buildEnemy, buildSkill, labelDuplicates, type Combatant, type Rng, type SkillDef } from './core/battle';
 import { HERO_ID, statsAtLevel } from './core/progression';
 import { DEFAULT_CHARACTER_STATS, FALLBACK_CHARACTER_STATS, type BaseStats } from './core/battle/defaults';
 import { resolveStats } from './core/battle/factory';
@@ -82,10 +82,15 @@ export function partyFromState(state: GameState): Combatant[] {
     const { atk, def, agi } = statsAtLevel(characterInfo(id).base, id, level);
     return Object.assign(member, { atk, def, agi, ...vitals });
   };
-  return [
-    build(HERO_ID, state.hero.level, state.hero),
-    ...state.companions.map((c) => Object.assign(build(c.id, c.level, c), { name: c.name })),
-  ];
+  const hero = build(HERO_ID, state.hero.level, state.hero);
+  const companion = (c: GameState['companions'][number]): Combatant => Object.assign(build(c.id, c.level, c), { name: c.name });
+  if (state.team) {
+    // Équipe scindée : seuls les membres de `state.team` combattent, dans l'ordre de la liste.
+    const members = state.team.flatMap((id) => (id === HERO_ID ? [hero] : state.companions.filter((c) => c.id === id).map(companion)));
+    if (members.length > 0) return members.slice(0, MAX_PARTY);
+  }
+  // Au plus MAX_PARTY combattants : le héros et les premiers compagnons ; les autres restent en réserve.
+  return [hero, ...state.companions.slice(0, MAX_PARTY - 1).map(companion)];
 }
 
 export interface ScriptedBattleOptions {
@@ -93,11 +98,19 @@ export interface ScriptedBattleOptions {
   /** Butin d'objets des ennemis (faux par défaut : les combats scriptés ne donnent que EXP et deniers). */
   drops?: boolean;
   rng?: Rng;
+  /** PV de départ du premier ennemi, en fraction de ses PV max (boss qui garde ses blessures d'une phase à l'autre). */
+  enemyHp?: number;
+  /** Multiplicateur d'Attaque de tous les ennemis (rage). */
+  atkMult?: number;
+  phase?: { below?: number; turns?: number };
 }
 
 /** Combat de trame : équipe de la partie contre un groupe d'ennemis de `data/enemies`. */
 export function createScriptedBattle(state: GameState, enemyIds: readonly string[], options: ScriptedBattleOptions = {}): Battle {
   const enemies = enemyGroup(enemyIds);
+  const boss = enemies[0];
+  if (boss && options.enemyHp !== undefined) boss.hp = Math.max(1, Math.round(boss.maxHp * options.enemyHp));
+  if (options.atkMult !== undefined) for (const e of enemies) e.atk = Math.round(e.atk * options.atkMult);
   if (!options.drops) for (const e of enemies) if (e.rewards) e.rewards = { ...e.rewards, drops: [] };
   return new Battle({
     party: partyFromState(state),
@@ -105,6 +118,7 @@ export function createScriptedBattle(state: GameState, enemyIds: readonly string
     inventory: state.inventory,
     skills: BATTLE_SKILLS,
     canFlee: options.canFlee ?? false,
+    ...(options.phase ? { phase: options.phase } : {}),
     ...(options.rng ? { rng: options.rng } : {}),
   });
 }

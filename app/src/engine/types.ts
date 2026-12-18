@@ -6,7 +6,8 @@ import type { Direction } from '../core/input';
  */
 
 /**
- * Condition : `flag_x`, `!flag_x`, `item:<objet>`, `clue:<indice>`, `party:<personnage>` (préfixe `!` = négation).
+ * Condition : `flag_x`, `!flag_x`, `item:<objet>`, `clue:<indice>`, `party:<personnage>`, `gold:<n>` (au moins n deniers)
+ * (préfixe `!` = négation).
  * Un tableau est un ET ; `{ "or": [...] }` un OU ; `{ "not": c }` une négation.
  */
 export type Condition = string | readonly Condition[] | { or: readonly Condition[] } | { not: Condition };
@@ -56,11 +57,27 @@ export type Command =
       noFleeMessage?: string;
       drops?: boolean;
       onVictory?: readonly Command[];
-      /** Défaite : `retry` (défaut) recommence le combat, équipe remise comme avant ; `continue` poursuit le script. */
-      onDefeat?: 'retry' | 'continue';
+      /**
+       * Défaite : `checkpoint` (défaut) ramène au dernier point `sv_…` du chapitre, ou au début de la scène, équipe soignée ;
+       * `retry` recommence le combat, équipe remise comme avant ; `continue` poursuit le script.
+       */
+      onDefeat?: 'checkpoint' | 'retry' | 'continue';
       retryMessage?: string;
       onFlee?: readonly Command[];
+      /** Boss en phases : PV de départ du premier ennemi (fraction), rage (× Attaque), fin de phase (PV sous `below`, ou après `turns` tours). */
+      enemyHp?: number;
+      atkMult?: number;
+      phase?: { below?: number; turns?: number };
+      /** Joué quand la phase prend fin (le script enchaîne avec le combat suivant). */
+      onPhase?: readonly Command[];
     }
+  /** Équipe qui joue et combat (ids, Guilhem compris s'il en fait partie ; le premier est dessiné) ; sans `ids`, tout le monde. */
+  | { op: 'team'; ids?: readonly string[] }
+  /** Mini-jeu : `rhythm` (spectacle), `archery` (tir à l'arc), `dosage` (énigme). `retry` : on recommence jusqu'à la réussite. */
+  | { op: 'minigame'; game: 'rhythm' | 'archery' | 'dosage'; onWin?: readonly Command[]; onFail?: readonly Command[]; retry?: boolean }
+  /** Compte à rebours en secondes ; à zéro, `onExpire` est joué (en exploration). Remplace le précédent. */
+  | { op: 'timer'; seconds: number; label: string; onExpire: readonly Command[] }
+  | { op: 'timerStop' }
   | { op: 'fade'; to: 'black' | 'clear'; ticks?: number }
   | { op: 'wait'; ticks: number }
   /** Change de carte (à jouer sous un fondu au noir). */
@@ -74,7 +91,11 @@ export type Command =
   | { op: 'moveNpc'; id: string; to: readonly [number, number]; facing?: Direction }
   | { op: 'faceNpc'; id: string; facing: Direction }
   /** Marque un coffre comme ouvert sans rien donner. */
-  | { op: 'openChest'; map: string; at: readonly [number, number] };
+  | { op: 'openChest'; map: string; at: readonly [number, number] }
+  /** Marque une porte comme déverrouillée sans consommer de clé. */
+  | { op: 'openDoor'; map: string; at: readonly [number, number] }
+  /** Enchaîne avec le chapitre suivant : la partie continue (équipe, objets, drapeaux), à la carte de départ du livre cible. */
+  | { op: 'chapter'; id: string };
 
 export type CommandOp = Command['op'];
 
@@ -139,7 +160,20 @@ export interface Guard {
   blocked: ScriptRef;
 }
 
+/** Zone de rencontres aléatoires : tirage à chaque pas dans le rectangle `at` ([x0, y0, x1, y1]). */
+export interface EncounterZone {
+  id: string;
+  at: readonly [number, number, number, number];
+  /** Probabilité par pas, entre 0 et 1. */
+  rate: number;
+  /** Un groupe d'ennemis est tiré au hasard parmi ceux-ci. */
+  groups: readonly (readonly string[])[];
+  when?: Condition;
+  intro?: string;
+}
+
 export interface MapScripts {
+  encounters?: readonly EncounterZone[];
   onEnter?: readonly EnterHook[];
   triggers?: readonly Trigger[];
   npcs?: Readonly<Record<string, NpcRule>>;
@@ -152,6 +186,13 @@ export interface StartState {
   map: string;
   gold?: number;
   items?: readonly { id: string; qty: number }[];
+  /** État d'entrée d'un chapitre ultérieur (`?autostart=chN`) : niveau de l'équipe, compagnons, drapeaux, indices. */
+  level?: number;
+  companions?: readonly string[];
+  flags?: readonly string[];
+  clues?: readonly string[];
+  /** Équipe active à l'entrée (ids) ; absent = tout le monde. */
+  team?: readonly string[];
   /** Script joué au premier affichage (cinématique d'ouverture). */
   script?: ScriptRef;
 }

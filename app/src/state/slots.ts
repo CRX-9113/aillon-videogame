@@ -63,6 +63,7 @@ function stateFields(state: GameState) {
     flags: [...state.flags].sort(),
     clues: state.clues,
     companions: state.companions,
+    ...(state.team ? { team: state.team } : {}),
   };
 }
 
@@ -140,6 +141,7 @@ function parseState(data: Obj, playTicks: number, isValidPosition: PositionCheck
   const companions = parseCompanions(data.companions);
   if (!isStringArray(flags) || !isStringArray(clues) || !companions) return null;
   if (data.chapter !== undefined && typeof data.chapter !== 'string') return null;
+  if (data.team !== undefined && !isStringArray(data.team)) return null;
   if (hero.hp > hero.maxHp || hero.mp > hero.maxMp) return null;
   return {
     ...(typeof data.chapter === 'string' ? { chapter: data.chapter } : {}),
@@ -154,6 +156,7 @@ function parseState(data: Obj, playTicks: number, isValidPosition: PositionCheck
     flags: new Set(flags),
     clues,
     companions,
+    ...(data.team ? { team: data.team as string[] } : {}),
     playTicks,
   };
 }

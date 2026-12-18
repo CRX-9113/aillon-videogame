@@ -1,0 +1,380 @@
+{
+  "chapter": "ch3",
+  "title": "Les Chemins de Provence",
+  "start": {
+    "map": "loc_porte_marseille",
+    "gold": 250,
+    "level": 5,
+    "companions": ["hugues_de_fer", "averroes", "robert_de_locksley", "bartolomeo", "anna_maria", "nedjm_arslan"],
+    "flags": ["flag_ch2_termine", "flag_plan_infiltration_valide", "flag_guide_aurelien_accepte"],
+    "items": [
+      { "id": "cle_atelier_madeleine", "qty": 1 },
+      { "id": "etoffe_des_baux", "qty": 1 },
+      { "id": "fiole_somnifere", "qty": 1 },
+      { "id": "cle_du_viguier", "qty": 1 },
+      { "id": "potion_d_herbes", "qty": 3 }
+    ],
+    "script": "depart_marseille"
+  },
+  "clues": {
+    "clue_hugues_baux_malade": {
+      "title": "Le sire des Baux se meurt",
+      "text": "Selon les rumeurs de l'auberge, le seigneur des Baux est gravement malade et on cherche des médecins jusqu'aux cours voisines. Une porte d'entrée pour la troupe."
+    },
+    "clue_secret_nedjm_poudre": {
+      "title": "Le secret de Nedjm",
+      "text": "Nedjm sait fabriquer une poudre noire qui explose, et du feu persan. Il l'a longtemps caché ; il a accepté de s'en servir pour briser la palissade."
+    },
+    "clue_nedjm_bateleur_accuse": {
+      "title": "Un bateleur accusé",
+      "text": "Un écorcheur, avant de tomber, a désigné Nedjm comme le bateleur qui aurait « vendu la poudre » à d'autres. A vérifier : accusation ou calomnie ?"
+    },
+    "clue_insigne_baux_ecorcheur": {
+      "title": "Insigne des Baux au camp",
+      "text": "Un insigne aux armes des Baux traîne dans la tente de commandement des écorcheurs. Les brigands travaillent-ils pour le château ?"
+    },
+    "clue_provenance_argent": {
+      "title": "Deniers neufs",
+      "text": "Une bourse de deniers tout neufs, frappés récemment : quelqu'un paie les écorcheurs, et pas avec de l'argent de brigand."
+    },
+    "clue_plan_chateau_rumeurs": {
+      "title": "Ce qu'on dit du château",
+      "text": "D'après les villageois : le château est haut, froid et bien gardé, et les geôles se trouvent sous la grande salle. A recouper sur place."
+    }
+  },
+  "scripts": {
+    "depart_marseille": [
+      { "op": "card", "text": "Chapitre 3 : Les Chemins de Provence\nMarseille s'éloigne derrière la troupe." },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Guilhem", "text": "Le plan est arrêté : entrer aux Baux comme médecin, ménestrel et saltimbanques. Reste à y arriver entier." },
+      { "op": "say", "speaker": "Guide", "text": "Bien le bonjour, la troupe ! Aurélien, pour vous servir. Je connais chaque ornière d'ici aux Baux." },
+      { "op": "choice", "prompt": "Quitter Marseille et prendre la route ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [
+          { "op": "say", "speaker": "Hugues", "text": "Chaque heure compte, Guilhem. Le sire des Baux n'attendra pas." }
+        ] }
+      ] },
+      { "op": "set", "flag": "flag_depart_marseille" },
+      { "op": "set", "flag": "flag_carte_monde_ouverte" },
+      { "op": "system", "text": "La carte du monde est ouverte !\nSur les routes, des ennemis peuvent surgir. Fuir est possible." }
+    ],
+    "garde_porte": [
+      { "op": "say", "speaker": "Garde", "text": "Le sire des Baux ? Ses hommes ne passent plus sans laissez-passer. Bonne route, messires." }
+    ],
+    "guide_porte": [
+      { "op": "say", "speaker": "Guide", "text": "Suivez la route au nord : une auberge, puis le village-étape. Gardez-vous des loups et des écorcheurs." }
+    ],
+    "guide_auberge": [
+      { "op": "say", "speaker": "Guide", "text": "Je m'occupe des mules. Mangez, reposez-vous, la route est longue." }
+    ],
+    "guide_camp": [
+      { "op": "say", "speaker": "Guide", "text": "Moi, je ne me bats pas. Je garde les chevaux." }
+    ],
+    "guide_etape": [
+      { "op": "if", "when": "flag_deguisements_obtenus", "then": [
+        { "op": "say", "speaker": "Guide", "text": "Ma tâche s'arrête ici : je rentre à Marseille. Au pied des Baux, le sentier est tout droit. Bon vent à la troupe !" },
+        { "op": "say", "speaker": "Guilhem", "text": "Merci, Aurélien. Tu as bien mérité ton salaire." },
+        { "op": "set", "flag": "flag_guide_parti" },
+        { "op": "hideNpc", "id": "npc_guide_provence" },
+        { "op": "save", "id": "sv_ch3_village", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Le banc du village reste un bon endroit pour sauvegarder." },
+        { "op": "system", "text": "Le sentier des Baux est ouvert." }
+      ], "else": [
+        { "op": "say", "speaker": "Guide", "text": "Voyez d'abord le costumier : on n'entre pas aux Baux en armes et en cotte." }
+      ] }
+    ],
+    "rendez_vous_barre_auberge": [
+      { "op": "say", "text": "Le grand chemin continue vers le nord, mais l'auberge est tout près. Autant s'y arrêter d'abord." }
+    ],
+    "camp_barre": [
+      { "op": "say", "speaker": "Guilhem", "text": "Une fumée monte derrière les pins... Autant entendre ce qu'on raconte à l'auberge avant de s'y risquer." }
+    ],
+    "village_barre": [
+      { "op": "say", "speaker": "Hugues", "text": "Le chemin du village passe par ce camp d'écorcheurs. Tant que leur palissade tient, personne ne passe." }
+    ],
+    "baux_barre": [
+      { "op": "say", "speaker": "Averroès", "text": "On ne monte pas aux Baux en armes : passons par le village-étape, pour les déguisements et notre guide." }
+    ],
+    "aubergiste": [
+      { "op": "say", "speaker": "Aubergiste", "text": "Repos complet pour 10 deniers. Et si vous voulez des nouvelles, la route en charrie." },
+      { "op": "choice", "prompt": "Se reposer à l'auberge ? (10 deniers)", "options": [
+        { "label": "Se reposer", "do": [
+          { "op": "if", "when": "gold:10", "then": [
+            { "op": "gold", "amount": -10 },
+            { "op": "fade", "to": "black" },
+            { "op": "heal" },
+            { "op": "night", "on": false },
+            { "op": "wait", "ticks": 30 },
+            { "op": "fade", "to": "clear" },
+            { "op": "say", "text": "La troupe a bien dormi. PV et PM sont restaurés." },
+            { "op": "save", "id": "sv_ch3_auberge", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Le comptoir de l'auberge reste un point sûr." }
+          ], "else": [
+            { "op": "say", "speaker": "Aubergiste", "text": "Il vous manque quelques deniers, messire." }
+          ] }
+        ] },
+        { "label": "Non merci" }
+      ] }
+    ],
+    "voyageur": [
+      { "op": "say", "speaker": "Voyageur", "text": "Le sire des Baux se meurt, dit-on. On cherche un médecin jusqu'aux cours voisines." },
+      { "op": "say", "speaker": "Voyageur", "text": "Et fuyez le camp d'écorcheurs, au bois de pins : ils tiennent la route du village." }
+    ],
+    "table_rumeurs": [
+      { "op": "say", "text": "La troupe s'installe autour de la grande table. Un guide, un aubergiste, un voyageur bavard : la route parle." },
+      { "op": "say", "speaker": "Voyageur", "text": "Le sire des Baux est bien malade. On dit que son médecin ne sait plus que faire." },
+      { "op": "clue", "id": "clue_hugues_baux_malade" },
+      { "op": "say", "speaker": "Averroès", "text": "Un médecin étranger serait le bienvenu. Voilà qui sert notre plan." },
+      { "op": "say", "speaker": "Anna", "text": "Les rumeurs disent aussi qu'un camp d'écorcheurs barre la route du village." },
+      { "op": "say", "speaker": "Locksley", "text": "Je connais ce genre de camp. Une palissade, des guetteurs... et de la poudre pour la briser, peut-être ?" },
+      { "op": "set", "flag": "flag_auberge_rumeurs" },
+      { "op": "system", "text": "Le camp d'écorcheurs est signalé sur la carte." }
+    ],
+    "table_vide": [
+      { "op": "say", "text": "La grande table. On a déjà tout dit ici." }
+    ],
+    "camp_avertissement": [
+      { "op": "say", "speaker": "Locksley", "text": "Voilà leur palissade. Des archers sur le chemin de ronde, et pas une brèche." },
+      { "op": "choice", "prompt": "Le camp est dangereux. Soigner et s'équiper avant d'y entrer ?", "options": [
+        { "label": "Continuer" },
+        { "label": "Reculer", "do": [
+          { "op": "teleport", "map": "loc_carte_monde_provence", "at": [10, 9], "facing": "down" }
+        ] }
+      ] }
+    ],
+    "palissade": [
+      { "op": "if", "when": "!flag_poudre_revelee", "then": [
+        { "op": "say", "text": "La porte de pieux est cadenassée de l'intérieur. Impossible de la forcer à l'épée." },
+        { "op": "say", "speaker": "Locksley", "text": "Il y a bien un moyen : de la poudre. Nedjm, tu en sais quelque chose, non ?" },
+        { "op": "say", "speaker": "Nedjm", "text": "Je... voulais ne plus jamais m'en servir. Mais si cela sauve des vies, soit." },
+        { "op": "say", "speaker": "Nedjm", "text": "Reculez. Une mèche, un peu de poudre noire, et le feu persan fera le reste." },
+        { "op": "set", "flag": "flag_poudre_revelee" },
+        { "op": "clue", "id": "clue_secret_nedjm_poudre" },
+        { "op": "give", "item": "poudre_noire" },
+        { "op": "give", "item": "feu_persan", "qty": 3 },
+        { "op": "system", "text": "Le feu persan se lance en combat (Objets) : 40 dégâts de feu à tous les ennemis." },
+        { "op": "sfx", "event": "bump" },
+        { "op": "say", "text": "BOUM ! La palissade vole en éclats." },
+        { "op": "openDoor", "map": "loc_camp_ecorcheurs", "at": [9, 8] },
+        { "op": "set", "flag": "flag_palissade_detruite" },
+        { "op": "battle", "enemies": ["ecorcheur_archer", "ecorcheur_archer"], "intro": "Les guetteurs ripostent à coups de flèches !", "drops": true, "canFlee": false, "noFleeMessage": "Les flèches pleuvent : impossible de fuir !" }
+      ], "else": [
+        { "op": "say", "text": "La palissade n'est plus qu'un tas de pieux fumants." }
+      ] }
+    ],
+    "camp_vague_1": [
+      { "op": "say", "speaker": "Locksley", "text": "Ils sortent des tentes !" },
+      { "op": "battle", "enemies": ["ecorcheur", "ecorcheur", "ecorcheur_archer"], "intro": "Des écorcheurs se ruent sur la troupe !", "drops": true, "canFlee": false }
+    ],
+    "camp_vague_2": [
+      { "op": "battle", "enemies": ["ecorcheur", "ecorcheur_archer"], "intro": "Une seconde bande bondit hors des tentes !", "drops": true, "canFlee": false }
+    ],
+    "camp_vague_3": [
+      { "op": "battle", "enemies": ["ecorcheur", "ecorcheur_archer"], "intro": "Les derniers gardes de la tente de commandement chargent !", "drops": true, "canFlee": false,
+        "onVictory": [
+          { "op": "say", "speaker": "Ecorcheur", "text": "Le bateleur... c'est lui qui a vendu la poudre ! Lui !" },
+          { "op": "say", "speaker": "Nedjm", "text": "Je... je n'ai jamais vendu quoi que ce soit à ces hommes." },
+          { "op": "clue", "id": "clue_nedjm_bateleur_accuse" },
+          { "op": "say", "speaker": "Guilhem", "text": "On t'écoutera plus tard, Nedjm. Fouillons d'abord la tente." }
+        ] }
+    ],
+    "camp_coffre_insigne": [
+      { "op": "give", "item": "insigne_des_baux" },
+      { "op": "clue", "id": "clue_insigne_baux_ecorcheur" },
+      { "op": "set", "flag": "flag_insigne_pris" },
+      { "op": "openChest", "map": "loc_camp_ecorcheurs", "at": [10, 1] },
+      { "op": "say", "speaker": "Guilhem", "text": "Un insigne aux armes des Baux, chez des brigands... Voilà qui sent mauvais." }
+    ],
+    "camp_coffre_bourse": [
+      { "op": "give", "item": "bourse_deniers_neufs" },
+      { "op": "gold", "amount": 60, "text": "La bourse contient 60 deniers tout neufs !" },
+      { "op": "clue", "id": "clue_provenance_argent" },
+      { "op": "set", "flag": "flag_bourse_prise" },
+      { "op": "openChest", "map": "loc_camp_ecorcheurs", "at": [10, 2] },
+      { "op": "say", "speaker": "Averroès", "text": "Des deniers frappés cette année. Ce n'est pas de l'argent de brigand." }
+    ],
+    "camp_chef": [
+      { "op": "say", "speaker": "Locksley", "text": "L'enclos du chef. On y entend des cris : des prisonniers." },
+      { "op": "choice", "prompt": "Affronter le chef des écorcheurs ? (facultatif, très dangereux)", "options": [
+        { "label": "Oui", "do": [
+          { "op": "say", "speaker": "Chef", "text": "Vous avez ravagé mon camp. Je vais vous écorcher, un par un !" },
+          { "op": "battle", "enemies": ["chef_ecorcheurs", "ecorcheur", "ecorcheur"], "intro": "Le chef des écorcheurs se dresse devant vous !", "drops": true, "canFlee": false, "noFleeMessage": "Le chef vous barre la route : impossible de fuir !",
+            "onVictory": [
+              { "op": "set", "flag": "flag_camp_ecorcheurs_nettoye" },
+              { "op": "gold", "amount": 40, "text": "Les prisonniers libérés vous remettent 40 deniers de reconnaissance." },
+              { "op": "say", "speaker": "Hugues", "text": "Le chef est tombé. Cette route est de nouveau sûre." }
+            ] }
+        ] },
+        { "label": "Non", "do": [
+          { "op": "teleport", "map": "loc_camp_ecorcheurs", "at": [15, 5], "facing": "down" }
+        ] }
+      ] }
+    ],
+    "camp_sortie": [
+      { "op": "say", "speaker": "Hugues", "text": "Le camp est brisé. Prenons la route du village-étape." }
+    ],
+    "colporteur": [
+      { "op": "say", "speaker": "Colporteur", "text": "Des vivres, des cordes, des nouvelles ! Les écorcheurs rôdent vers le nord." },
+      { "op": "run", "script": "boutique" }
+    ],
+    "boutique": [
+      { "op": "choice", "prompt": "Que prendre ?", "options": [
+        { "label": "Potion (8 d.)", "again": true, "do": [
+          { "op": "if", "when": "gold:8", "then": [
+            { "op": "gold", "amount": -8 },
+            { "op": "give", "item": "potion_d_herbes" }
+          ], "else": [{ "op": "say", "text": "Pas assez de deniers." }] }
+        ] },
+        { "label": "Baume (35 d.)", "again": true, "do": [
+          { "op": "if", "when": "gold:35", "then": [
+            { "op": "gold", "amount": -35 },
+            { "op": "give", "item": "baume_d_herbes" }
+          ], "else": [{ "op": "say", "text": "Pas assez de deniers." }] }
+        ] },
+        { "label": "Partir" }
+      ] }
+    ],
+    "costumier": [
+      { "op": "if", "when": "flag_deguisements_obtenus", "then": [
+        { "op": "say", "speaker": "Costumier", "text": "Vous voilà parfaits ! Médecin, ménestrel, saltimbanques : personne ne vous prendra pour des soldats." },
+        { "op": "run", "script": "boutique" }
+      ], "else": [
+        { "op": "say", "speaker": "Costumier", "text": "Médecin, saltimbanques, ménestrel ? J'ai tout, du velours au grelot. Les trois costumes pour 120 deniers." },
+        { "op": "choice", "prompt": "Acheter les trois déguisements ? (120 deniers)", "options": [
+          { "label": "Acheter", "do": [
+            { "op": "if", "when": "gold:120", "then": [
+              { "op": "gold", "amount": -120 }
+            ], "else": [
+              { "op": "say", "speaker": "Hugues", "text": "Il manque quelques pièces ? Je complète. Le viguier ne regrettera pas cette dépense." }
+            ] },
+            { "op": "give", "item": "deguisement_medecin" },
+            { "op": "give", "item": "deguisement_menestrel" },
+            { "op": "give", "item": "deguisement_saltimbanque" },
+            { "op": "set", "flag": "flag_deguisements_obtenus" },
+            { "op": "say", "speaker": "Averroès", "text": "La robe du médecin me sied. Voilà notre porte d'entrée." },
+            { "op": "say", "speaker": "Guide", "text": "Parlez-moi avant de monter aux Baux : je dois vous saluer." }
+          ] },
+          { "label": "Plus tard" }
+        ] }
+      ] }
+    ],
+    "villageois": [
+      { "op": "say", "speaker": "Villageois", "text": "Le château ? Haut, froid et bien gardé. Les gens qui s'y rendent ne s'en vantent guère." },
+      { "op": "say", "speaker": "Villageois", "text": "On dit que les geôles sont sous la grande salle." },
+      { "op": "clue", "id": "clue_plan_chateau_rumeurs" }
+    ],
+    "banc": [
+      { "op": "say", "text": "Un banc de pierre sous l'olivier. La troupe reprend son souffle." },
+      { "op": "heal" },
+      { "op": "save", "id": "sv_ch3_village", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Le banc reste là si besoin." }
+    ],
+    "vue_baux": [
+      { "op": "card", "text": "Le rocher des Baux se dresse dans la brume.\nLe château domine la vallée, froid et gris." },
+      { "op": "say", "speaker": "Guilhem", "text": "Les voilà donc, les Baux." },
+      { "op": "say", "speaker": "Hugues", "text": "Mon visage est connu d'ici aux Baux. Je ne peux pas aller plus loin avec vous : je vous suivrai de loin." },
+      { "op": "leave", "id": "hugues_de_fer" },
+      { "op": "set", "flag": "flag_hugues_en_retrait" },
+      { "op": "say", "speaker": "Guilhem", "text": "Reste prudent, vieil ami. Nous reviendrons te chercher." },
+      { "op": "set", "flag": "flag_vue_baux" },
+      { "op": "system", "text": "Hugues quitte l'équipe. Un marchand ambulant s'est installé sur le sentier." }
+    ],
+    "hugues_retrait": [
+      { "op": "say", "speaker": "Hugues", "text": "Mon visage est connu d'ici aux Baux. Je vous suivrai de loin." }
+    ],
+    "marchand_ambulant": [
+      { "op": "say", "speaker": "Marchand", "text": "Dernière halte avant le château ! Vous aurez besoin de tout." },
+      { "op": "run", "script": "boutique" }
+    ],
+    "fin_chapitre": [
+      { "op": "choice", "prompt": "Continuer vers le château des Baux ?", "options": [
+        { "label": "Oui", "do": [
+          { "op": "card", "text": "Le portail des Baux s'ouvre devant les voyageurs.\nChapitre 3 : Les Chemins de Provence\nTermine" },
+          { "op": "set", "flag": "flag_ch3_termine" },
+          { "op": "save", "id": "sv_ch3_pied_des_baux", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Le pied des Baux reste un point sûr." },
+          { "op": "end" }
+        ] },
+        { "label": "Non", "do": [
+          { "op": "teleport", "map": "loc_pied_des_baux", "at": [7, 3], "facing": "down" }
+        ] }
+      ] }
+    ],
+    "pied_barre": [
+      { "op": "say", "text": "Le sentier monte vers le rocher des Baux. Hugues vous attend plus bas." }
+    ]
+  },
+  "maps": {
+    "loc_porte_marseille": {
+      "npcs": {
+        "npc_garde_porte": { "talk": [{ "run": "garde_porte" }] },
+        "npc_guide_provence": { "talk": [{ "run": "guide_porte" }] }
+      }
+    },
+    "loc_carte_monde_provence": {
+      "npcs": {
+        "npc_colporteur_route": { "talk": [{ "run": "colporteur" }] }
+      },
+      "guards": [
+        { "at": [10, 8], "when": "flag_auberge_rumeurs", "blocked": "camp_barre" },
+        { "at": [22, 12], "when": "flag_palissade_detruite", "blocked": "village_barre" },
+        { "at": [22, 2], "when": ["flag_deguisements_obtenus", "flag_guide_parti"], "blocked": "baux_barre" }
+      ],
+      "encounters": [
+        { "id": "route_du_camp", "at": [9, 8, 11, 11], "rate": 0.08, "groups": [["ecorcheur", "ecorcheur"]] },
+        { "id": "bois_de_pins", "at": [6, 3, 14, 10], "rate": 0.08, "groups": [["loup_garrigue", "loup_garrigue"]] },
+        { "id": "garrigue_sud", "at": [2, 13, 9, 18], "rate": 0.08, "groups": [["loup_garrigue", "loup_garrigue"]] },
+        { "id": "garrigue_nord", "at": [2, 7, 9, 12], "rate": 0.08, "groups": [["sanglier_garrigue"]] },
+        { "id": "plaine_centrale", "at": [11, 13, 21, 17], "rate": 0.08, "groups": [["loup_garrigue"], ["sanglier_garrigue"]] }
+      ]
+    },
+    "loc_auberge_grand_chemin": {
+      "npcs": {
+        "npc_aubergiste_grand_chemin": { "talk": [{ "run": "aubergiste" }] },
+        "npc_voyageur_rumeurs": { "talk": [{ "run": "voyageur" }] },
+        "npc_guide_provence": { "talk": [{ "run": "guide_auberge" }] }
+      },
+      "cells": [
+        { "at": [8, 7], "when": "!flag_auberge_rumeurs", "run": "table_rumeurs" },
+        { "at": [8, 7], "run": "table_vide" }
+      ]
+    },
+    "loc_camp_ecorcheurs": {
+      "onEnter": [{ "id": "camp_avertissement", "once": true, "when": "!flag_palissade_detruite", "run": "camp_avertissement" }],
+      "npcs": {
+        "npc_guide_provence": { "talk": [{ "run": "guide_camp" }] }
+      },
+      "cells": [
+        { "at": [9, 8], "when": "!flag_palissade_detruite", "run": "palissade" },
+        { "at": [10, 1], "when": "!flag_insigne_pris", "run": "camp_coffre_insigne" },
+        { "at": [10, 2], "when": "!flag_bourse_prise", "run": "camp_coffre_bourse" }
+      ],
+      "triggers": [
+        { "id": "camp_vague_1", "at": [2, 6, 17, 7], "once": true, "when": "flag_palissade_detruite", "run": "camp_vague_1" },
+        { "id": "camp_vague_2", "at": [2, 4, 17, 5], "once": true, "when": "flag_palissade_detruite", "run": "camp_vague_2" },
+        { "id": "camp_vague_3", "at": [7, 1, 12, 3], "once": true, "when": "flag_palissade_detruite", "run": "camp_vague_3" },
+        { "id": "camp_chef", "at": [15, 3, 15, 3], "when": ["flag_palissade_detruite", "!flag_camp_ecorcheurs_nettoye"], "run": "camp_chef" }
+      ]
+    },
+    "loc_village_etape": {
+      "npcs": {
+        "npc_costumier_etape": { "talk": [{ "run": "costumier" }] },
+        "npc_villageois_etape": { "talk": [{ "run": "villageois" }] },
+        "npc_guide_provence": { "visible": "!flag_guide_parti", "talk": [{ "run": "guide_etape" }] }
+      },
+      "cells": [
+        { "at": [4, 9], "run": "banc" }
+      ]
+    },
+    "loc_pied_des_baux": {
+      "onEnter": [{ "id": "vue_baux", "once": true, "run": "vue_baux" }],
+      "npcs": {
+        "hugues_de_fer": { "visible": "flag_hugues_en_retrait", "talk": [{ "run": "hugues_retrait" }] },
+        "npc_marchand_ambulant": { "talk": [{ "run": "marchand_ambulant" }] },
+        "npc_villageois_etape": { "talk": [{ "run": "villageois" }] }
+      },
+      "addNpcs": [
+        { "id": "npc_marchand_ambulant", "at": [10, 9], "sprite": "marchand_genois", "facing": "left", "visible": "flag_vue_baux", "dialogue": "Dernière halte avant le château !" }
+      ],
+      "triggers": [
+        { "id": "fin_chapitre", "at": [7, 1, 7, 1], "when": "flag_vue_baux", "run": "fin_chapitre" }
+      ]
+    }
+  }
+}

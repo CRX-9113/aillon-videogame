@@ -1,0 +1,602 @@
+{
+  "chapter": "ch5",
+  "title": "La Vérité de Marseille",
+  "start": {
+    "map": "loc_hotel_viguier_ch5",
+    "gold": 1200,
+    "level": 11,
+    "companions": ["hugues_de_fer", "averroes", "robert_de_locksley", "bartolomeo", "anna_maria", "nedjm_arslan"],
+    "flags": ["flag_ch4_termine", "flag_roncelin_libere", "flag_hugues_reintegre"],
+    "items": [
+      { "id": "cle_du_viguier", "qty": 1 },
+      { "id": "cle_atelier_madeleine", "qty": 1 },
+      { "id": "etoffe_des_baux", "qty": 1 },
+      { "id": "quittance_scellee", "qty": 1 },
+      { "id": "bourse_deniers_neufs", "qty": 1 },
+      { "id": "fiole_somnifere", "qty": 1 },
+      { "id": "insigne_des_baux", "qty": 1 },
+      { "id": "potion_d_herbes", "qty": 5 },
+      { "id": "baume_d_herbes", "qty": 2 }
+    ],
+    "script": "s1_intro"
+  },
+  "clues": {
+    "clue_ravisseurs_renseignes": { "title": "Les ravisseurs étaient renseignés", "text": "Roncelin le jure : les ravisseurs connaissaient l'heure, la porte dérobée et l'absence des gardes. Quelqu'un, à Marseille, les a renseignés." },
+    "clue_provenance_argent": { "title": "Provenance de l'argent", "text": "Le changeur reconnaît des deniers de Marseille tout neufs : un lot déposé par la corporation des tanneurs." },
+    "clue_guide_d_aurelien": { "title": "Le guide d'Aurélien", "text": "L'ancien guide rendait compte à Aurélien, syndic des tanneurs, de chaque pas de la troupe." },
+    "clue_valet_vicomte": { "title": "Le valet est écarté", "text": "Le valet du vicomte avait dormi d'un sommeil drogué la nuit du raid : il ne pouvait rien faire." },
+    "clue_odeur_tan_alun": { "title": "Odeur de tan et d'alun", "text": "L'étoffe des Baux sent le tan et l'alun, comme le magasin de la corporation. Madeleine n'était pas tanneuse : le tissu vient d'ici." },
+    "clue_sceau_corporation": { "title": "Le sceau de la corporation", "text": "La matrice du magasin correspond au sceau de la quittance : un couteau à écharner et une peau tendue." },
+    "clue_registre_corporation": { "title": "Registre de la corporation", "text": "Le registre note un retrait de deniers neufs peu avant le raid." },
+    "clue_lettre_promesse_siege": { "title": "Lettre des Baux", "text": "Les Baux promettent aux métiers un siège aux consulats si Marseille bascule. La lettre porte le nom d'une corporation, pas encore d'un homme." },
+    "clue_temoin_ecuyer_felon": { "title": "Témoin : l'écuyer félon", "text": "Le registre des portes montre que la clé de la Porte des Tanneurs était confiée au syndic. Quelqu'un a ouvert aux cavaliers." },
+    "clue_aurelien_informateur": { "title": "Aurélien, informateur", "text": "Aurélien, syndic des tanneurs, a renseigné et financé les Baux. Tous les fils tiennent au même nœud." },
+    "clue_aveux_aurelien": { "title": "Aveux d'Aurélien", "text": "Aurélien reconnaît avoir renseigné et payé les Baux. Il nie avoir tué Madeleine ou enlevé Roncelin." },
+    "clue_metiers_ecartes": { "title": "Les métiers écartés", "text": "Son mobile : un siège pour les métiers aux consulats, refusé par Roncelin et les consuls. Une revendication, pas une excuse." },
+    "clue_madeleine_tanneuse": { "title": "Madeleine, tanneuse ?", "text": "Madeleine n'était pas tanneuse. Les Baux et Aurélien ont fait d'elle un instrument. Constance ne laissera pas oublier sa sœur." }
+  },
+  "scripts": {
+    "s1_intro": [
+      { "op": "card", "text": "Chapitre 5 : La Vérité de Marseille\nLa troupe franchit les remparts à l'aube.\nRoncelin marche enveloppé d'un manteau.\nGuilhem ne chante pas." },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues", "text": "L'hôtel du Viguier. Je reprends ma charge, Guilhem. Les délégués nous attendent." },
+      { "op": "say", "speaker": "Délégué des consuls", "text": "Le vicomte revient. Soit. Mais la ville a veillé sans lui. Qui répond de la nuit du raid ?" },
+      { "op": "say", "speaker": "Délégué de l'évêque", "text": "Le Ciel exige la vérité, messire Hugues." },
+      { "op": "say", "speaker": "Hugues", "text": "Vous l'aurez. Quand il sera en état de la dire." },
+      { "op": "say", "speaker": "Roncelin", "text": "Ils m'ont... Je ne sais plus. La nuit. Les chevaux. Laissez-moi." },
+      { "op": "say", "speaker": "Délégué des consuls", "text": "La cité aurait su se gouverner seule, voilà tout ce que je dis." },
+      { "op": "say", "speaker": "Averroès", "text": "Sa peur n'est pas celle d'un homme qui a tout oublié. Il en sait plus qu'il ne dit." },
+      { "op": "set", "flag": "flag_consuls_rencontres" },
+      { "op": "system", "text": "Le Carnet d'enquête s'est mis à jour.\nParle à Roncelin quand tu seras prêt. Le repos est libre ici." }
+    ],
+    "s1_conduire": [
+      {
+        "op": "choice",
+        "prompt": "Conduire Roncelin à l'abbaye Saint-Victor ?",
+        "options": [
+          {
+            "label": "Oui",
+            "do": [
+              { "op": "say", "speaker": "Guilhem", "text": "Conduisons-le à Saint-Victor. Les murs de pierre font parler les hommes." },
+              { "op": "set", "flag": "flag_retour_marseille" },
+              { "op": "system", "text": "Une indication du Carnet pointe vers l'abbaye." },
+              { "op": "fade", "to": "black" },
+              { "op": "teleport", "map": "loc_abbaye_saint_victor", "at": [11, 16], "facing": "up" },
+              { "op": "fade", "to": "clear" }
+            ]
+          },
+          { "label": "Non", "again": true, "do": [{ "op": "say", "speaker": "Hugues", "text": "Il parlera mieux entre ses murs." }] }
+        ]
+      }
+    ],
+    "s2_recit": [
+      { "op": "say", "speaker": "Prieur", "text": "La salle capitulaire est à votre disposition. Que Dieu vous garde." },
+      { "op": "say", "speaker": "Roncelin", "text": "Rostang m'a pris. Oui. Mais ils savaient tout. L'heure. La porte. Les gardes... partis." },
+      { "op": "set", "flag": "flag_roncelin_a_parle" },
+      { "op": "say", "speaker": "Roncelin", "text": "Quelqu'un d'ici les a renseignés. J'en suis sûr, maintenant." },
+      { "op": "clue", "id": "clue_ravisseurs_renseignes" },
+      { "op": "set", "flag": "flag_ravisseurs_renseignes" },
+      { "op": "say", "speaker": "Guilhem", "text": "Qui, à Marseille, savait cela ?" },
+      { "op": "say", "speaker": "Roncelin", "text": "Mon valet. Hugues. Un consul. Le prieur... Le syndic des tanneurs, il protégeait la famille de Madeleine. D'autres." },
+      { "op": "say", "speaker": "Hugues", "text": "Moi aussi, donc. Note-le, Guilhem." },
+      { "op": "system", "text": "Le Carnet note les suspects :\nle valet, un consul, le prieur,\nle syndic des tanneurs, Hugues." },
+      { "op": "say", "speaker": "Constance", "text": "Et lui ? Rostang ?" },
+      {
+        "op": "choice",
+        "prompt": "Dire toute la vérité à Constance ?",
+        "options": [
+          { "label": "Oui", "do": [{ "op": "say", "speaker": "Guilhem", "text": "Il est mort à la fin de la cavalcade. Il ne répondra plus de rien." }] },
+          {
+            "label": "Non",
+            "do": [
+              { "op": "say", "speaker": "Hugues", "text": "Rostang est mort, Constance. Guilhem n'y est pour rien. Il ne répondra plus de rien." }
+            ]
+          }
+        ]
+      },
+      { "op": "say", "speaker": "Constance", "text": "Alors ceux qui l'ont aidé répondront." },
+      { "op": "set", "flag": "flag_constance_informee_rostang" },
+      { "op": "say", "speaker": "Hugues", "text": "Recoupons l'enquête en ville, Guilhem. La Ville Basse parle toujours." },
+      { "op": "save", "id": "sv_ch5_abbaye", "prompt": "Sauvegarder dans le Carnet d'enquête ?" },
+      { "op": "system", "text": "La Ville Basse est ouverte.\nSortie par la porte sud du cloître." }
+    ],
+    "vb_intro": [
+      { "op": "say", "speaker": "Hugues", "text": "Quatre pistes : le changeur, le guide, le valet, l'apothicaire. Les trois premières comptent." },
+      { "op": "system", "text": "Piste : le changeur (la bourse de deniers neufs).\nPiste : l'ancien guide, caché à la taverne.\nPiste : le valet du vicomte.\nFacultatif : l'apothicaire." }
+    ],
+    "s3_changeur": [
+      { "op": "say", "speaker": "Changeur", "text": "Une bourse de deniers ? Voyons... Ces deniers sortent à peine de la frappe." },
+      { "op": "say", "speaker": "Changeur", "text": "Un lot déposé par la corporation des tanneurs. Je m'en souviens, c'était juste avant le raid." },
+      { "op": "clue", "id": "clue_provenance_argent" },
+      { "op": "system", "text": "Indice résolu : Provenance de l'argent." }
+    ],
+    "s3_tavernier": [
+      { "op": "say", "speaker": "Tavernier", "text": "L'ancien guide ? Il se cache dans la salle, près de la porte. Il a peur." }
+    ],
+    "s3_guide": [
+      { "op": "say", "speaker": "Guide", "text": "Je rendais compte, oui. Pour votre sécurité. C'est ce qu'on m'a dit." },
+      { "op": "say", "speaker": "Guilhem", "text": "Qui, à qui ?" },
+      { "op": "say", "speaker": "Guide", "text": "Je l'ai dit à Aurélien. Il m'a payé pour savoir où vous alliez. J'ai prévenu de votre arrivée aux Baux." },
+      { "op": "clue", "id": "clue_guide_d_aurelien" },
+      { "op": "set", "flag": "flag_guide_interroge" },
+      {
+        "op": "choice",
+        "prompt": "Que faire du guide ?",
+        "options": [
+          { "label": "Le laisser partir", "do": [{ "op": "say", "speaker": "Guilhem", "text": "Va. Et ne reparais pas devant Aurélien." }] },
+          { "label": "Le livrer au viguier", "do": [{ "op": "say", "speaker": "Hugues", "text": "Mes gardes le garderont au sec. Cela ne change rien à l'enquête." }] }
+        ]
+      },
+      { "op": "hideNpc", "id": "npc_guide_taverne" },
+      { "op": "say", "speaker": "Homme de main", "text": "Assez fouillé ! Passez votre chemin." },
+      {
+        "op": "battle",
+        "enemies": ["homme_corporation_aguerri", "homme_corporation_aguerri"],
+        "intro": "Deux hommes de main, les mains tachées de tan, vous barrent la route !",
+        "canFlee": true,
+        "drops": true,
+        "onDefeat": "retry",
+        "retryMessage": "Vous reprenez votre souffle et repartez au combat.",
+        "onFlee": [{ "op": "say", "speaker": "Hugues", "text": "Laissons-les. Nous avons ce qu'il nous faut." }]
+      }
+    ],
+    "s3_valet": [
+      { "op": "say", "speaker": "Valet", "text": "J'ai dormi comme une pierre, messire. Je jure... Je n'ai rien entendu." },
+      { "op": "say", "speaker": "Averroès", "text": "Il dit vrai. Son corps le dit : une nuit de sommeil drogué." },
+      { "op": "clue", "id": "clue_valet_vicomte" },
+      { "op": "system", "text": "Suspect écarté : le valet." }
+    ],
+    "s3_apothicaire": [
+      { "op": "say", "speaker": "Apothicaire", "text": "De l'opium ? Rien de tel ne s'est vendu ici. La fiole vient d'ailleurs." },
+      { "op": "system", "text": "Note du Carnet : l'apothicaire est écarté." },
+      { "op": "set", "flag": "flag_apothicaire_vu" }
+    ],
+    "s3_conclusion": [
+      { "op": "say", "speaker": "Hugues", "text": "Tout converge vers les Tanneries. Allons voir de près la corporation." },
+      { "op": "set", "flag": "flag_ch5_s3_conclu" },
+      { "op": "system", "text": "La Rue des Tanneurs est ouverte.\nSortie à l'est de la Ville Basse." }
+    ],
+    "vb_ferme_est": [
+      { "op": "say", "speaker": "Guilhem", "text": "Pas encore. Il reste des pistes à suivre en ville." }
+    ],
+    "go_abbaye": [
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_abbaye_saint_victor", "at": [11, 16], "facing": "up" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "go_hotel": [
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_hotel_viguier_ch5", "at": [4, 13], "facing": "up" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "go_rue": [
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_rue_tanneurs_ch5", "at": [18, 5], "facing": "left" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "go_rue_depuis_tanneries": [
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_rue_tanneurs_ch5", "at": [1, 5], "facing": "right" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "hotel_ferme_abbaye": [
+      { "op": "say", "speaker": "Hugues", "text": "Conduis d'abord Roncelin à l'abbaye. Il doit parler." }
+    ],
+    "hotel_ferme_port": [
+      { "op": "say", "speaker": "Guilhem", "text": "Le port peut attendre. La vérité d'abord." }
+    ],
+    "tanneries_pas_de_retour": [
+      { "op": "run", "script": "go_rue_depuis_tanneries" }
+    ],
+    "s4_barrage": [
+      { "op": "night", "on": true },
+      { "op": "say", "speaker": "Tanneur", "text": "Personne ne passe ! Le syndic..." },
+      { "op": "say", "speaker": "Hugues", "text": "Au nom du viguier : levez ce barrage." },
+      { "op": "system", "text": "Hugues ouvre le passage !" },
+      { "op": "say", "speaker": "Constance", "text": "Ma clé ouvre l'atelier. Le reste, je ne l'ai jamais vu." },
+      { "op": "if", "when": "!item:cle_atelier_madeleine", "then": [{ "op": "give", "item": "cle_atelier_madeleine" }] },
+      { "op": "say", "speaker": "Constance", "text": "Ce n'est pas ma place cette nuit. Je vous attends ici." },
+      { "op": "set", "flag": "flag_barrage_leve" },
+      { "op": "system", "text": "La clé de l'atelier ouvre la porte de communication.\nPas de sauvegarde dans les Tanneries." }
+    ],
+    "s4_vagues": [
+      { "op": "system", "text": "Attention : les hommes de la corporation veillent.\nPrépare ton équipe." },
+      { "op": "say", "speaker": "Homme de la corporation", "text": "Personne ne passe ! Le syndic ne veut pas de visiteurs." },
+      {
+        "op": "battle",
+        "enemies": ["homme_corporation", "homme_corporation"],
+        "intro": "Première vague : deux hommes de la corporation chargent !",
+        "drops": true,
+        "onDefeat": "retry",
+        "retryMessage": "Vous vous relevez et reprenez le combat."
+      },
+      { "op": "say", "speaker": "Hugues", "text": "D'autres arrivent ! Serrez les rangs !" },
+      {
+        "op": "battle",
+        "enemies": ["homme_corporation", "homme_corporation_aguerri"],
+        "intro": "Seconde vague : un homme aguerri mène la charge !",
+        "drops": true,
+        "onDefeat": "retry",
+        "retryMessage": "Vous vous relevez et reprenez le combat."
+      },
+      { "op": "set", "flag": "flag_vagues_vaincues" },
+      { "op": "say", "speaker": "Hugues", "text": "La cour est à nous. Fouillons le magasin et le bureau du syndic." }
+    ],
+    "s4_magasin": [
+      { "op": "system", "text": "Le magasin de la corporation. Une odeur de tan et d'alun." },
+      { "op": "say", "speaker": "Averroès", "text": "Même tan, même alun. Ce tissu a dormi ici avant de partir aux Baux." },
+      { "op": "clue", "id": "clue_odeur_tan_alun" },
+      { "op": "say", "speaker": "Guilhem", "text": "Le sceau de la quittance... c'est celui-ci." },
+      { "op": "clue", "id": "clue_sceau_corporation" },
+      { "op": "give", "item": "registre_corporation" },
+      { "op": "openChest", "map": "loc_tanneries", "at": [11, 3] },
+      { "op": "clue", "id": "clue_registre_corporation" },
+      { "op": "set", "flag": "flag_magasin_fouille" },
+      { "op": "run", "script": "s4_bilan" }
+    ],
+    "s4_bureau": [
+      { "op": "system", "text": "Le bureau du syndic. Des registres ouverts, abandonnés en hâte." },
+      { "op": "give", "item": "lettre_promesse_siege" },
+      { "op": "openChest", "map": "loc_tanneries", "at": [22, 3] },
+      { "op": "say", "speaker": "Hugues", "text": "Un siège aux consulats, promis par les Baux. La lettre porte le nom d'une corporation, pas encore celui d'un homme." },
+      { "op": "clue", "id": "clue_lettre_promesse_siege" },
+      { "op": "set", "flag": "flag_bureau_fouille" },
+      { "op": "run", "script": "s4_bilan" }
+    ],
+    "s4_bilan": [
+      {
+        "op": "if",
+        "when": ["flag_magasin_fouille", "flag_bureau_fouille"],
+        "then": [
+          { "op": "say", "speaker": "Hugues", "text": "Nous avons assez. Posons tout cela devant le Carnet, à l'hôtel du Viguier." },
+          { "op": "say", "speaker": "Guilhem", "text": "Constance nous attend dehors. Je ne lui dirai pas encore tout." },
+          { "op": "set", "flag": "flag_tanneries_fouillees" }
+        ]
+      }
+    ],
+    "s5_registre": [
+      { "op": "say", "speaker": "Hugues", "text": "Le cabinet du viguier. Le registre des clés des portes de la ville." },
+      { "op": "give", "item": "registre_portes_ville" },
+      { "op": "openChest", "map": "loc_hotel_viguier_ch5", "at": [17, 10] },
+      { "op": "say", "speaker": "Hugues", "text": "La clé de la Porte des Tanneurs. Confiée au syndic." },
+      { "op": "clue", "id": "clue_temoin_ecuyer_felon" },
+      { "op": "set", "flag": "flag_registre_portes_lu" },
+      { "op": "system", "text": "Il faut étaler le Carnet sur la table du conseil pour relier les indices." }
+    ],
+    "s5_table": [
+      { "op": "system", "text": "Il manque encore des preuves : les Tanneries et le cabinet du viguier." }
+    ],
+    "s5_recoup": [
+      { "op": "say", "speaker": "Guilhem", "text": "Il faut étaler le Carnet. Argent, guide, tan, sceau, registre, porte, lettre. Relions-les." },
+      {
+        "op": "choice",
+        "prompt": "Qui a payé les Baux ? (deniers neufs, registre)",
+        "options": [
+          { "label": "Les consuls", "again": true, "do": [{ "op": "say", "speaker": "Hugues", "text": "Les consuls ? Ils veulent le pouvoir, soit. Ont-ils ce sceau ? Non." }] },
+          { "label": "Le valet", "again": true, "do": [{ "op": "say", "speaker": "Averroès", "text": "Drogué cette nuit-là. Il n'avait ni argent ni sceau." }] },
+          { "label": "La corporation des tanneurs", "do": [{ "op": "say", "speaker": "Averroès", "text": "Le tan sur l'étoffe, le sceau sur la quittance, l'argent dans les comptes." }] }
+        ]
+      },
+      {
+        "op": "choice",
+        "prompt": "Qui a ouvert la Porte des Tanneurs ?",
+        "options": [
+          { "label": "Les Baux seuls", "again": true, "do": [{ "op": "say", "speaker": "Hugues", "text": "Les Baux seuls ? Une porte ne s'ouvre pas sans clé." }] },
+          { "label": "Roncelin lui-même", "again": true, "do": [{ "op": "say", "speaker": "Averroès", "text": "Roncelin était leur proie, pas leur complice." }] },
+          { "label": "Celui qui en avait la clé", "do": [{ "op": "say", "speaker": "Hugues", "text": "Le syndic des tanneurs. Le registre le dit." }] }
+        ]
+      },
+      {
+        "op": "choice",
+        "prompt": "Qui est cet homme ?",
+        "options": [
+          { "label": "Un consul", "again": true, "do": [{ "op": "say", "speaker": "Hugues", "text": "Aucun consul ne tient un couteau à écharner." }] },
+          { "label": "L'apothicaire", "again": true, "do": [{ "op": "say", "speaker": "Averroès", "text": "Il n'a vendu aucun opium suspect. Il est hors de cause." }] },
+          { "label": "Aurélien, syndic des tanneurs", "do": [{ "op": "say", "speaker": "Guilhem", "text": "Tous les fils tiennent au même nœud." }] }
+        ]
+      },
+      { "op": "system", "text": "Recoupement terminé.\nFausses pistes écartées : consuls, valet, Baux seuls, apothicaire." },
+      { "op": "clue", "id": "clue_aurelien_informateur" },
+      { "op": "say", "speaker": "Constance", "text": "Aurélien m'a tendu la main quand Madeleine est morte." },
+      { "op": "say", "speaker": "Guilhem", "text": "Oui. Et sa main tenait la porte des assassins." },
+      { "op": "set", "flag": "flag_recoupement_fait" },
+      { "op": "run", "script": "s5_decision" }
+    ],
+    "s5_decision": [
+      { "op": "save", "id": "sv_ch5_avant_tanneries", "prompt": "Sauvegarder dans le Carnet d'enquête ?" },
+      { "op": "system", "text": "La suite est une confrontation.\nPrépare ton équipe." },
+      {
+        "op": "choice",
+        "prompt": "Se rendre aux Tanneries et confronter Aurélien ?",
+        "options": [
+          {
+            "label": "Oui",
+            "do": [
+              { "op": "fade", "to": "black" },
+              { "op": "teleport", "map": "loc_tanneries", "at": [4, 11], "facing": "right" },
+              { "op": "fade", "to": "clear" },
+              { "op": "run", "script": "s6_confrontation" },
+              { "op": "end" }
+            ]
+          },
+          {
+            "label": "Non",
+            "do": [
+              { "op": "heal" },
+              { "op": "system", "text": "Vous vous reposez à l'hôtel du Viguier.\nPV et PM restaurés." }
+            ]
+          }
+        ]
+      }
+    ],
+    "s6_confrontation": [
+      { "op": "say", "speaker": "Aurélien", "text": "Messire viguier. Guilhem d'Ussel. Vous venez chez moi à pareille heure ? Expliquons-nous entre gens raisonnables." },
+      { "op": "say", "speaker": "Guilhem", "text": "Pour une quittance, un registre, une lettre, un guide. Choisis lesquels lesquels je montre." },
+      { "op": "system", "text": "Présente les preuves, dans l'ordre de ton choix." },
+      {
+        "op": "choice",
+        "prompt": "Quelle preuve présenter à Aurélien ?",
+        "options": [
+          {
+            "label": "La quittance scellée",
+            "again": true,
+            "do": [
+              {
+                "op": "if",
+                "when": "flag_preuve_quittance",
+                "then": [{ "op": "say", "speaker": "Hugues", "text": "Il a déjà vu la quittance. Montre autre chose." }],
+                "else": [
+                  { "op": "say", "speaker": "Guilhem", "text": "Ce sceau : un couteau à écharner sur une peau tendue. Le sceau de ta corporation." },
+                  { "op": "say", "speaker": "Aurélien", "text": "Un sceau se copie. Ce n'est pas une preuve." },
+                  { "op": "set", "flag": "flag_preuve_quittance" },
+                  { "op": "run", "script": "s6_verifie" }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Le registre de la corporation",
+            "again": true,
+            "do": [
+              {
+                "op": "if",
+                "when": "flag_preuve_registre",
+                "then": [{ "op": "say", "speaker": "Hugues", "text": "Il a déjà vu le registre. Montre autre chose." }],
+                "else": [
+                  { "op": "say", "speaker": "Guilhem", "text": "Un retrait de deniers neufs, juste avant le raid. Ton écriture." },
+                  { "op": "say", "speaker": "Aurélien", "text": "...Une dépense de la corporation. Rien de plus." },
+                  { "op": "set", "flag": "flag_preuve_registre" },
+                  { "op": "run", "script": "s6_verifie" }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "La lettre des Baux",
+            "again": true,
+            "do": [
+              {
+                "op": "if",
+                "when": "flag_preuve_lettre",
+                "then": [{ "op": "say", "speaker": "Hugues", "text": "Il a déjà lu la lettre. Montre autre chose." }],
+                "else": [
+                  { "op": "say", "speaker": "Hugues", "text": "Un siège aux consulats, promis par les Baux si Marseille bascule. Trouvée dans ton bureau." },
+                  { "op": "say", "speaker": "Aurélien", "text": "Je... Cette lettre n'aurait pas dû être là." },
+                  { "op": "set", "flag": "flag_preuve_lettre" },
+                  { "op": "run", "script": "s6_verifie" }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Le témoignage du guide",
+            "again": true,
+            "do": [
+              {
+                "op": "if",
+                "when": "flag_preuve_guide",
+                "then": [{ "op": "say", "speaker": "Hugues", "text": "Le guide a déjà parlé. Montre autre chose." }],
+                "else": [
+                  { "op": "say", "speaker": "Guilhem", "text": "Ton guide rendait compte de chacun de nos pas. Il a tout avoué." },
+                  { "op": "say", "speaker": "Aurélien", "text": "Cet imbécile a parlé..." },
+                  { "op": "set", "flag": "flag_preuve_guide" },
+                  { "op": "run", "script": "s6_verifie" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "s6_verifie": [
+      {
+        "op": "if",
+        "when": ["flag_preuve_quittance", "flag_preuve_registre", "flag_preuve_lettre", "flag_preuve_guide"],
+        "then": [{ "op": "run", "script": "s6_aveux" }, { "op": "end" }]
+      }
+    ],
+    "s6_aveux": [
+      { "op": "say", "speaker": "Aurélien", "text": "J'ai renseigné les Baux. J'ai payé. Je n'ai tué personne. C'était leur affaire." },
+      { "op": "say", "speaker": "Aurélien", "text": "Les métiers font vivre cette ville. Ils n'ont pas un siège. Fallait-il l'accepter ?" },
+      { "op": "say", "speaker": "Constance", "text": "Tu l'as laissée entrer dans leur piège. Cela suffit." },
+      { "op": "say", "speaker": "Hugues", "text": "Pas un siège, mais une trahison." },
+      { "op": "clue", "id": "clue_metiers_ecartes" },
+      { "op": "say", "speaker": "Aurélien", "text": "Alors... qu'on me prenne ! Je ne tomberai pas seul." },
+      { "op": "system", "text": "Boss : Aurélien.\nPas de sauvegarde pendant la scène." },
+      {
+        "op": "battle",
+        "enemies": ["aurelien", "homme_corporation_aguerri", "homme_corporation_aguerri"],
+        "intro": "Aurélien est entouré de ses hommes !",
+        "canFlee": false,
+        "noFleeMessage": "Aurélien ne laissera personne partir !",
+        "phase": { "below": 0.5 },
+        "onPhase": [
+          { "op": "sfx", "event": "error" },
+          { "op": "system", "text": "Aurélien rappelle ses hommes !\nUne cloche d'alarme sonne dans la cour." },
+          { "op": "say", "speaker": "Aurélien", "text": "Corporation, à moi ! Que personne ne sorte vivant !" },
+          { "op": "run", "script": "s6_phase2" }
+        ],
+        "onDefeat": "checkpoint",
+        "onVictory": [{ "op": "run", "script": "s6_victoire" }]
+      }
+    ],
+    "s6_phase2": [
+      {
+        "op": "battle",
+        "enemies": ["aurelien", "homme_corporation_aguerri", "homme_corporation_aguerri"],
+        "intro": "Seconde phase : les hommes de la corporation reviennent en vague !",
+        "canFlee": false,
+        "noFleeMessage": "Aurélien ne laissera personne partir !",
+        "enemyHp": 0.5,
+        "drops": true,
+        "onDefeat": "checkpoint",
+        "onVictory": [{ "op": "run", "script": "s6_victoire" }]
+      }
+    ],
+    "s6_victoire": [
+      { "op": "set", "flag": "flag_aurelien_vaincu" },
+      { "op": "set", "flag": "flag_aurelien_demasque" },
+      { "op": "system", "text": "Victoire ! Aurélien est arrêté." },
+      { "op": "say", "speaker": "Hugues", "text": "Au nom du viguier, je vous arrête, Aurélien. Vous serez jugé sur le port." },
+      { "op": "clue", "id": "clue_aveux_aurelien" },
+      { "op": "say", "speaker": "Constance", "text": "...Qu'il soit jugé. Pas ici. Au grand jour." },
+      { "op": "run", "script": "s7_jugement" }
+    ],
+    "s7_jugement": [
+      { "op": "fade", "to": "black" },
+      { "op": "night", "on": false },
+      { "op": "teleport", "map": "loc_quais_vieux_port", "at": [11, 9], "facing": "up" },
+      { "op": "card", "text": "Place du port, au matin.\nUne foule silencieuse. Le vent. Les nefs au repos." },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues", "text": "Aurélien, syndic des tanneurs, vous êtes convaincu d'avoir livré Marseille aux Baux. Vos aveux sont lus." },
+      { "op": "say", "speaker": "Aurélien", "text": "Ceux qui me jugent me refusaient un siège." },
+      { "op": "say", "speaker": "Constance", "text": "Guilhem... Que dois-je penser ?" },
+      {
+        "op": "choice",
+        "prompt": "Que répondre à Constance ?",
+        "options": [
+          { "label": "Qu'il paie", "do": [{ "op": "say", "speaker": "Guilhem", "text": "Qu'il paie. Il a livré Madeleine aux assassins." }] },
+          { "label": "La loi décide", "do": [{ "op": "say", "speaker": "Guilhem", "text": "Que la loi décide. Nous ne sommes pas juges." }] },
+          { "label": "Se taire", "do": [{ "op": "say", "text": "Guilhem se tait. Le vent fait claquer les voiles." }] }
+        ]
+      },
+      { "op": "set", "flag": "flag_choix_conscience_vu" },
+      { "op": "system", "text": "Choix enregistré." },
+      { "op": "fade", "to": "black" },
+      { "op": "card", "text": "Une cloche. Un seul coup.\nLe vent. Les visages tournés vers le ciel.\nGuilhem regarde Constance, pas la potence." },
+      { "op": "set", "flag": "flag_aurelien_pendu" },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Constance", "text": "Madeleine ne reviendra pas. Mais on ne dira plus qu'on l'a oubliée." },
+      { "op": "clue", "id": "clue_madeleine_tanneuse" },
+      { "op": "say", "speaker": "Roncelin", "text": "Je... je vous remercie. Tous." },
+      { "op": "say", "speaker": "Délégué des consuls", "text": "Le vicomté n'oublie pas ceux qui le servent. Trois cents deniers pour la troupe." },
+      { "op": "gold", "amount": 300, "text": "Récompense du vicomte : 300 deniers." },
+      { "op": "say", "speaker": "Hugues", "text": "Marseille est à nouveau debout. Reposez-vous, mes amis." },
+      { "op": "set", "flag": "flag_ch5_termine" },
+      { "op": "system", "text": "Chapitre 5 terminé." },
+      { "op": "save", "id": "sv_ch5_fin", "prompt": "Sauvegarder dans le Carnet d'enquête ?" },
+      { "op": "chapter", "id": "epilogue" }
+    ]
+  },
+  "maps": {
+    "loc_hotel_viguier_ch5": {
+      "npcs": {
+        "hugues_de_fer": { "visible": "!party:hugues_de_fer" },
+        "averroes": { "visible": "!party:averroes" },
+        "npc_roncelin": { "visible": "!flag_retour_marseille", "talk": [{ "when": "flag_consuls_rencontres", "run": "s1_conduire" }] }
+      },
+      "cells": [
+        { "at": [17, 10], "when": "!flag_registre_portes_lu", "run": "s5_registre" },
+        { "at": [7, 2], "when": ["flag_registre_portes_lu", "!flag_recoupement_fait", "flag_tanneries_fouillees"], "run": "s5_recoup" },
+        { "at": [7, 2], "when": "flag_recoupement_fait", "run": "s5_decision" },
+        { "at": [7, 2], "when": "flag_registre_portes_lu", "run": "s5_table" }
+      ],
+      "guards": [
+        { "at": [4, 14], "when": "flag_roncelin_a_parle", "blocked": "hotel_ferme_abbaye" },
+        { "at": [9, 14], "when": "flag_ch5_termine", "blocked": "hotel_ferme_port" }
+      ]
+    },
+    "loc_abbaye_saint_victor": {
+      "onEnter": [{ "id": "s2_recit", "once": true, "when": "flag_retour_marseille", "run": "s2_recit" }],
+      "npcs": {
+        "npc_constance": { "visible": "!flag_ch5_s3_conclu" }
+      }
+    },
+    "loc_ville_basse": {
+      "onEnter": [
+        { "id": "vb_intro", "once": true, "when": "flag_roncelin_a_parle", "run": "vb_intro" },
+        {
+          "id": "s3_conclusion",
+          "once": true,
+          "when": ["clue:clue_provenance_argent", "clue:clue_guide_d_aurelien", "clue:clue_valet_vicomte"],
+          "run": "s3_conclusion"
+        }
+      ],
+      "triggers": [
+        { "id": "vb_abbaye", "at": [0, 8], "run": "go_abbaye" },
+        { "id": "vb_hotel", "at": [0, 10], "run": "go_hotel" },
+        { "id": "vb_rue", "at": [21, 8], "run": "go_rue" }
+      ],
+      "guards": [{ "at": [21, 8], "when": "flag_ch5_s3_conclu", "blocked": "vb_ferme_est" }],
+      "addNpcs": [
+        {
+          "id": "npc_changeur_ville_basse",
+          "at": [6, 8],
+          "sprite": "marchand_genois",
+          "facing": "down",
+          "visible": "flag_roncelin_a_parle",
+          "dialogue": "Les deniers neufs, ça se reconnaît à l'oreille.",
+          "talk": [{ "when": "!clue:clue_provenance_argent", "run": "s3_changeur" }]
+        },
+        {
+          "id": "npc_valet_roncelin",
+          "at": [13, 10],
+          "sprite": "portefaix",
+          "facing": "left",
+          "visible": "flag_roncelin_a_parle",
+          "dialogue": "J'ai dormi comme une pierre. Laissez-moi tranquille.",
+          "talk": [{ "when": "!clue:clue_valet_vicomte", "run": "s3_valet" }]
+        }
+      ]
+    },
+    "loc_taverne_sanglier_borgne": {
+      "npcs": {
+        "npc_tavernier_sanglier": { "talk": [{ "when": ["flag_roncelin_a_parle", "!flag_guide_interroge"], "run": "s3_tavernier" }] }
+      },
+      "addNpcs": [
+        {
+          "id": "npc_guide_taverne",
+          "at": [3, 8],
+          "sprite": "guide_provence",
+          "facing": "right",
+          "visible": ["flag_roncelin_a_parle", "!flag_guide_interroge"],
+          "dialogue": "Je n'ai rien fait de mal...",
+          "talk": [{ "run": "s3_guide" }]
+        }
+      ]
+    },
+    "loc_apothicaire_ville_basse": {
+      "npcs": {
+        "npc_apothicaire": { "talk": [{ "when": ["flag_roncelin_a_parle", "!flag_apothicaire_vu"], "run": "s3_apothicaire" }] }
+      }
+    },
+    "loc_rue_tanneurs_ch5": {
+      "onEnter": [{ "id": "s4_barrage", "once": true, "when": "flag_ch5_s3_conclu", "run": "s4_barrage" }],
+      "npcs": {
+        "npc_constance": { "visible": ["flag_ch5_s3_conclu", "!flag_recoupement_fait"] }
+      }
+    },
+    "loc_tanneries": {
+      "npcs": {
+        "npc_aurelien": { "visible": "flag_recoupement_fait" },
+        "npc_constance": { "visible": "flag_recoupement_fait" }
+      },
+      "triggers": [{ "id": "vagues", "at": [2, 8, 5, 13], "once": true, "when": "!flag_recoupement_fait", "run": "s4_vagues" }],
+      "cells": [
+        { "at": [11, 3], "when": "!flag_magasin_fouille", "run": "s4_magasin" },
+        { "at": [22, 3], "when": "!flag_bureau_fouille", "run": "s4_bureau" }
+      ],
+      "guards": [{ "at": [0, 11], "when": "flag_ch5_termine", "blocked": "tanneries_pas_de_retour" }]
+    }
+  }
+}

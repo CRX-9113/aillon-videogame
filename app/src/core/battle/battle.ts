@@ -35,6 +35,8 @@ export interface BattleOptions {
   /** Faux pour un boss ou un combat imposé. */
   canFlee?: boolean;
   skills?: ReadonlyMap<string, SkillDef>;
+  /** Fin de phase d'un boss : à la fin d'un tour, si le premier ennemi est sous `below` (fraction de ses PV) ou après `turns` tours. */
+  phase?: { below?: number; turns?: number };
 }
 
 export type SubmitResult = { ok: true } | { ok: false; reason: string };
@@ -56,6 +58,7 @@ export class Battle {
   readonly inventory: InventoryLike[];
   readonly canFlee: boolean;
   readonly skills: ReadonlyMap<string, SkillDef>;
+  private readonly phaseEnd: BattleOptions['phase'];
   phase: BattlePhase = 'input';
   outcome: BattleOutcome | undefined;
   rewards: Rewards | undefined;
@@ -72,6 +75,7 @@ export class Battle {
     this.inventory = options.inventory ?? [];
     this.canFlee = options.canFlee ?? true;
     this.rng = options.rng ?? Math.random;
+    this.phaseEnd = options.phase;
     this.skills = options.skills ?? new Map(Object.entries(DEFAULT_SKILLS));
   }
 
@@ -146,6 +150,7 @@ export class Battle {
       case 'item': {
         if (!ITEM_EFFECTS[action.itemId]) return 'Cet objet ne sert à rien ici.';
         if (!this.availableItems().some((e) => e.id === action.itemId)) return "Il n'y en a plus.";
+        if (ITEM_EFFECTS[action.itemId]?.zone) return undefined;
         const target = this.find(action.target);
         return target && target.side === actor.side && isAlive(target) ? undefined : 'Cible invalide.';
       }
@@ -274,9 +279,27 @@ export class Battle {
     if (!effect || !entry || entry.qty <= 0) return [{ type: 'info', text: `${actor.name} cherche en vain dans son sac.` }];
     entry.qty--;
     if (entry.qty <= 0) this.inventory.splice(this.inventory.indexOf(entry), 1);
+    if (effect.zone) return this.doZone(actor, effect.zone);
     const target = this.retarget(actor, targetUid, true);
     const events: BattleEvent[] = [{ type: 'info', text: `${actor.name} utilise un objet.`, actorId: actor.uid }];
     if (target) events.push(this.healEvent(target, effect.heal));
+    return events;
+  }
+
+  /** Objet de zone : dégâts fixes à chaque ennemi vivant, brûlure éventuelle. */
+  private doZone(actor: Combatant, zone: { damage: number; burnChance: number }): BattleEvent[] {
+    const events: BattleEvent[] = [{ type: 'info', text: `${actor.name} lance un feu persan !`, actorId: actor.uid }];
+    for (const target of this.enemies.filter(isAlive)) {
+      target.hp = Math.max(0, target.hp - zone.damage);
+      removeStatus(target, 'sleep');
+      events.push({ type: 'damage', text: `${target.name} perd ${zone.damage} PV.`, targetId: target.uid, amount: zone.damage, crit: false, hpAfter: target.hp });
+      if (!isAlive(target)) {
+        target.statuses = [];
+        events.push({ type: 'down', text: this.downText(target), targetId: target.uid });
+      } else if (this.rng() < zone.burnChance && addStatus(target, 'burn', 3)) {
+        events.push({ type: 'status', text: STATUS_TEXT.burn.start(target.name), targetId: target.uid, status: 'burn', applied: true });
+      }
+    }
     return events;
   }
 
@@ -327,7 +350,16 @@ export class Battle {
     } else if (!this.party.some(isAlive)) {
       this.finish('defeat');
       events.push({ type: 'defeat', text: "Toute l'équipe est à terre..." });
+    } else if (this.phase === 'input' && this.phaseReached()) {
+      this.finish('phase');
     }
+  }
+
+  private phaseReached(): boolean {
+    const p = this.phaseEnd;
+    const boss = this.enemies[0];
+    if (!p || !boss) return false;
+    return (p.turns !== undefined && this.turn > p.turns) || (p.below !== undefined && boss.hp <= boss.maxHp * p.below);
   }
 
   private finish(outcome: BattleOutcome): void {

@@ -169,7 +169,7 @@ export function parseLevel(raw: unknown, tiles: TileIndex): Level {
       y,
       sprite: asString(o.sprite, id, `npcs[${i}].sprite`),
       facing: asFacing(o.facing ?? 'down', id, `npcs[${i}].facing`),
-      dialogue: asString(o.dialogue, id, `npcs[${i}].dialogue`),
+      dialogue: o.dialogue === undefined ? '' : asString(o.dialogue, id, `npcs[${i}].dialogue`),
     };
   });
 
@@ -186,7 +186,8 @@ export function parseLevel(raw: unknown, tiles: TileIndex): Level {
   const exits: ExitDef[] = ((root.exits as unknown[] | undefined) ?? []).map((e, i) => {
     const o = asObject(e, id, `exits[${i}]`);
     const [x, y] = asPoint(o.at, id, `exits[${i}].at`);
-    const [arriveX, arriveY] = asPoint(o.arrive, id, `exits[${i}].arrive`);
+    // Sortie sans `arrive` (destination hors carte, ex. poterne du ch4) : retombe sur sa propre case ; la partie la gère par script.
+    const [arriveX, arriveY] = o.arrive === undefined ? [x, y] : asPoint(o.arrive, id, `exits[${i}].arrive`);
     if (!cellAt(x, y, `sortie ${i}`).stairs) fail(id, `sortie ${i} : la case (${x}, ${y}) n'a pas le flag stairs`);
     return { to: asString(o.to, id, `exits[${i}].to`), x, y, arriveX, arriveY, facing: asFacing(o.facing, id, `exits[${i}].facing`) };
   });

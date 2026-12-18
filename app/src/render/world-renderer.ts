@@ -8,7 +8,7 @@ import { drawSprite, drawTile, spriteFrame } from './sprites';
 const HERO_SPRITE = 'guilhem_d_ussel';
 
 /** Dessine la carte (tuiles puis personnages triés par ordonnée) avec la caméra centrée sur le héros. */
-export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: World, hero: Walker): void {
+export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: World, hero: Walker, leader = HERO_SPRITE): void {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
 
@@ -32,7 +32,7 @@ export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: 
 
   const actors = [
     ...world.npcs.map((n) => ({ sprite: n.sprite, frame: spriteFrame(n.facing, 0), x: n.x * TILE, y: n.y * TILE })),
-    { sprite: HERO_SPRITE, frame: spriteFrame(hero.facing, hero.moving ? hero.walkFrame : 0), x: px, y: py },
+    { sprite: leader, frame: spriteFrame(hero.facing, hero.moving ? hero.walkFrame : 0), x: px, y: py },
   ].sort((a, b) => a.y - b.y);
   for (const actor of actors) {
     const sheet = assets.sprites[actor.sprite];

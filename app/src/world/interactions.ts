@@ -34,7 +34,7 @@ type ItemLookup = (id: string) => ItemDef;
  * Effets chiffrés des objets utilisables. Le champ `effect` des données est du texte libre ;
  * en attendant l'agent rpg-systems, la valeur numérique vit ici (placeholder de sandbox).
  */
-const HEAL_ITEMS: Readonly<Record<string, number>> = { potion_d_herbes: 15 };
+const HEAL_ITEMS: Readonly<Record<string, number>> = { potion_d_herbes: 15, baume_d_herbes: 60 };
 
 function target(state: GameState): { x: number; y: number } {
   return front(state.x, state.y, state.facing);

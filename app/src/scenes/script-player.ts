@@ -17,7 +17,14 @@ export interface ScriptHost {
   teleport(effect: Extract<Effect, { kind: 'teleport' }>): void;
   npc(effect: Extract<Effect, { kind: 'npc' }>): void;
   /** Lance le combat ; `done` est appelé à son issue. */
-  battle(effect: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee') => void): void;
+  battle(effect: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase') => void): void;
+  /** Lance un mini-jeu ; `done(true)` s'il est réussi. */
+  minigame(effect: Extract<Effect, { kind: 'minigame' }>, done: (won: boolean) => void): void;
+  /** Compte à rebours (en exploration) ; remplace le précédent. */
+  timer(effect: Extract<Effect, { kind: 'timer' }>): void;
+  timerStop(): void;
+  /** Enchaîne avec un autre chapitre (la partie continue). */
+  chapter(effect: Extract<Effect, { kind: 'chapter' }>): void;
   /** Propose un emplacement de sauvegarde ; `done(true)` si la partie a été sauvegardée. */
   save(effect: Extract<Effect, { kind: 'save' }>, done: (saved: boolean) => void): void;
 }
@@ -111,12 +118,28 @@ export class ScriptPlayer {
       case 'npc':
         this.host.npc(effect);
         break;
+      case 'chapter':
+        this.host.chapter(effect);
+        break;
       case 'battle':
         this.mode = { kind: 'external' };
         this.host.battle(effect, (outcome) => {
           this.runner.resolveBattle(outcome);
           this.mode = { kind: 'pull' };
         });
+        break;
+      case 'minigame':
+        this.mode = { kind: 'external' };
+        this.host.minigame(effect, (won) => {
+          this.runner.resolveMinigame(won);
+          this.mode = { kind: 'pull' };
+        });
+        break;
+      case 'timer':
+        this.host.timer(effect);
+        break;
+      case 'timerStop':
+        this.host.timerStop();
         break;
       case 'save':
         this.mode = { kind: 'external' };

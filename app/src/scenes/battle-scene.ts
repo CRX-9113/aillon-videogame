@@ -1,9 +1,9 @@
 import { getItem } from '../content';
 import { SCREEN_H, SCREEN_W } from '../core/constants';
-import { Battle, applyRewards, sfxForBattleEvent, type BattleAction, type BattleEvent, type BattleOutcome, type Combatant, type Rewards } from '../core/battle';
+import { Battle, ITEM_EFFECTS, applyRewards, sfxForBattleEvent, type BattleAction, type BattleEvent, type BattleOutcome, type Combatant, type Rewards } from '../core/battle';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
-import { applyPartyRewards } from '../core/progression';
+import { HERO_ID, applyPartyRewards } from '../core/progression';
 import { addItem, type GameState } from '../state/game-state';
 import { Dialogue } from '../ui/dialogue';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
@@ -221,17 +221,17 @@ export class BattleScene implements Scene {
 
   /** PV/PM du héros (premier de l'équipe) reportés sur la partie. */
   private syncHero(): void {
-    const hero = this.battle.party[0];
-    if (!hero) return;
-    this.state.hero.hp = Math.min(hero.hp, this.state.hero.maxHp);
-    this.state.hero.mp = Math.min(hero.mp, this.state.hero.maxMp);
-    if (!this.options.partyRewards) return;
-    this.state.companions.forEach((c, i) => {
-      const member = this.battle.party[i + 1];
-      if (!member) return;
-      c.hp = Math.min(member.hp, c.maxHp);
-      c.mp = Math.min(member.mp, c.maxMp);
-    });
+    for (const member of this.battle.party) {
+      if (member.id === HERO_ID) {
+        this.state.hero.hp = Math.min(member.hp, this.state.hero.maxHp);
+        this.state.hero.mp = Math.min(member.mp, this.state.hero.maxMp);
+      } else if (this.options.partyRewards) {
+        const c = this.state.companions.find((m) => m.id === member.id);
+        if (!c) continue;
+        c.hp = Math.min(member.hp, c.maxHp);
+        c.mp = Math.min(member.mp, c.maxMp);
+      }
+    }
   }
 
   // --- saisie des ordres -----------------------------------------------------------------------
@@ -308,7 +308,8 @@ export class BattleScene implements Scene {
     }
     this.ctx.audio.emit({ kind: 'menuConfirm' });
     if (mode.purpose === 'items') {
-      this.openTarget(this.battle.party.filter((c) => c.hp > 0), (uid) => ({ kind: 'item', itemId: choice.id, target: uid }));
+      if (ITEM_EFFECTS[choice.id]?.zone) this.submit({ kind: 'item', itemId: choice.id, target: '' });
+      else this.openTarget(this.battle.party.filter((c) => c.hp > 0), (uid) => ({ kind: 'item', itemId: choice.id, target: uid }));
       return;
     }
     const skill = this.battle.skills.get(choice.id);

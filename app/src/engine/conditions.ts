@@ -5,6 +5,7 @@ function atom(state: GameState, text: string): boolean {
   if (text.startsWith('!')) return !atom(state, text.slice(1));
   if (text.startsWith('item:')) return countItem(state, text.slice(5)) > 0;
   if (text.startsWith('clue:')) return state.clues.includes(text.slice(5));
+  if (text.startsWith('gold:')) return state.hero.gold >= Number(text.slice(5));
   if (text.startsWith('party:')) {
     const id = text.slice(6);
     return state.companions.some((c) => c.id === id);

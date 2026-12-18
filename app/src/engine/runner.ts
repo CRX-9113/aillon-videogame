@@ -3,6 +3,7 @@ import { CLUE_EXP, EXP_TO_LEVEL, grantExp, grantPartyExp, joiningLevel } from '.
 import {
   addItem,
   chestKey,
+  doorKey,
   clearFlag,
   countItem,
   removeItem,
@@ -20,7 +21,11 @@ export type Effect =
   | { kind: 'say'; speaker?: string; text: string }
   | { kind: 'card'; text: string }
   | { kind: 'choice'; prompt: string; options: string[] }
-  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean }
+  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; phase?: { below?: number; turns?: number } }
+  | { kind: 'minigame'; game: 'rhythm' | 'archery' | 'dosage' }
+  | { kind: 'timer'; seconds: number; label: string; onExpire: readonly Command[] }
+  | { kind: 'timerStop' }
+  | { kind: 'chapter'; id: string }
   | { kind: 'fade'; to: 'black' | 'clear'; ticks: number }
   | { kind: 'wait'; ticks: number }
   | { kind: 'teleport'; map: string; x: number; y: number; facing?: Direction }
@@ -28,7 +33,7 @@ export type Effect =
   | { kind: 'sfx'; event: SfxEvent }
   | { kind: 'npc'; action: 'show' | 'hide' | 'move' | 'face'; id: string; at?: readonly [number, number]; facing?: Direction };
 
-export type BattleOutcome = 'victory' | 'defeat' | 'flee';
+export type BattleOutcome = 'victory' | 'defeat' | 'flee' | 'phase';
 
 /** Dépendances de données (noms d'objets, fiches de personnages) : le runner ne lit aucun fichier. */
 export interface RunnerDeps {
@@ -60,7 +65,7 @@ const MAX_DEPTH = 32;
 export class ScriptRunner {
   private readonly stack: Frame[] = [];
   private readonly queue: Effect[] = [];
-  private awaiting: { kind: 'choice'; cmd: Extract<Command, { op: 'choice' }> } | { kind: 'battle'; cmd: Extract<Command, { op: 'battle' }>; snap: Snapshot } | null = null;
+  private awaiting: { kind: 'choice'; cmd: Extract<Command, { op: 'choice' }> } | { kind: 'battle'; cmd: Extract<Command, { op: 'battle' }>; snap: Snapshot } | { kind: 'minigame'; cmd: Extract<Command, { op: 'minigame' }> } | null = null;
   private done = false;
 
   constructor(
@@ -106,15 +111,34 @@ export class ScriptRunner {
     const { cmd, snap } = a;
     if (outcome === 'victory') {
       if (cmd.onVictory) this.stack.push({ cmds: cmd.onVictory, i: 0 });
+    } else if (outcome === 'phase') {
+      if (cmd.onPhase) this.stack.push({ cmds: cmd.onPhase, i: 0 });
     } else if (outcome === 'flee') {
       if (cmd.onFlee) this.stack.push({ cmds: cmd.onFlee, i: 0 });
-    } else if ((cmd.onDefeat ?? 'retry') === 'retry') {
+    } else if (cmd.onDefeat === 'retry') {
       Object.assign(this.state.hero, snap.hero);
       this.state.companions.splice(0, this.state.companions.length, ...snap.companions.map((c) => ({ ...c })));
       this.state.inventory.splice(0, this.state.inventory.length, ...snap.inventory.map((e) => ({ ...e })));
       if (cmd.retryMessage) this.say(undefined, cmd.retryMessage);
       this.beginBattle(cmd);
     }
+  }
+
+  /** Fin d'un mini-jeu : `retry` le relance tant qu'il n'est pas réussi. */
+  resolveMinigame(won: boolean): void {
+    const a = this.awaiting;
+    if (!a || a.kind !== 'minigame') throw new Error('Aucun mini-jeu en attente');
+    this.awaiting = null;
+    const branch = won ? a.cmd.onWin : a.cmd.onFail;
+    if (!won && a.cmd.retry) {
+      if (branch?.length) this.stack.push({ cmds: branch, i: 0 });
+      this.beginMinigame(a.cmd);
+    } else if (branch?.length) this.stack.push({ cmds: branch, i: 0 });
+  }
+
+  private beginMinigame(cmd: Extract<Command, { op: 'minigame' }>): void {
+    this.awaiting = { kind: 'minigame', cmd };
+    this.emit({ kind: 'minigame', game: cmd.game });
   }
 
   private top(): Frame | undefined {
@@ -150,6 +174,9 @@ export class ScriptRunner {
       canFlee: cmd.canFlee ?? false,
       ...(cmd.noFleeMessage ? { noFleeMessage: cmd.noFleeMessage } : {}),
       drops: cmd.drops ?? false,
+      onDefeat: cmd.onDefeat ?? 'checkpoint',
+      ...(cmd.enemyHp !== undefined ? { enemyHp: cmd.enemyHp } : {}),
+      ...(cmd.atkMult !== undefined ? { atkMult: cmd.atkMult } : {}),
     });
   }
 
@@ -201,6 +228,7 @@ export class ScriptRunner {
         return this.join(cmd.id);
       case 'leave':
         s.companions = s.companions.filter((c) => c.id !== cmd.id);
+        if (s.team) s.team = s.team.filter((id) => id !== cmd.id);
         return;
       case 'clue':
         return this.clue(cmd.id);
@@ -262,6 +290,20 @@ export class ScriptRunner {
         return this.emit({ kind: 'npc', action: 'face', id: cmd.id, facing: cmd.facing });
       case 'openChest':
         return void s.openedChests.add(chestKey(cmd.map, cmd.at[0], cmd.at[1]));
+      case 'openDoor':
+        return void s.openedDoors.add(doorKey(cmd.map, cmd.at[0], cmd.at[1]));
+      case 'team':
+        if (cmd.ids) s.team = [...cmd.ids];
+        else delete s.team;
+        return;
+      case 'minigame':
+        return this.beginMinigame(cmd);
+      case 'timer':
+        return this.emit({ kind: 'timer', seconds: cmd.seconds, label: cmd.label, onExpire: cmd.onExpire });
+      case 'timerStop':
+        return this.emit({ kind: 'timerStop' });
+      case 'chapter':
+        return this.emit({ kind: 'chapter', id: cmd.id });
     }
   }
 

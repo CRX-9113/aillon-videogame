@@ -28,6 +28,7 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
     for (const a of atoms(c)) {
       if (a.startsWith('item:')) facts.items.has(a.slice(5)) || err(where, `objet inconnu « ${a} »`);
       else if (a.startsWith('clue:')) a.slice(5) in book.clues || err(where, `indice inconnu « ${a} »`);
+      else if (a.startsWith('gold:')) Number.isInteger(Number(a.slice(5))) || err(where, `montant invalide « ${a} »`);
       else if (a.startsWith('party:')) facts.characters.has(a.slice(6)) || err(where, `personnage inconnu « ${a} »`);
       else flagsRead.push([where, a]);
     }
@@ -99,6 +100,19 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
           if (c.retryMessage) text(at, c.retryMessage);
           commands(`${at}/victoire`, c.onVictory ?? []);
           commands(`${at}/fuite`, c.onFlee ?? []);
+          commands(`${at}/phase`, c.onPhase ?? []);
+          break;
+        case 'team':
+          for (const id of c.ids ?? []) id === 'guilhem_d_ussel' || facts.characters.has(id) || err(at, `personnage inconnu « ${id} »`);
+          break;
+        case 'minigame':
+          commands(`${at}/gagne`, c.onWin ?? []);
+          commands(`${at}/echec`, c.onFail ?? []);
+          break;
+        case 'timer':
+          text(at, c.label);
+          if (!(c.seconds > 0)) err(at, 'durée invalide');
+          commands(`${at}/expire`, c.onExpire);
           break;
         case 'teleport':
           cell(at, c.map, c.at[0], c.at[1], true);
@@ -110,6 +124,7 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
           if (c.declined) text(at, c.declined);
           break;
         case 'openChest':
+        case 'openDoor':
           cell(at, c.map, c.at[0], c.at[1], false);
           break;
         default:
@@ -120,6 +135,10 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
 
   if (!facts.maps.has(book.start.map)) err('start', `carte inconnue « ${book.start.map} »`);
   for (const it of book.start.items ?? []) facts.items.has(it.id) || err('start', `objet inconnu « ${it.id} »`);
+  for (const f of book.start.flags ?? []) flagsSet.add(f);
+  for (const c of book.start.companions ?? []) facts.characters.has(c) || err('start', `personnage inconnu « ${c} »`);
+  for (const c of book.start.team ?? []) c === 'guilhem_d_ussel' || facts.characters.has(c) || err('start', `personnage inconnu « ${c} »`);
+  for (const c of book.start.clues ?? []) c in book.clues || err('start', `indice inconnu « ${c} »`);
   if (book.start.script !== undefined) script('start.script', book.start.script);
 
   for (const [id, def] of Object.entries(book.clues)) {
@@ -167,6 +186,19 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
       else cell(w, mapId, t.at[0] ?? -1, t.at[1] ?? -1, false);
       cond(w, t.when);
       script(w, t.run);
+    }
+    for (const z of m.encounters ?? []) {
+      const w = `maps.${mapId}.encounters.${z.id}`;
+      cell(w, mapId, z.at[0], z.at[1], false);
+      cell(w, mapId, z.at[2], z.at[3], false);
+      if (!(z.rate >= 0 && z.rate <= 1)) err(w, 'rate entre 0 et 1');
+      if (z.groups.length === 0) err(w, 'aucun groupe');
+      for (const g of z.groups) {
+        if (g.length === 0) err(w, 'groupe vide');
+        for (const e of g) facts.enemies.has(e) || err(w, `ennemi inconnu « ${e} »`);
+      }
+      cond(w, z.when);
+      if (z.intro) text(w, z.intro);
     }
     m.cells?.forEach((c, i) => {
       const w = `maps.${mapId}.cells[${i}]`;

@@ -56,7 +56,6 @@ function play(script: readonly Command[], answers: number[] = [], book = emptyBo
 
 describe('chapitre 1 (données)', () => {
   it('le livre est cohérent avec les cartes, objets, ennemis et la police', () => {
-    // `porte_derobee` n'existe pas dans data/items : la porte Z reste verrouillée (hors livre).
     expect(validateBook(getBook('ch1'), facts)).toEqual([]);
   });
 
@@ -119,9 +118,9 @@ describe('ScriptRunner', () => {
     expect(state.flags.has('faux') || state.flags.has('apres_fin')).toBe(false);
   });
 
-  it('un combat attend le résultat et rejoue la victoire ; une défaite relance le combat', () => {
+  it('un combat attend le résultat et rejoue la victoire ; une défaite relance le combat avec onDefeat retry', () => {
     const state = newGameState('sandbox_hotel', 0, 0);
-    const cmds: Command[] = [{ op: 'battle', enemies: ['coupe_jarret_port'], intro: 'x', onVictory: [{ op: 'set', flag: 'gagne' }] }];
+    const cmds: Command[] = [{ op: 'battle', enemies: ['coupe_jarret_port'], intro: 'x', onDefeat: 'retry', onVictory: [{ op: 'set', flag: 'gagne' }] }];
     const runner = new ScriptRunner(state, emptyBook(), deps, cmds);
     expect(runner.next()?.kind).toBe('battle');
     expect(runner.next()).toBeNull();

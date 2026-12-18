@@ -6,7 +6,7 @@ import { startLoop, startTimerLoop } from './core/loop';
 import { create2dContext, fitCanvas } from './core/renderer';
 import { KeyScript } from './core/script';
 import { SceneStack } from './core/scene';
-import { LEVELS, isValidPosition, newChapterGame, newGameAt } from './content';
+import { BOOKS, LEVELS, isValidPosition, newChapterGame, newGameAt } from './content';
 import { GameScene } from './scenes/game-scene';
 import { TitleScene } from './scenes/title-scene';
 import { browserStorage, migrateLegacySave } from './state/slots';
@@ -46,13 +46,14 @@ async function main(): Promise<void> {
     openTitle: () => stack.replace(new TitleScene(game)),
   };
 
-  // `?autostart=ch1` lance le chapitre 1 ; `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
+  // `?autostart=chN` lance le chapitre N (état d'entrée du livre) ; `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
   // `?keys=ArrowRight:16,Enter` rejoue des touches (voir core/script.ts).
   const params = new URLSearchParams(window.location.search);
   const autostart = `sandbox_${params.get('autostart') ?? ''}`;
   const companions = (params.get('party') ?? '').split(',').filter(Boolean);
-  const first = params.get('autostart') === 'ch1'
-    ? new GameScene(game, newChapterGame('ch1'))
+  const chapter = params.get('autostart') ?? '';
+  const first = BOOKS.has(chapter)
+    ? new GameScene(game, newChapterGame(chapter))
     : LEVELS.has(autostart)
       ? new GameScene(game, newGameAt(autostart), companions)
       : new TitleScene(game);

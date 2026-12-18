@@ -1,0 +1,536 @@
+{
+  "chapter": "ch4",
+  "title": "Les Baux",
+  "start": {
+    "map": "loc_chateau_baux_basse_cour",
+    "gold": 300,
+    "level": 8,
+    "companions": ["bartolomeo", "anna_maria", "averroes", "robert_de_locksley", "nedjm_arslan"],
+    "flags": ["flag_ch3_termine", "flag_vue_baux", "flag_hugues_en_retrait"],
+    "items": [
+      { "id": "potion_d_herbes", "qty": 4 },
+      { "id": "baume_d_herbes", "qty": 2 },
+      { "id": "fiole_somnifere", "qty": 1 },
+      { "id": "poudre_noire", "qty": 2 },
+      { "id": "feu_persan", "qty": 2 },
+      { "id": "deguisement_medecin", "qty": 1 },
+      { "id": "deguisement_menestrel", "qty": 1 },
+      { "id": "deguisement_saltimbanque", "qty": 1 }
+    ],
+    "script": "s1_arrivee"
+  },
+  "clues": {
+    "clue_insigne_baux_ecorcheur": { "title": "L'insigne des Baux", "text": "Le garde porte le meme insigne cousu que celui trouve au camp des ecorcheurs. Les Baux emploient les brigands." },
+    "clue_revendication_baralle": { "title": "Baralle reclame Marseille", "text": "La dame Baralle, epouse du Sire, dit que Marseille revient aux Baux. Elle parle comme celle qui gouverne ici." },
+    "clue_fiole_somnifere": { "title": "Un remede trop doux", "text": "Averroes lit le coffre a remedes : on fait boire au Sire un somnifere a fortes doses, pas un remede." },
+    "clue_hugues_baux_malade": { "title": "Le Sire est drogue", "text": "Le seigneur des Baux n'est pas seulement malade : on l'endort pour qu'il ne decide plus de rien." },
+    "clue_plan_chateau_rumeurs": { "title": "Ce qu'on dit du chateau", "text": "Les serviteurs parlent a mi-voix : le donjon est interdit, et on y a conduit quelqu'un il y a peu." },
+    "clue_plan_geoles": { "title": "Les geoles", "text": "Les geoles sont sous la grande salle, au bout de l'escalier de service. Une poudriere les jouxte." },
+    "clue_faveur_hugues_baux": { "title": "La faveur du Sire", "text": "Le Sire, charme par l'archerie de Locksley, promet sa faveur. Une porte s'ouvre dans la maison." },
+    "clue_accusation_vicomte": { "title": "Le vicomte accuse a tort", "text": "On accuse Hugues de Fer d'avoir vole la vicomte. L'accusation vient de Baralle." },
+    "clue_baux_prevenus": { "title": "Les Baux etaient prevenus", "text": "Le garde a reconnu le chevalier de Marseille : quelqu'un avait decrit la troupe avant son arrivee." },
+    "clue_cellule_roncelin": { "title": "Une cellule occupee", "text": "Des chaines neuves et une paillasse chaude : la cellule du bas a servi tout recemment." },
+    "clue_secret_nedjm_poudre": { "title": "Le secret de Nedjm", "text": "Nedjm dose sa poudre sans hesiter. Ce talent de bateleur sert enfin la troupe, et il le sait." },
+    "clue_roncelin_recit_enlevement": { "title": "Le recit de Roncelin", "text": "Roncelin raconte son enlevement par des hommes des Baux, la nuit, et son transport jusqu'au donjon." },
+    "clue_roncelin_prisonnier_baux": { "title": "Roncelin prisonnier aux Baux", "text": "Le vicomte de Marseille est retenu au donjon des Baux, vivant, sous la garde de Rostang." },
+    "clue_temoignage_rostang": { "title": "Les aveux de Rostang", "text": "Rostang avoue sans le vouloir : il obeit a un ordre venu d'en haut, et paye par une corporation." },
+    "clue_sceau_corporation": { "title": "Le sceau de la corporation", "text": "Une quittance scellee dans le coffre de Rostang porte le sceau d'une corporation de Marseille." },
+    "clue_plan_infiltration": { "title": "Le plan d'infiltration", "text": "Ce chateau fut ouvert de l'interieur : la troupe a prouve qu'on peut entrer et sortir des Baux sans grande armee." }
+  },
+  "scripts": {
+    "equipe_a": [
+      { "op": "team", "ids": ["averroes", "robert_de_locksley", "nedjm_arslan"] }
+    ],
+    "equipe_b": [
+      { "op": "team", "ids": ["guilhem_d_ussel", "bartolomeo", "anna_maria"] }
+    ],
+    "s1_arrivee": [
+      { "op": "fade", "to": "clear" },
+      { "op": "system", "text": "Chapitre 4 : Les Baux\nLa troupe franchit la herse du chateau." },
+      { "op": "say", "speaker": "Averroes", "text": "Ne parlons pas trop, mes amis. Ici, nous sommes un medecin et des saltimbanques." },
+      { "op": "say", "speaker": "Guilhem", "text": "Une ame par visage, et pas un regard de trop. Voyons ce que cache cette cour." },
+      { "op": "system", "text": "Le groupe se divisera bientot en deux equipes.\nL'histoire decide quand changer d'equipe." },
+      { "op": "system", "text": "Parlez aux gens de la basse-cour, puis a l'intendant pour monter au logis." }
+    ],
+    "garde_insigne": [
+      { "op": "say", "speaker": "Garde", "text": "Halte. Passez votre chemin, je n'ai pas d'ordre pour les saltimbanques." },
+      { "op": "system", "text": "L'insigne cousu sur son epaule est celui des ecorcheurs du camp." },
+      { "op": "clue", "id": "clue_insigne_baux_ecorcheur" }
+    ],
+    "s1_intendant": [
+      { "op": "say", "speaker": "Intendant", "text": "Un medecin ? Le Ciel vous envoie. Le Sire souffre. Suivez-moi." },
+      { "op": "say", "speaker": "Intendant", "text": "Des jongleurs ? Bien. Ici, on s'ennuie. La grande salle vous attend plus tard." },
+      { "op": "set", "flag": "flag_chateau_entre" },
+      { "op": "set", "flag": "flag_equipes_separees" },
+      { "op": "system", "text": "Le groupe se separe.\nEquipe A : Averroes, Locksley, Nedjm. Equipe B : Guilhem, Bartolomeo, Anna.\nVous menez l'equipe A." },
+      { "op": "run", "script": "equipe_a" },
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_chateau_baux_appartements", "at": [7, 9], "facing": "up" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "s2_consultation": [
+      { "op": "say", "speaker": "Averroes", "text": "Il est tres pale. Son pouls est lent, comme s'il dormait trop." },
+      { "op": "choice", "prompt": "Dire la verite au Sire sur son mal ?", "options": [
+        { "label": "Oui", "do": [
+          { "op": "say", "speaker": "Averroes", "text": "Seigneur, on vous donne de quoi dormir plus qu'il ne faut. Je dois en savoir plus." },
+          { "op": "say", "speaker": "Hugues des Baux", "text": "Je ne veux que guerir. Le reste attendra... Faites, medecin." }
+        ] },
+        { "label": "Non", "do": [
+          { "op": "say", "speaker": "Averroes", "text": "Un peu de repos, seigneur. Je reviendrai avec une tisane." },
+          { "op": "say", "speaker": "Hugues des Baux", "text": "Merci, medecin. Je suis las." }
+        ] }
+      ] },
+      { "op": "set", "flag": "flag_hugues_baux_consulte" }
+    ],
+    "s2_baralle": [
+      { "op": "say", "speaker": "Baralle", "text": "Marseille nous appartient. Mon epoux le sait, meme endormi." },
+      { "op": "say", "speaker": "Baralle", "text": "Soignez-le bien, medecin. Et ne posez pas de questions." },
+      { "op": "set", "flag": "flag_baralle_rencontree" },
+      { "op": "clue", "id": "clue_revendication_baralle" }
+    ],
+    "s2_coffre": [
+      { "op": "say", "speaker": "Averroes", "text": "Des flacons, des herbes... et ceci : un somnifere, en quantite. Ce n'est pas un remede." },
+      { "op": "clue", "id": "clue_fiole_somnifere" },
+      { "op": "clue", "id": "clue_hugues_baux_malade" }
+    ],
+    "s2_pas_fini": [
+      { "op": "say", "speaker": "Averroes", "text": "Nous ne sommes pas encore au bout de notre visite. Le Sire, Baralle, le coffre a remedes..." }
+    ],
+    "s3_bascule_b": [
+      { "op": "say", "speaker": "Guilhem", "text": "A nous, maintenant. Le spectacle commence ce soir : a nous de faire patienter la cour." },
+      { "op": "run", "script": "equipe_b" },
+      { "op": "system", "text": "Bascule : vous menez maintenant l'equipe B.\nGuilhem, Bartolomeo, Anna." },
+      { "op": "heal" }
+    ],
+    "s3_spectacle": [
+      { "op": "say", "speaker": "Baralle", "text": "Une chanson, messire ? Je veux bien l'entendre. Que le spectacle commence." },
+      { "op": "system", "text": "Suivez les fleches a l'ecran : A pour commencer.\nIl n'y a pas d'echec definitif : on rejoue le morceau." },
+      { "op": "minigame", "game": "rhythm", "retry": true, "onWin": [
+        { "op": "set", "flag": "flag_spectacle_reussi" },
+        { "op": "say", "speaker": "Baralle", "text": "Bravo, ménestrel. La cour est charmee." },
+        { "op": "say", "speaker": "Anna", "text": "Dans la salle, on parle plus bas qu'on ne chante. Ecoutons ce serviteur." },
+        { "op": "exp", "amount": 80 }
+      ] }
+    ],
+    "s3_serviteur": [
+      { "op": "say", "speaker": "Serviteur", "text": "Le donjon ? Interdit. On y a monte quelqu'un il y a peu, sans bruit." },
+      { "op": "clue", "id": "clue_plan_chateau_rumeurs" },
+      { "op": "say", "speaker": "Serviteur", "text": "Les geoles ? Juste sous nos pieds. Un escalier de service y descend. Ne descendez pas." },
+      { "op": "clue", "id": "clue_plan_geoles" }
+    ],
+    "s3_serviteur_fini": [
+      { "op": "say", "speaker": "Serviteur", "text": "Les geoles ? Juste sous nos pieds. Ne descendez pas." }
+    ],
+    "s4_bascule_a": [
+      { "op": "say", "speaker": "Locksley", "text": "Un concours d'archerie ? Voila qui est plus a mon gout que les chansons." },
+      { "op": "run", "script": "equipe_a" },
+      { "op": "system", "text": "Bascule : vous menez maintenant l'equipe A.\nAverroes, Locksley, Nedjm." }
+    ],
+    "s4_intro": [
+      { "op": "say", "speaker": "Heraut", "text": "Le concours d'archerie du Sire commence ! Trois volees par archer." }
+    ],
+    "s4_concours": [
+      { "op": "say", "speaker": "Champion", "text": "Un archer de medecin ? Voyons cela." },
+      { "op": "say", "speaker": "Locksley", "text": "Les mots ne touchent pas la cible. Tirez." },
+      { "op": "system", "text": "A : tirer quand le viseur est au centre.\nDeux manches de trois volees : les cibles, puis le champion." },
+      { "op": "minigame", "game": "archery", "retry": true, "onWin": [
+        { "op": "say", "speaker": "Hugues des Baux", "text": "Beau tir, etranger. Vous aurez ma faveur." },
+        { "op": "set", "flag": "flag_concours_archerie_gagne" },
+        { "op": "set", "flag": "flag_faveur_baux" },
+        { "op": "clue", "id": "clue_faveur_hugues_baux" },
+        { "op": "gold", "amount": 120, "text": "Le Sire vous remet 120 deniers de prix." },
+        { "op": "give", "item": "carquois_de_champion" },
+        { "op": "exp", "amount": 200 }
+      ] }
+    ],
+    "s4_champion_fini": [
+      { "op": "say", "speaker": "Champion", "text": "Vous avez tire mieux que moi. Cela ne se reproduira pas." }
+    ],
+    "s5_capture": [
+      { "op": "run", "script": "equipe_b" },
+      { "op": "fade", "to": "black" },
+      { "op": "wait", "ticks": 20 },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues des Baux", "text": "Vous avez vole la vicomte a ma dame. Gardes, saisissez cet homme." },
+      { "op": "say", "speaker": "Garde", "text": "Seigneur ! Cet homme... c'est le chevalier de Marseille !" },
+      { "op": "say", "speaker": "Hugues de Fer", "text": "Je n'ai rien vole. Le vicomte a ete pris, et c'est un autre qui l'a fait." },
+      { "op": "say", "speaker": "Baralle", "text": "Emmenez-le. Et les deux autres avec lui, si vous les trouvez." },
+      { "op": "moveNpc", "id": "npc_garde_baux_salle", "to": [3, 5], "facing": "left" },
+      { "op": "wait", "ticks": 20 },
+      { "op": "hideNpc", "id": "hugues_de_fer" },
+      { "op": "set", "flag": "flag_hugues_fer_capture" },
+      { "op": "clue", "id": "clue_accusation_vicomte" },
+      { "op": "clue", "id": "clue_baux_prevenus" },
+      { "op": "say", "speaker": "Anna", "text": "Ils savaient. Guilhem, je file par les toits : je trouverai une autre voie." },
+      { "op": "say", "speaker": "Bartolomeo", "text": "Va, garcon. Je les retiens." },
+      { "op": "fade", "to": "black", "ticks": 20 },
+      { "op": "wait", "ticks": 20 },
+      { "op": "set", "flag": "flag_bartolomeo_capture" },
+      { "op": "leave", "id": "bartolomeo" },
+      { "op": "set", "flag": "flag_guilhem_seul" },
+      { "op": "team", "ids": ["guilhem_d_ussel"] },
+      { "op": "heal" },
+      { "op": "fade", "to": "clear" },
+      { "op": "system", "text": "Guilhem est seul. Bartolomeo est pris, Anna a disparu.\nEn tenue de menestrel, evitez les patrouilles." },
+      { "op": "exp", "amount": 150 },
+      { "op": "save", "id": "sv_ch4_apres_capture", "prompt": "Sauvegarder la partie ?", "declined": "Pas de sauvegarde. Soyez prudent." }
+    ],
+    "s6_blocage_etages": [
+      { "op": "say", "speaker": "Guilhem", "text": "L'escalier des etages est garde. Il faut d'abord comprendre ce qui est arrive a Hugues de Fer." }
+    ],
+    "s6_coffre": [
+      { "op": "say", "speaker": "Guilhem", "text": "Un coffre de garde, verrouille. Quelqu'un arrive !" },
+      { "op": "battle", "enemies": ["sergent_des_baux", "garde_des_baux"], "intro": "Un sergent et son garde surgissent !", "canFlee": false, "noFleeMessage": "Impossible de fuir : l'escalier est bloque !", "drops": true, "onVictory": [
+        { "op": "give", "item": "cle_donjon" },
+        { "op": "openChest", "map": "loc_chateau_baux_etages", "at": [14, 2] },
+        { "op": "set", "flag": "flag_cle_donjon_obtenue" },
+        { "op": "system", "text": "Le sergent portait la clef du coffre. Dedans : la clef du donjon." }
+      ] }
+    ],
+    "s6_coffre_vide": [
+      { "op": "say", "speaker": "Guilhem", "text": "Le coffre est vide, maintenant." }
+    ],
+    "s6_cellule": [
+      { "op": "say", "speaker": "Guilhem", "text": "Chaines neuves, paillasse encore chaude. Quelqu'un a ete detenu ici, tout recemment." },
+      { "op": "clue", "id": "clue_cellule_roncelin" }
+    ],
+    "s6_hugues_fer": [
+      { "op": "say", "speaker": "Hugues de Fer", "text": "Roncelin est dans le donjon. Il y a une cle, quelque part dans les etages." },
+      { "op": "say", "speaker": "Guilhem", "text": "Tenez bon. Je vous sortirai de la." }
+    ],
+    "s6_bartolomeo": [
+      { "op": "say", "speaker": "Bartolomeo", "text": "Ne t'inquiete pas pour moi, garcon." }
+    ],
+    "s6_porte_poudriere": [
+      { "op": "if", "when": ["item:cle_donjon", "clue:clue_cellule_roncelin"], "then": [{ "op": "set", "flag": "flag_a_poudriere" }, { "op": "run", "script": "s6_vers_poudriere" }], "else": [
+        { "op": "say", "speaker": "Guilhem", "text": "La porte de la poudriere est fermee de l'interieur. Il me faut d'abord la clef du donjon et un indice sur les cellules." }
+      ] }
+    ],
+    "s6_vers_poudriere": [
+      { "op": "say", "speaker": "Guilhem", "text": "J'ai la clef, et je sais ou sont les cellules. Il me faut une diversion pour les ouvrir." },
+      { "op": "say", "speaker": "Guilhem", "text": "Les autres ne sont pas loin. Allons les chercher." },
+      { "op": "fade", "to": "black" },
+      { "op": "team", "ids": ["averroes", "robert_de_locksley", "nedjm_arslan", "anna_maria"] },
+      { "op": "heal" },
+      { "op": "teleport", "map": "loc_chateau_baux_poudriere", "at": [3, 4], "facing": "right" },
+      { "op": "fade", "to": "clear" },
+      { "op": "system", "text": "Bascule : Averroes, Locksley, Nedjm et Anna, qui a ouvert la poudriere de l'interieur." },
+      { "op": "say", "speaker": "Anna", "text": "Nedjm, voici ta poudre. Il faut ouvrir les geoles, et vite." },
+      { "op": "say", "speaker": "Nedjm", "text": "Le dosage est delicat. Trop peu, cela ne souffle rien. Trop, et nous sautons avec." },
+      { "op": "give", "item": "potion_d_herbes", "qty": 2 }
+    ],
+    "s7_dosage": [
+      { "op": "say", "speaker": "Nedjm", "text": "Trois tonneaux et une meche. Reglons le melange ensemble." },
+      { "op": "minigame", "game": "dosage", "onWin": [
+        { "op": "set", "flag": "flag_dosage_resolu" },
+        { "op": "clue", "id": "clue_secret_nedjm_poudre" },
+        { "op": "give", "item": "meche_lente" },
+        { "op": "say", "speaker": "Nedjm", "text": "Voila. Cela ne tient qu'a un fil de chanvre, et ce fil, c'est la meche." },
+        { "op": "run", "script": "s7_gardes" }
+      ] }
+    ],
+    "s7_gardes": [
+      { "op": "system", "text": "Des gardes entendent du bruit dans la poudriere !" },
+      { "op": "battle", "enemies": ["garde_des_baux", "garde_des_baux"], "intro": "Premiere vague de gardes !", "canFlee": false, "noFleeMessage": "Impossible de fuir : la poudre est derriere vous !" },
+      { "op": "battle", "enemies": ["garde_des_baux", "garde_des_baux"], "intro": "Deuxieme vague !", "canFlee": false, "noFleeMessage": "Impossible de fuir !" },
+      { "op": "battle", "enemies": ["garde_des_baux", "archer_des_baux"], "intro": "Derniere vague !", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "drops": true },
+      { "op": "say", "speaker": "Locksley", "text": "Plus personne. La voie est libre. Allumez, Nedjm." },
+      { "op": "set", "flag": "flag_gardes_poudriere_vaincus" }
+    ],
+    "s7_meche": [
+      { "op": "choice", "prompt": "Allumer la meche et fuir ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [
+          { "op": "say", "speaker": "Nedjm", "text": "Prenez le temps. Mais pas trop non plus." }
+        ] }
+      ] },
+      { "op": "set", "flag": "flag_meche_allumee" },
+      { "op": "system", "text": "La meche est allumee. Quittez la poudriere !\nGagnez la porte a l'est avant l'explosion." },
+      { "op": "timer", "seconds": 40, "label": "Meche", "onExpire": [{ "op": "run", "script": "s7_meche_ratee" }] }
+    ],
+    "s7_meche_ratee": [
+      { "op": "fade", "to": "black", "ticks": 10 },
+      { "op": "say", "speaker": "Anna", "text": "Trop lent ! Nedjm a eteint la meche et la rallume, plus lente. Courez !" },
+      { "op": "teleport", "map": "loc_chateau_baux_poudriere", "at": [3, 4], "facing": "right" },
+      { "op": "fade", "to": "clear", "ticks": 10 },
+      { "op": "timer", "seconds": 90, "label": "Meche", "onExpire": [{ "op": "run", "script": "s7_meche_ratee" }] }
+    ],
+    "s7_meche_garde": [
+      { "op": "say", "speaker": "Anna", "text": "Pas avant d'avoir allume la meche. Sinon, tout cela n'aura servi a rien." }
+    ],
+    "s7_incendie": [
+      { "op": "timerStop" },
+      { "op": "card", "text": "Une explosion sourde ebranle les murs.\nLa fumee envahit les geoles.\nLes gardes courent vers la poudriere." },
+      { "op": "set", "flag": "flag_incendie_declenche" },
+      { "op": "say", "speaker": "Anna", "text": "Les grilles sont ouvertes ! Bartolomeo, Hugues, par ici !" },
+      { "op": "say", "speaker": "Hugues de Fer", "text": "Je n'esperais plus vous voir. Roncelin est au donjon, Guilhem y court deja." },
+      { "op": "say", "speaker": "Bartolomeo", "text": "Garde-moi une danse, garcon. Nous vous retrouvons dans la cour." },
+      { "op": "set", "flag": "flag_hugues_bartolomeo_liberes" },
+      { "op": "hideNpc", "id": "hugues_de_fer" },
+      { "op": "hideNpc", "id": "npc_bartolomeo" },
+      { "op": "exp", "amount": 300 },
+      { "op": "heal" },
+      { "op": "run", "script": "s8_bascule" }
+    ],
+    "s8_bascule": [
+      { "op": "fade", "to": "black" },
+      { "op": "team", "ids": ["guilhem_d_ussel"] },
+      { "op": "teleport", "map": "loc_chateau_baux_etages", "at": [9, 11], "facing": "up" },
+      { "op": "fade", "to": "clear" },
+      { "op": "system", "text": "Bascule : Guilhem seul. La fumee monte dans les etages.\nLa porte du donjon est a l'est." },
+      { "op": "say", "speaker": "Guilhem", "text": "Une explosion... les autres ont reussi. Au donjon, tant que le chateau est en alerte." }
+    ],
+    "s8_donjon_garde": [
+      { "op": "say", "speaker": "Guilhem", "text": "La porte du donjon est renforcee. Sans clef, impossible." }
+    ],
+    "s8_roncelin": [
+      { "op": "say", "speaker": "Roncelin", "text": "Pitie ! Ne me tuez pas ! ... Guilhem ? Vous etes venu." },
+      { "op": "say", "speaker": "Roncelin", "text": "Des hommes des Baux m'ont pris, une nuit, sur la route. Je suis ici depuis des jours." },
+      { "op": "clue", "id": "clue_roncelin_recit_enlevement" },
+      { "op": "clue", "id": "clue_roncelin_prisonnier_baux" },
+      { "op": "say", "speaker": "Guilhem", "text": "Venez. Les geoles brulent, mais la cour nous est ouverte." },
+      { "op": "hideNpc", "id": "npc_roncelin" },
+      { "op": "set", "flag": "flag_roncelin_libere" },
+      { "op": "exp", "amount": 250 },
+      { "op": "system", "text": "Roncelin file vers la basse-cour.\nDans le donjon, le silence est brise par un pas lourd." }
+    ],
+    "s8_grille_fermee": [
+      { "op": "say", "speaker": "Guilhem", "text": "Une grille de fer, cadenassee. La clef du donjon l'ouvre peut-etre." }
+    ],
+    "s8_salle_haute_garde": [
+      { "op": "say", "speaker": "Guilhem", "text": "Roncelin d'abord. On ne va pas plus haut tant qu'il est enferme." }
+    ],
+    "s9_avant": [
+      { "op": "say", "speaker": "Guilhem", "text": "Un homme garde cette salle. Le sang me dit qui c'est." },
+      { "op": "save", "id": "sv_ch4_avant_rostang", "prompt": "Sauvegarder avant le combat contre Rostang ?", "declined": "Pas de sauvegarde. Bonne chance." }
+    ],
+    "s9_rostang": [
+      { "op": "run", "script": "s9_avant" },
+      { "op": "say", "speaker": "Rostang", "text": "L'homme a la vielle. Je t'attendais. Le Sire est ma chose, et ces murs aussi." },
+      { "op": "say", "speaker": "Guilhem", "text": "Vous parlez beaucoup, Rostang. C'est qu'on vous a paye pour garder le silence." },
+      { "op": "say", "speaker": "Rostang", "text": "On m'a paye pour tuer. Le reste ne te regarde pas." },
+      { "op": "clue", "id": "clue_temoignage_rostang" },
+      { "op": "system", "text": "Phase 1 : Rostang charge, avec deux gardes. Guilhem est seul." },
+      { "op": "run", "script": "s9_phase1" }
+    ],
+    "s9_phase1": [
+      { "op": "team", "ids": ["guilhem_d_ussel"] },
+      { "op": "battle", "enemies": ["rostang_des_baux", "garde_des_baux", "garde_des_baux"], "intro": "Rostang des Baux charge !", "canFlee": false, "noFleeMessage": "Impossible de fuir : Rostang bloque la sortie !", "phase": { "turns": 3 },
+        "onPhase": [{ "op": "run", "script": "s9_anna" }],
+        "onVictory": [{ "op": "run", "script": "s9_anna" }] }
+    ],
+    "s9_anna": [
+      { "op": "say", "speaker": "Anna", "text": "Guilhem ! J'ai pris les toits, mais pas le temps de discuter. A deux, maintenant !" },
+      { "op": "set", "flag": "flag_anna_rejoint_guilhem" },
+      { "op": "team", "ids": ["guilhem_d_ussel", "anna_maria"] },
+      { "op": "system", "text": "Phase 2 : le duel au corps a corps.\nAnna rejoint Guilhem. Son chant de vielle soutient l'equipe." },
+      { "op": "battle", "enemies": ["rostang_des_baux"], "intro": "Rostang vous toise : le duel commence !", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "enemyHp": 0.8, "phase": { "below": 0.4 },
+        "onPhase": [{ "op": "run", "script": "s9_rage" }],
+        "onVictory": [{ "op": "run", "script": "s9_fin" }] }
+    ],
+    "s9_rage": [
+      { "op": "say", "speaker": "Rostang", "text": "Le feu ! Le feu a gagne la tour ! Je ne tomberai pas seul !" },
+      { "op": "system", "text": "Phase 3 : rage dans les flammes. Rostang frappe plus fort.\nSoignez Anna, elle tombe en trois coups." },
+      { "op": "battle", "enemies": ["rostang_des_baux"], "intro": "Rostang, ivre de rage, se rue sur vous !", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "enemyHp": 0.4, "atkMult": 1.2, "drops": true,
+        "onVictory": [{ "op": "run", "script": "s9_fin" }] }
+    ],
+    "s9_fin": [
+      { "op": "hideNpc", "id": "npc_rostang_des_baux" },
+      { "op": "set", "flag": "flag_rostang_vaincu" },
+      { "op": "say", "speaker": "Rostang", "text": "Qui... qui payera mes gens, maintenant ?" },
+      { "op": "say", "speaker": "Anna", "text": "Il est tombe. Fouillons son coffre avant que la tour ne brule." },
+      { "op": "exp", "amount": 200 },
+      { "op": "system", "text": "Le coffre de Rostang est au fond de la salle." }
+    ],
+    "s9_coffre": [
+      { "op": "choice", "prompt": "Ouvrir le coffre ?", "options": [
+        { "label": "Oui", "do": [
+          { "op": "give", "item": "quittance_scellee" },
+          { "op": "openChest", "map": "loc_chateau_baux_donjon", "at": [12, 2] },
+          { "op": "set", "flag": "flag_quittance_obtenue" },
+          { "op": "clue", "id": "clue_sceau_corporation" },
+          { "op": "say", "speaker": "Anna", "text": "Une quittance, avec un sceau. Gardons-la : Marseille voudra savoir. Quittons le donjon." }
+        ] },
+        { "label": "Non", "do": [
+          { "op": "say", "speaker": "Anna", "text": "Alors partons. La fumee monte." }
+        ] }
+      ] }
+    ],
+    "s9_coffre_vide": [
+      { "op": "say", "speaker": "Anna", "text": "Le coffre est vide. Filons avant que la tour ne tombe." }
+    ],
+    "s10_reunion": [
+      { "op": "fade", "to": "black" },
+      { "op": "join", "id": "bartolomeo" },
+      { "op": "join", "id": "hugues_de_fer" },
+      { "op": "set", "flag": "flag_hugues_reintegre" },
+      { "op": "team" },
+      { "op": "clear", "flag": "flag_guilhem_seul" },
+      { "op": "heal" },
+      { "op": "teleport", "map": "loc_chateau_baux_basse_cour", "at": [12, 11], "facing": "up" },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues de Fer", "text": "Nous voila tous. Sept, et un seul chemin : les remparts, par l'ouest." },
+      { "op": "system", "text": "Les sept sont reunis. Quatre combattent ; les trois autres restent en reserve." },
+      { "op": "say", "speaker": "Guilhem", "text": "Aux remparts. Ne vous arretez pas." }
+    ],
+    "s10_combat1": [
+      { "op": "battle", "enemies": ["garde_des_baux", "garde_des_baux"], "intro": "Des gardes barrent la cour !", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "drops": true },
+      { "op": "battle", "enemies": ["garde_des_baux", "archer_des_baux"], "intro": "Un archer vous vise depuis les remparts !", "canFlee": false, "noFleeMessage": "Impossible de fuir !" },
+      { "op": "say", "speaker": "Hugues de Fer", "text": "La cour est a nous. Aux remparts !" }
+    ],
+    "s10_remparts": [
+      { "op": "say", "speaker": "Locksley", "text": "Je couvre l'escalier. Allez, allez !" },
+      { "op": "say", "speaker": "Nedjm", "text": "Feu persan ! Cela les tiendra a distance." },
+      { "op": "faceNpc", "id": "npc_baralle", "facing": "down" },
+      { "op": "system", "text": "Une silhouette se tient a la fenetre de la tour. Elle ne bouge pas." },
+      { "op": "say", "speaker": "Anna", "text": "La poterne ! Je l'ouvre !" },
+      { "op": "set", "flag": "flag_poterne_ouverte" },
+      { "op": "clue", "id": "clue_plan_infiltration" },
+      { "op": "system", "text": "La poterne est ouverte. Gagnez-la a l'est." }
+    ],
+    "s10_poterne_fermee": [
+      { "op": "say", "speaker": "Anna", "text": "Laissez-moi un instant devant la serrure." }
+    ],
+    "s10_fin": [
+      { "op": "set", "flag": "flag_fuite_chateau_terminee" },
+      { "op": "set", "flag": "flag_ch4_termine" },
+      { "op": "exp", "amount": 300 },
+      { "op": "fade", "to": "black" },
+      { "op": "card", "text": "La troupe quitte les Baux par la poterne.\nRoncelin est libre, Hugues de Fer aussi.\nMais qui commande vraiment, derriere Baralle ?" },
+      { "op": "save", "id": "sv_ch4_fin", "prompt": "Sauvegarder la partie ?", "declined": "Pas de sauvegarde." },
+      { "op": "card", "text": "Fin du chapitre 4." },
+      { "op": "end" }
+    ]
+  },
+  "maps": {
+    "loc_chateau_baux_basse_cour": {
+      "onEnter": [
+        { "id": "h_bascule_b", "once": true, "when": ["flag_hugues_baux_consulte", "!flag_spectacle_reussi"], "run": "s3_bascule_b" },
+        { "id": "h_bascule_a", "once": true, "when": ["flag_spectacle_reussi", "!flag_concours_archerie_gagne"], "run": "s4_bascule_a" },
+        { "id": "h_s10_cour", "once": true, "when": ["flag_hugues_reintegre", "!flag_fuite_chateau_terminee"], "run": "s10_combat1" }
+      ],
+      "npcs": {
+        "npc_garde_insigne": { "talk": [{ "when": "clue:clue_insigne_baux_ecorcheur", "run": [{ "op": "say", "speaker": "Garde", "text": "Passez votre chemin." }] }, { "run": "garde_insigne" }] },
+        "npc_intendant_baux": { "talk": [{ "when": "flag_chateau_entre", "run": [{ "op": "say", "speaker": "Intendant", "text": "Montez, medecin, le Sire vous attend." }] }, { "run": "s1_intendant" }] }
+      },
+      "guards": [
+        { "at": [4, 1], "when": "flag_equipes_separees", "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "Parlons d'abord a l'intendant, il nous mene au Sire." }] },
+        { "at": [23, 7], "when": "flag_hugues_baux_consulte", "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "La grande salle n'est pas pour nous avant la consultation du Sire." }] },
+        { "at": [0, 7], "when": "flag_spectacle_reussi", "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "Les lices ouvriront apres le spectacle. Soyons patients." }] },
+        { "at": [23, 11], "when": "flag_faveur_baux", "blocked": [{ "op": "say", "speaker": "Locksley", "text": "La salle d'armes ? Pas avant d'avoir gagne la faveur du Sire." }] },
+        { "at": [19, 1], "when": "flag_hugues_fer_capture", "blocked": [{ "op": "say", "speaker": "Garde", "text": "Les etages sont interdits aux etrangers." }] },
+        { "at": [1, 2], "when": "flag_hugues_reintegre", "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "Nous ne partons pas sans tous nos compagnons." }] }
+      ]
+    },
+    "loc_chateau_baux_appartements": {
+      "npcs": {
+        "npc_hugues_des_baux": { "talk": [{ "when": "flag_hugues_baux_consulte", "run": [{ "op": "say", "speaker": "Hugues des Baux", "text": "Je ne veux que guerir. Le reste attendra." }] }, { "run": "s2_consultation" }] },
+        "npc_baralle": { "talk": [{ "when": "flag_baralle_rencontree", "run": [{ "op": "say", "speaker": "Baralle", "text": "Soignez-le bien." }] }, { "run": "s2_baralle" }] }
+      },
+      "cells": [
+        { "at": [13, 8], "when": "!clue:clue_fiole_somnifere", "run": "s2_coffre" }
+      ],
+      "guards": [
+        { "at": [4, 10], "when": ["flag_hugues_baux_consulte", "flag_baralle_rencontree", "clue:clue_fiole_somnifere"], "blocked": "s2_pas_fini" }
+      ]
+    },
+    "loc_chateau_baux_grande_salle": {
+      "npcs": {
+        "npc_baralle": { "talk": [{ "when": "flag_spectacle_reussi", "run": [{ "op": "say", "speaker": "Baralle", "text": "Une dernière chanson, messire ? Je veux bien l'entendre." }] }, { "run": "s3_spectacle" }] },
+        "npc_serviteur_baux_bavard": { "talk": [{ "when": "!flag_spectacle_reussi", "run": [{ "op": "say", "speaker": "Serviteur", "text": "Chantez d'abord pour la dame, menestrel." }] }, { "when": "clue:clue_plan_geoles", "run": "s3_serviteur_fini" }, { "run": "s3_serviteur" }] }
+      },
+      "guards": [
+        { "at": [0, 6], "when": ["flag_spectacle_reussi", "clue:clue_plan_geoles"], "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "Chantons d'abord, puis tendons l'oreille aux serviteurs." }] },
+        { "at": [18, 3], "when": "flag_hugues_fer_capture", "blocked": [{ "op": "say", "speaker": "Guilhem", "text": "L'escalier de service est interdit." }] }
+      ]
+    },
+    "loc_chateau_baux_lices": {
+      "onEnter": [
+        { "id": "h_lices", "once": true, "run": "s4_intro" }
+      ],
+      "npcs": {
+        "npc_champion_archer_baux": { "talk": [{ "when": "flag_concours_archerie_gagne", "run": "s4_champion_fini" }, { "run": "s4_concours" }] }
+      },
+      "guards": [
+        { "at": [23, 6], "when": "flag_concours_archerie_gagne", "blocked": [{ "op": "say", "speaker": "Locksley", "text": "Le concours n'est pas fini. Parlons au champion." }] }
+      ]
+    },
+    "loc_chateau_baux_salle_armes": {
+      "onEnter": [
+        { "id": "h_s5", "once": true, "run": "s5_capture" }
+      ]
+    },
+    "loc_chateau_baux_etages": {
+      "onEnter": [
+        { "id": "h_s10_depart", "once": true, "when": ["flag_rostang_vaincu", "!flag_hugues_reintegre"], "run": "s10_reunion" }
+      ],
+      "encounters": [
+        { "id": "z_patrouilles", "at": [1, 7, 20, 12], "rate": 0.06, "when": ["flag_guilhem_seul", "!flag_cle_donjon_obtenue"], "groups": [["garde_des_baux", "garde_des_baux"], ["garde_des_baux", "archer_des_baux"]], "intro": "Une patrouille croise Guilhem !" }
+      ],
+      "cells": [
+        { "at": [14, 2], "when": "!flag_cle_donjon_obtenue", "run": "s6_coffre" },
+        { "at": [14, 2], "when": "flag_cle_donjon_obtenue", "run": "s6_coffre_vide" }
+      ],
+      "guards": [
+        { "at": [21, 7], "when": "item:cle_donjon", "blocked": "s8_donjon_garde" }
+      ]
+    },
+    "loc_chateau_baux_geoles": {
+      "npcs": {
+        "hugues_de_fer": { "visible": ["flag_hugues_fer_capture", "!flag_hugues_bartolomeo_liberes"], "talk": [{ "run": "s6_hugues_fer" }] },
+        "npc_bartolomeo": { "visible": ["flag_bartolomeo_capture", "!flag_hugues_bartolomeo_liberes"], "talk": [{ "run": "s6_bartolomeo" }] }
+      },
+      "cells": [
+        { "at": [5, 2], "when": "!clue:clue_cellule_roncelin", "run": "s6_cellule" }
+      ],
+      "onEnter": [
+        { "id": "h_hugues_visible", "when": ["flag_hugues_fer_capture", "!flag_hugues_bartolomeo_liberes"], "run": [{ "op": "showNpc", "id": "hugues_de_fer" }] },
+        { "id": "h_incendie", "once": true, "when": ["flag_meche_allumee", "!flag_incendie_declenche"], "run": "s7_incendie" }
+      ],
+      "guards": [
+        { "at": [15, 6], "when": "flag_a_poudriere", "blocked": "s6_porte_poudriere" }
+      ]
+    },
+    "loc_chateau_baux_poudriere": {
+      "cells": [
+        { "at": [5, 3], "when": "!flag_dosage_resolu", "run": "s7_dosage" },
+        { "at": [5, 3], "when": ["flag_dosage_resolu", "flag_gardes_poudriere_vaincus", "!flag_meche_allumee"], "run": "s7_meche" },
+        { "at": [6, 3], "when": ["flag_dosage_resolu", "flag_gardes_poudriere_vaincus", "!flag_meche_allumee"], "run": "s7_meche" }
+      ],
+      "guards": [
+        { "at": [11, 7], "when": "flag_meche_allumee", "blocked": "s7_meche_garde" }
+      ]
+    },
+    "loc_chateau_baux_donjon": {
+      "npcs": {
+        "npc_roncelin": { "visible": "!flag_roncelin_libere", "talk": [{ "when": "item:cle_donjon", "run": "s8_roncelin" }, { "run": "s8_grille_fermee" }] },
+        "npc_rostang_des_baux": { "visible": "!flag_rostang_vaincu", "talk": [{ "when": "flag_roncelin_libere", "run": "s9_rostang" }, { "run": "s8_salle_haute_garde" }] }
+      },
+      "cells": [
+        { "at": [2, 8], "when": "item:cle_donjon", "run": "s8_roncelin" },
+        { "at": [12, 2], "when": ["flag_rostang_vaincu", "!flag_quittance_obtenue"], "run": "s9_coffre" },
+        { "at": [12, 2], "when": "flag_quittance_obtenue", "run": "s9_coffre_vide" }
+      ],
+      "triggers": [
+        { "id": "t_rostang", "at": [3, 3, 9, 3], "when": ["flag_roncelin_libere", "!flag_rostang_vaincu"], "once": true, "run": "s9_rostang" }
+      ],
+      "guards": [
+        { "at": [6, 6], "when": "flag_roncelin_libere", "blocked": "s8_salle_haute_garde" }
+      ]
+    },
+    "loc_chateau_baux_remparts": {
+      "onEnter": [
+        { "id": "h_s10_remparts", "once": true, "run": "s10_remparts" }
+      ],
+      "npcs": {
+        "npc_roncelin_escorte": { "visible": "flag_roncelin_libere" }
+      },
+      "triggers": [
+        { "id": "t_poterne", "at": [23, 5], "when": "flag_poterne_ouverte", "once": true, "run": "s10_fin" }
+      ],
+      "guards": [
+        { "at": [23, 5], "when": "flag_poterne_ouverte", "blocked": "s10_poterne_fermee" }
+      ]
+    }
+  }
+}

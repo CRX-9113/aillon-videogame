@@ -86,8 +86,9 @@
       { "op": "say", "speaker": "Hugues", "text": "Payés ? Par qui ?" },
       { "op": "say", "speaker": "Coupe-jarret", "text": "Ca, mon bon seigneur, on ne le dit pas." },
       { "op": "system", "text": "2 Coupe-jarrets du port apparaissent !\nChoisis une action : Attaquer, Compétences, Objets, Fuir." },
-      { "op": "battle", "enemies": ["coupe_jarret_port", "coupe_jarret_port"], "intro": "Deux coupe-jarrets surgissent !", "canFlee": false, "noFleeMessage": "On ne fuit pas devant le viguier !", "retryMessage": "Les compagnons se relèvent. Reprenons !", "onVictory": [
+      { "op": "battle", "enemies": ["coupe_jarret_port", "coupe_jarret_port"], "intro": "Deux coupe-jarrets surgissent !", "canFlee": false, "noFleeMessage": "On ne fuit pas devant le viguier !", "onVictory": [
         { "op": "set", "flag": "flag_tutoriel_combat_termine" },
+        { "op": "exp", "amount": 3 },
         { "op": "say", "speaker": "Hugues", "text": "Des mercenaires de quai. Quelqu'un a de l'argent et peu de scrupules." }
       ] }
     ],
@@ -204,7 +205,9 @@
       { "op": "card", "text": "Chapitre 1 : L'Ombre sur le Port\nTermine" },
       { "op": "save", "id": "sv_ch1_serment", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Un point sûr se trouve ici, à l'hôtel du viguier." },
       { "op": "set", "flag": "flag_ch1_termine" },
-      { "op": "system", "text": "La Ville Basse est désormais accessible." }
+      { "op": "system", "text": "La Ville Basse est désormais accessible." },
+      { "op": "fade", "to": "black" },
+      { "op": "chapter", "id": "ch2" }
     ],
     "coffre_viguier": [
       { "op": "say", "text": "Les affaires du viguier. Guilhem n'y touche pas." }
@@ -218,6 +221,16 @@
       ], "else": [
         { "op": "say", "text": "Le coffre est vide." }
       ] }
+    ],
+    "coffre_porte_derobee": [
+      { "op": "give", "item": "potion_d_herbes" },
+      { "op": "give", "item": "porte_derobee" },
+      { "op": "openChest", "map": "loc_maison_rdv_vicomte", "at": [14, 5] },
+      { "op": "set", "flag": "flag_coffre_rdv_ouvert" },
+      { "op": "say", "speaker": "Hugues", "text": "Une clé, au fond du coffre. Celle de la porte dérobée, sans doute." }
+    ],
+    "rue_sortie_ville_barre": [
+      { "op": "say", "speaker": "Guilhem", "text": "La Ville Basse attendra. Constance a d'abord besoin de nous." }
     ],
     "bureau_sauvegarde": [
       { "op": "save", "id": "sv_ch1_serment", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Un point sûr se trouve ici, à l'hôtel du viguier." }
@@ -262,14 +275,20 @@
       "cells": [
         { "at": [13, 2], "run": "lit" },
         { "at": [13, 3], "run": "lit" },
-        { "at": [9, 2], "run": "table" }
+        { "at": [9, 2], "run": "table" },
+        { "at": [14, 5], "when": "!flag_coffre_rdv_ouvert", "run": "coffre_porte_derobee" }
       ],
       "guards": [{ "at": [8, 11], "when": "flag_maison_rdv_inspectee", "blocked": "maison_sortie_barre" }]
     },
     "loc_rue_tanneurs": {
       "npcs": {
         "npc_constance": { "talk": [{ "run": "constance" }] }
-      }
+      },
+      "guards": [
+        { "at": [0, 3], "when": "flag_ch1_termine", "blocked": "rue_sortie_ville_barre" },
+        { "at": [19, 4], "when": "flag_ch1_termine", "blocked": "rue_sortie_ville_barre" },
+        { "at": [19, 6], "when": "flag_ch1_termine", "blocked": "rue_sortie_ville_barre" }
+      ]
     }
   }
 }

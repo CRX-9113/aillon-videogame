@@ -81,7 +81,8 @@ export type BattleEvent =
   | { type: 'defeat'; text: string };
 
 export type BattlePhase = 'input' | 'resolving' | 'ended';
-export type BattleOutcome = 'victory' | 'defeat' | 'fled';
+/** `phase` : le combat est coupé à la fin d'une phase de boss (le script enchaîne avec la suivante). */
+export type BattleOutcome = 'victory' | 'defeat' | 'fled' | 'phase';
 
 export interface InventoryLike {
   id: string;

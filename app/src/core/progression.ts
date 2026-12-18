@@ -88,8 +88,20 @@ export function grantPartyExp(state: GameState, exp: number): string[] {
   return messages;
 }
 
-/** Récompenses de combat : EXP à toute l'équipe, deniers à la bourse. */
+/** Compagnons qui combattent avec Guilhem (le héros occupe la quatrième place) ; les suivants forment la réserve. */
+export const ACTIVE_COMPANIONS = 3;
+
+/** Récompenses de combat : EXP à l'équipe active, moitié moins à la réserve, deniers à la bourse. */
 export function applyPartyRewards(state: GameState, rewards: Rewards): string[] {
   state.hero.gold += rewards.deniers;
-  return grantPartyExp(state, rewards.exp);
+  const messages: string[] = [];
+  // Équipe scindée (`state.team`) : seuls ses membres touchent la pleine part.
+  const full = (id: string, i: number): boolean => (state.team ? state.team.includes(id) : i < ACTIVE_COMPANIONS);
+  const heroExp = state.team && !state.team.includes(HERO_ID) ? Math.floor(rewards.exp / 2) : rewards.exp;
+  if (grantExp(state.hero, HERO_ID, heroExp) > 0) messages.push(`${state.hero.name} passe au niveau ${state.hero.level} !`);
+  state.companions.forEach((c, i) => {
+    const exp = full(c.id, i) ? rewards.exp : Math.floor(rewards.exp / 2);
+    if (grantExp(c, c.id, exp) > 0) messages.push(`${c.name} passe au niveau ${c.level} !`);
+  });
+  return messages;
 }

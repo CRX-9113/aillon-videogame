@@ -36,9 +36,16 @@ export const DEFAULT_SKILLS: Readonly<Record<string, SkillDef>> = {
   onguent_d_ibn_rushd: { id: 'onguent_d_ibn_rushd', name: "Onguent d'Ibn Rushd", kind: 'heal', target: 'ally', mpCost: 2, power: 15 },
 };
 
-/** Effets des objets utilisables en combat. */
-export const ITEM_EFFECTS: Readonly<Record<string, { heal: number }>> = {
+/** Effets des objets utilisables en combat : soin d'un allié, ou `zone` = dégâts fixes à tous les ennemis (+ brûlure). */
+export interface ItemEffect {
+  heal: number;
+  zone?: { damage: number; burnChance: number };
+}
+
+export const ITEM_EFFECTS: Readonly<Record<string, ItemEffect>> = {
   potion_d_herbes: { heal: 15 },
+  baume_d_herbes: { heal: 60 },
+  feu_persan: { heal: 0, zone: { damage: 40, burnChance: 0.3 } },
 };
 
 export const COURAGE_TURNS = 3;

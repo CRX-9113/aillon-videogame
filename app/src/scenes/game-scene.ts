@@ -2,16 +2,17 @@ import { SCREEN_H, SCREEN_W } from '../core/constants';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
 import { AMBUSH_INTRO, characterInfo, createAmbush, createScriptedBattle } from '../battle-data';
-import { getBook, getItem, getLevel } from '../content';
+import { LEVELS, getBook, getItem, getLevel } from '../content';
 import { Book } from '../engine/book';
 import { ScriptRunner, type Effect } from '../engine/runner';
 import type { Command, ScriptRef } from '../engine/types';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
+import { restoreCheckpoint, takeCheckpoint, type Checkpoint } from '../state/checkpoint';
 import { progressSignature } from '../state/slots';
 import { Dialogue } from '../ui/dialogue';
 import { drawHint } from '../ui/hint';
-import { drawText } from '../ui/text';
+import { drawText, textWidth } from '../ui/text';
 import { drawWindow } from '../ui/window';
 import { LINE_HEIGHT } from '../ui/font-data';
 import { cameraOffset } from '../world/camera';
@@ -26,12 +27,15 @@ import { World } from '../world/world';
 import type { GameContext } from './context';
 import { BattleScene, type BattleResult } from './battle-scene';
 import { PauseMenu, type PauseDeps } from './pause-menu';
+import { MinigameScene } from './minigame-scene';
 
 const FADE_TICKS = 15;
 const DIALOGUE_BOX = { x: 8, y: 168, w: 304, h: 64 };
 /** Case de la nef de l'abbaye qui déclenche l'embuscade de démonstration (une seule fois par scène). */
 export const AMBUSH_TRIGGER = { mapId: 'sandbox_abbaye', x: 11, y: 10 } as const;
 const DIALOGUE_OPTIONS = { maxChars: 44, maxLines: 3 };
+/** Pas sans rencontre aléatoire après l'arrivée sur une carte ou la fin d'un combat. */
+export const SAFE_STEPS = 6;
 
 type Mode =
   | { kind: 'explore' }
@@ -52,20 +56,29 @@ export class GameScene implements Scene {
   private savedSignature: string;
   private ambushDone = false;
   /** Livre du chapitre en cours (absent en sandbox). */
-  private readonly book: Book | undefined;
+  private book: Book | undefined;
+  /** Points de reprise après une défaite (en mémoire seulement) : début de la scène en cours, dernier `sv_…` du chapitre. */
+  private sceneStart: Checkpoint;
+  private lastSv: Checkpoint | undefined;
   /** Vrai tant que les scripts d'arrivée sur la carte n'ont pas été joués. */
   private pendingEnter = true;
+  private safeSteps = SAFE_STEPS;
+  /** Compte à rebours en cours (en mémoire seulement) : ticks restants, au plus un à la fois. */
+  private timer: { left: number; label: string; onExpire: readonly Command[] } | undefined;
 
   /** `companions` : compagnons présents à l'embuscade de démonstration (Guilhem seul par défaut). */
   constructor(
     private readonly ctx: GameContext,
     private readonly state: GameState,
     private readonly companions: readonly string[] = [],
+    /** Générateur des rencontres aléatoires, [0, 1) (injecté en test). */
+    private readonly rng: () => number = Math.random,
   ) {
     this.book = state.chapter ? new Book(getBook(state.chapter), state) : undefined;
     this.world = this.loadMap(state.mapId);
     this.walker = createWalker(state.x, state.y, state.facing);
     this.savedSignature = progressSignature(state);
+    this.sceneStart = takeCheckpoint(state);
   }
 
   get currentMode(): Mode['kind'] {
@@ -110,6 +123,7 @@ export class GameScene implements Scene {
   // --- exploration -------------------------------------------------------------------------
 
   private updateExplore(input: Input): void {
+    if (this.timer && this.tickTimer()) return;
     if (input.pressed('confirm')) this.confirmBuffered = true;
     if (input.pressed('menu')) this.menuBuffered = true;
     if (this.walker.moving && advanceStep(this.walker)) this.onStepFinished();
@@ -148,13 +162,29 @@ export class GameScene implements Scene {
     }
   }
 
+  /** Décompte le minuteur ; renvoie vrai quand il expire et lance son script. */
+  private tickTimer(): boolean {
+    const t = this.timer;
+    if (!t) return false;
+    t.left = Math.max(0, t.left - 1);
+    if (t.left > 0 || this.walker.moving) return false;
+    this.timer = undefined;
+    this.startScript(t.onExpire);
+    return true;
+  }
+
+  /** Secondes restantes du minuteur (undefined sans minuteur). */
+  get timerSeconds(): number | undefined {
+    return this.timer ? Math.ceil(this.timer.left / 60) : undefined;
+  }
+
   /**
    * Hook « fin de pas » : appelé à chaque case atteinte. v0 : déclenche les escaliers.
    * Les futures rencontres aléatoires s'y brancheront (tirage par pas, sauf sur escalier).
    */
   private onStepFinished(): void {
     const exit = this.world.exitAt(this.walker.x, this.walker.y);
-    if (exit) {
+    if (exit && LEVELS.has(exit.to)) {
       this.ctx.audio.emit({ kind: 'stairs' });
       this.mode = { kind: 'fade', phase: 'out', t: 0, exit };
       return;
@@ -164,6 +194,14 @@ export class GameScene implements Scene {
       this.book?.claim(trigger.id, trigger.once);
       this.startScript(trigger.run);
       return;
+    }
+    if (this.safeSteps > 0) this.safeSteps--;
+    else {
+      const found = this.book?.rollEncounter(this.state.mapId, this.walker.x, this.walker.y, this.rng);
+      if (found) {
+        this.startEncounter(found.enemies, found.zone.intro);
+        return;
+      }
     }
     if (this.shouldAmbush()) {
       this.startAmbush();
@@ -183,6 +221,23 @@ export class GameScene implements Scene {
     this.syncState();
     const battle = createAmbush(this.state, this.companions);
     this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, (result) => this.afterBattle(result), AMBUSH_INTRO));
+  }
+
+  /** Rencontre aléatoire : fuite possible, butin d'objets ; une défaite remet l'équipe sur pied sans autre pénalité. */
+  startEncounter(enemies: readonly string[], intro = 'Des ennemis surgissent !'): void {
+    this.safeSteps = SAFE_STEPS;
+    this.syncState();
+    const battle = createScriptedBattle(this.state, enemies, { canFlee: true, drops: true });
+    const onEnd = (r: BattleResult) => {
+      this.safeSteps = SAFE_STEPS;
+      if (r.outcome !== 'defeat') return;
+      for (const m of [this.state.hero, ...this.state.companions]) {
+        m.hp = m.maxHp;
+        m.mp = m.maxMp;
+      }
+      this.say("L'équipe reprend connaissance au bord de la route, sonnée mais vivante.");
+    };
+    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, intro, { partyRewards: true }));
   }
 
   private afterBattle(result: BattleResult): void {
@@ -220,6 +275,7 @@ export class GameScene implements Scene {
   /** Charge la carte, y ajoute les PNJ du livre, applique leur visibilité et les gardes. */
   private loadMap(mapId: string): World {
     const world = new World(getLevel(mapId), this.state);
+    this.safeSteps = SAFE_STEPS;
     const { book } = this;
     if (book) {
       for (const n of book.addedNpcs(mapId)) {
@@ -310,10 +366,20 @@ export class GameScene implements Scene {
         this.world = this.loadMap(e.map);
         this.walker = createWalker(e.x, e.y, this.state.facing);
         this.pendingEnter = true;
+        this.sceneStart = takeCheckpoint(this.state);
       },
+      minigame: (e, done) => this.ctx.stack.push(new MinigameScene(this.ctx, e.game, done)),
+      timer: (e) => {
+        this.timer = { left: Math.round(e.seconds * 60), label: e.label, onExpire: e.onExpire };
+      },
+      timerStop: () => {
+        this.timer = undefined;
+      },
+      chapter: (e) => this.enterChapter(e.id),
       npc: (e) => this.applyNpcEffect(e),
       battle: (e, done) => this.startScriptedBattle(e, done),
       save: (_e, done) => {
+        this.lastSv = takeCheckpoint(this.state);
         this.mode = { kind: 'save', menu: new PauseMenu(this.pauseDeps(), 'save'), player: player(), done };
       },
     };
@@ -327,12 +393,48 @@ export class GameScene implements Scene {
     if (e.facing) npc.facing = e.facing;
   }
 
-  private startScriptedBattle(e: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee') => void): void {
+  private startScriptedBattle(e: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase') => void): void {
     this.syncState();
-    const battle = createScriptedBattle(this.state, e.enemies, { canFlee: e.canFlee, drops: e.drops });
+    const battle = createScriptedBattle(this.state, e.enemies, {
+      canFlee: e.canFlee,
+      drops: e.drops,
+      ...(e.enemyHp !== undefined ? { enemyHp: e.enemyHp } : {}),
+      ...(e.atkMult !== undefined ? { atkMult: e.atkMult } : {}),
+      ...(e.phase ? { phase: e.phase } : {}),
+    });
     const options = { partyRewards: true, ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
-    const onEnd = (r: BattleResult) => done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : 'flee');
+    const onEnd = (r: BattleResult) => {
+      if (r.outcome === 'defeat' && e.onDefeat === 'checkpoint') this.returnToCheckpoint();
+      else done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : r.outcome === 'phase' ? 'phase' : 'flee');
+    };
     this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, e.intro, options));
+  }
+
+  /** Défaite : retour au dernier point `sv_…` du chapitre, sinon au début de la scène ; l'équipe est soignée. */
+  private returnToCheckpoint(): void {
+    const useSave = this.lastSv !== undefined && this.lastSv.state.chapter === this.state.chapter;
+    this.timer = undefined;
+    restoreCheckpoint(this.state, useSave && this.lastSv ? this.lastSv : this.sceneStart);
+    this.world = this.loadMap(this.state.mapId);
+    this.walker = createWalker(this.state.x, this.state.y, this.state.facing);
+    this.pendingEnter = !useSave;
+    this.sceneStart = takeCheckpoint(this.state);
+    this.say(useSave ? 'Battus, les compagnons se réveillent au dernier point sûr, soignés.' : 'Battus, les compagnons se réveillent au début de la scène, soignés.');
+  }
+
+  /** Enchaînement de chapitre : la partie continue à la carte de départ du nouveau livre. */
+  private enterChapter(id: string): void {
+    const book = getBook(id);
+    this.state.chapter = id;
+    this.book = new Book(book, this.state);
+    this.state.flags.delete('done_start');
+    const { spawn } = getLevel(book.start.map);
+    Object.assign(this.state, { mapId: book.start.map, x: spawn.x, y: spawn.y, facing: 'down' });
+    this.world = this.loadMap(book.start.map);
+    this.walker = createWalker(spawn.x, spawn.y, 'down');
+    this.pendingEnter = true;
+    this.lastSv = undefined;
+    this.sceneStart = takeCheckpoint(this.state);
   }
 
   private updateSave(mode: Extract<Mode, { kind: 'save' }>, input: Input): void {
@@ -354,6 +456,7 @@ export class GameScene implements Scene {
       this.world = this.loadMap(exit.to);
       this.walker = createWalker(exit.arriveX, exit.arriveY, exit.facing);
       this.pendingEnter = true;
+      this.sceneStart = takeCheckpoint(this.state);
       mode.phase = 'in';
       mode.t = 0;
     } else {
@@ -364,7 +467,7 @@ export class GameScene implements Scene {
   // --- rendu -------------------------------------------------------------------------------
 
   render(c: CanvasRenderingContext2D): void {
-    drawWorld(c, this.ctx.assets, this.world, this.walker);
+    drawWorld(c, this.ctx.assets, this.world, this.walker, this.state.team?.[0] ?? undefined);
     if (this.state.flags.has('env_night')) {
       c.fillStyle = 'rgba(8,10,48,0.5)';
       c.fillRect(0, 0, SCREEN_W, SCREEN_H);
@@ -393,6 +496,14 @@ export class GameScene implements Scene {
         this.drawContextHint(c);
         break;
     }
+    if (this.timer) this.drawTimer(c);
+  }
+
+  private drawTimer(c: CanvasRenderingContext2D): void {
+    const s = Math.max(0, Math.ceil((this.timer?.left ?? 0) / 60));
+    const text = `${this.timer?.label ?? ''} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    drawWindow(c, 8, 8, textWidth(text) + 16, 22);
+    drawText(c, text, 16, 14, s <= 10 ? '#ff6060' : '#ffffff');
   }
 
   /** Indice discret (« ▶ Parler »…) au-dessus du héros arrêté devant quelque chose d'actionnable. */

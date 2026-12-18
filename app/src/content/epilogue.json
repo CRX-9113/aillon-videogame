@@ -1,0 +1,342 @@
+{
+  "chapter": "epilogue",
+  "title": "Épilogue : Les adieux",
+  "start": {
+    "map": "loc_quais_vieux_port",
+    "gold": 1500,
+    "level": 14,
+    "companions": ["hugues_de_fer", "averroes", "robert_de_locksley", "bartolomeo", "anna_maria", "nedjm_arslan"],
+    "flags": ["flag_ch4_termine", "flag_roncelin_libere", "flag_hugues_reintegre", "flag_aurelien_vaincu", "flag_aurelien_pendu", "flag_choix_conscience_vu", "flag_ch5_termine"],
+    "items": [
+      { "id": "potion_d_herbes", "qty": 5 },
+      { "id": "baume_d_herbes", "qty": 2 }
+    ],
+    "script": "e1_ouverture"
+  },
+  "clues": {},
+  "scripts": {
+    "e1_ouverture": [
+      { "op": "card", "text": "Le lendemain.\nMarseille respire." },
+      { "op": "fade", "to": "clear" },
+      { "op": "system", "text": "Le groupe se remet en route.\nFlâne sur les quais, puis rends-toi au Sanglier Borgne." },
+      { "op": "say", "speaker": "Guilhem", "text": "Plus de rumeurs inquiètes. Des nefs amarrées, des filets, des mouettes. Cela fait du bien." }
+    ],
+    "e1_choix": [
+      {
+        "op": "choice",
+        "prompt": "Aller au Sanglier Borgne ?",
+        "options": [
+          {
+            "label": "Oui",
+            "do": [
+              { "op": "say", "speaker": "Guilhem", "text": "Allons à la taverne. J'ai la gorge sèche." },
+              { "op": "fade", "to": "black" },
+              { "op": "teleport", "map": "loc_taverne_sanglier_borgne", "at": [8, 8], "facing": "up" },
+              { "op": "fade", "to": "clear" }
+            ]
+          },
+          { "label": "Non", "do": [{ "op": "system", "text": "Le groupe flâne encore un peu sur les quais." }] }
+        ]
+      }
+    ],
+    "e1_mousse": [
+      { "op": "say", "speaker": "Mousse", "text": "Guilhem ! Le ménestrel ! Tu chantes ce soir ?" },
+      { "op": "run", "script": "e1_choix" }
+    ],
+    "e1_pecheur": [{ "op": "say", "speaker": "Pêcheur", "text": "Vous êtes ceux du vicomte ? Marseille vous doit bien une tournée." }],
+    "e1_marchand": [{ "op": "say", "speaker": "Marchand", "text": "On a pendu un homme hier. Cela n'a rendu personne à sa famille... mais le port dort mieux." }],
+    "e1_garde": [{ "op": "say", "speaker": "Garde", "text": "Les consuls font leurs comptes. Le vicomte est de retour, c'est déjà ça." }],
+    "e1_badaud_hesite": [{ "op": "say", "speaker": "Badaud", "text": "Il paraît que tu as hésité, devant la potence. Moi, je n'aurais pas su non plus." }],
+    "e1_badaud_ferme": [{ "op": "say", "speaker": "Badaud", "text": "Tu n'as pas flanché, toi. On le voit à ta façon de marcher." }],
+    "e2_arrivee": [
+      { "op": "system", "text": "Vous vous attablez au Sanglier Borgne." },
+      { "op": "say", "speaker": "Tavernier", "text": "Pas de monnaie ce soir. Le Sanglier Borgne rend la politesse." },
+      { "op": "heal" },
+      { "op": "system", "text": "Repas offert : PV et PM restaurés." },
+      { "op": "say", "speaker": "Roncelin", "text": "Je... je vous dois la vie. Et un peu plus de vigilance, je le crains." },
+      { "op": "say", "speaker": "Roncelin", "text": "Marseille vous remercie. Moi aussi. Une tournée, au nom du vicomté." },
+      { "op": "system", "text": "Roncelin repart, ses deux gardes sur les talons." },
+      { "op": "say", "speaker": "Tavernier", "text": "Guilhem ! On te réclame la vielle." },
+      { "op": "run", "script": "e2_demande_chant" }
+    ],
+    "e2_demande_chant": [
+      {
+        "op": "choice",
+        "prompt": "Faire chanter Guilhem ?",
+        "options": [
+          { "label": "Oui", "do": [{ "op": "run", "script": "e3_chant" }] },
+          { "label": "Non", "do": [{ "op": "system", "text": "Retourne à la table. Parle au tavernier quand tu voudras chanter." }] }
+        ]
+      }
+    ],
+    "e2_hugues": [{ "op": "say", "speaker": "Hugues", "text": "Viguier un jour, viguier toujours. Mais ma place tient à un fil, maintenant, je le sais." }],
+    "e2_averroes": [{ "op": "say", "speaker": "Averroès", "text": "Une ville calme n'est jamais une ville sûre. Mais ce soir, buvons." }],
+    "e2_nedjm": [{ "op": "say", "speaker": "Nedjm", "text": "Ma poudre dort. Les tavernes sont trop petites pour mes talents." }],
+    "e2_locksley": [{ "op": "say", "speaker": "Locksley", "text": "Premier soir sans flèche dans le dos. Je vais m'y habituer." }],
+    "e2_bartolomeo": [{ "op": "say", "speaker": "Bartoloméo", "text": "Chut, Anna, ne compte pas les bourses ici." }],
+    "e2_anna": [{ "op": "say", "speaker": "Anna Maria", "text": "Je regardais seulement." }],
+    "e3_chant": [
+      { "op": "say", "speaker": "Guilhem", "text": "Une dernière, pour ceux qui ne sont plus là." },
+      { "op": "system", "text": "La salle se tait.\nGuilhem joue du Chant du Troubadour." },
+      {
+        "op": "choice",
+        "prompt": "Accompagner au rythme ? (facultatif, sans échec)",
+        "options": [
+          {
+            "label": "Oui",
+            "do": [
+              {
+                "op": "minigame",
+                "game": "rhythm",
+                "onWin": [{ "op": "system", "text": "Belle mesure !" }],
+                "onFail": [{ "op": "system", "text": "La salle chante avec vous." }]
+              }
+            ]
+          },
+          { "label": "Non" }
+        ]
+      },
+      { "op": "say", "speaker": "Chant", "text": "Sur le port, le vent s'est tu. Le vicomte est revenu. Une rose est tombée, que personne n'a oubliée." },
+      { "op": "say", "speaker": "Chant", "text": "Chacun son clin d'œil : la clé de Hugues, les onguents d'Averroès, la poudre de Nedjm..." },
+      { "op": "say", "speaker": "La salle", "text": "Marseille, garde-nous, l'aube après la nuit si dure !" },
+      { "op": "set", "flag": "flag_chant_epilogue_joue" },
+      { "op": "fade", "to": "black" },
+      { "op": "wait", "ticks": 30 },
+      { "op": "fade", "to": "clear" },
+      { "op": "run", "script": "e4_constance" }
+    ],
+    "e4_constance": [
+      { "op": "say", "speaker": "Constance", "text": "Merci." },
+      { "op": "say", "speaker": "Constance", "text": "Je ne vous ai pas tout dit de ma sœur. Je n'en dirai pas plus. Elle aurait voulu que je vous remercie." },
+      { "op": "say", "speaker": "Constance", "text": "Je rouvre l'atelier. Les métiers de Marseille attendent encore leur place... mais on tient bon." },
+      {
+        "op": "choice",
+        "prompt": "Accepter la sangle de cuir ?",
+        "options": [
+          { "label": "Oui" },
+          { "label": "Non", "do": [{ "op": "say", "speaker": "Constance", "text": "Pour la vielle. Du cuir qui sait attendre. Prends-la." }] }
+        ]
+      },
+      { "op": "give", "item": "sangle_de_cuir" },
+      { "op": "system", "text": "Ce souvenir n'a aucun effet." },
+      { "op": "say", "speaker": "Guilhem", "text": "Elle chantera mieux, avec ça." },
+      { "op": "say", "speaker": "Hugues", "text": "Je garde ma place. Je sais maintenant combien elle est fragile." },
+      { "op": "say", "speaker": "Hugues", "text": "Si tu repasses, la clé du cabinet est toujours à ta disposition." },
+      { "op": "system", "text": "Un compagnon lève sa chope. La soirée s'achève.\nAdieux : parle à chacun (0/7)." }
+    ],
+    "e5_compte": [
+      {
+        "op": "if",
+        "when": "!flag_adieux_n1",
+        "then": [{ "op": "set", "flag": "flag_adieux_n1" }, { "op": "system", "text": "Adieux : 1/7" }],
+        "else": [
+          {
+            "op": "if",
+            "when": "!flag_adieux_n2",
+            "then": [{ "op": "set", "flag": "flag_adieux_n2" }, { "op": "system", "text": "Adieux : 2/7" }],
+            "else": [
+              {
+                "op": "if",
+                "when": "!flag_adieux_n3",
+                "then": [{ "op": "set", "flag": "flag_adieux_n3" }, { "op": "system", "text": "Adieux : 3/7" }],
+                "else": [
+                  {
+                    "op": "if",
+                    "when": "!flag_adieux_n4",
+                    "then": [{ "op": "set", "flag": "flag_adieux_n4" }, { "op": "system", "text": "Adieux : 4/7" }],
+                    "else": [
+                      {
+                        "op": "if",
+                        "when": "!flag_adieux_n5",
+                        "then": [{ "op": "set", "flag": "flag_adieux_n5" }, { "op": "system", "text": "Adieux : 5/7" }],
+                        "else": [
+                          {
+                            "op": "if",
+                            "when": "!flag_adieux_n6",
+                            "then": [{ "op": "set", "flag": "flag_adieux_n6" }, { "op": "system", "text": "Adieux : 6/7" }],
+                            "else": [
+                              { "op": "set", "flag": "flag_adieux_n7" },
+                              { "op": "system", "text": "Adieux : 7/7\nParle au tavernier pour quitter la taverne." }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "e5_hugues": [
+      {
+        "op": "if",
+        "when": "flag_adieu_hugues",
+        "then": [{ "op": "say", "speaker": "Hugues", "text": "Bonne route, Guilhem. Marseille tient." }],
+        "else": [
+          { "op": "say", "speaker": "Hugues", "text": "Je reste viguier. Ma ville a besoin de moi, et toi de ta route." },
+          { "op": "set", "flag": "flag_adieu_hugues" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_averroes": [
+      {
+        "op": "if",
+        "when": "flag_adieu_averroes",
+        "then": [{ "op": "say", "speaker": "Averroès", "text": "Que la route vous soit légère." }],
+        "else": [
+          { "op": "say", "speaker": "Averroès", "text": "Je reste auprès d'Hugues, pour un temps. Une ville a besoin de médecins autant que de gardes." },
+          { "op": "set", "flag": "flag_adieu_averroes" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_nedjm": [
+      {
+        "op": "if",
+        "when": "flag_adieu_nedjm",
+        "then": [{ "op": "say", "speaker": "Nedjm", "text": "Je ne ferai pas de feu pour vous dire adieu. Presque." }],
+        "else": [
+          { "op": "say", "speaker": "Nedjm", "text": "Mes tours ne font plus peur, ils font rire. C'est un bon début. Je reste un temps ici." },
+          { "op": "set", "flag": "flag_adieu_nedjm" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_locksley": [
+      {
+        "op": "if",
+        "when": "flag_adieu_locksley",
+        "then": [{ "op": "say", "speaker": "Locksley", "text": "Toulouse d'abord. Les autres pays plus tard." }],
+        "else": [
+          { "op": "say", "speaker": "Locksley", "text": "Je vais jusqu'à Toulouse. Après... l'Angleterre a de bons arcs et de mauvaises routes." },
+          { "op": "set", "flag": "flag_adieu_locksley" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_bartolomeo": [
+      {
+        "op": "if",
+        "when": "flag_adieu_bartolomeo",
+        "then": [{ "op": "say", "speaker": "Bartoloméo", "text": "Je porte les sacs, c'est ça ?" }],
+        "else": [
+          { "op": "say", "speaker": "Bartoloméo", "text": "Moi, écuyer de Guilhem ? Il faudra m'apprendre à tenir un cheval." },
+          { "op": "set", "flag": "flag_adieu_bartolomeo" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_anna": [
+      {
+        "op": "if",
+        "when": "flag_adieu_anna",
+        "then": [{ "op": "say", "speaker": "Anna Maria", "text": "Rien. Une lettre pour une amie." }],
+        "else": [
+          { "op": "say", "speaker": "Anna Maria", "text": "Je pars avec Locksley. Quelqu'un doit surveiller ses flèches." },
+          { "op": "say", "speaker": "Anna Maria", "text": "Rien. Une lettre pour une amie." },
+          { "op": "say", "speaker": "Bartoloméo", "text": "Oui. Une amie." },
+          { "op": "system", "text": "Le Carnet note : une question reste ouverte." },
+          { "op": "set", "flag": "flag_adieu_anna" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_constance": [
+      {
+        "op": "if",
+        "when": "flag_adieu_constance",
+        "then": [{ "op": "say", "speaker": "Constance", "text": "Allez. Que Dieu vous garde." }],
+        "else": [
+          { "op": "say", "speaker": "Constance", "text": "Je rouvre l'atelier demain. Si vous repassez, il y aura du cuir pour votre vielle." },
+          { "op": "set", "flag": "flag_adieu_constance" },
+          { "op": "run", "script": "e5_compte" }
+        ]
+      }
+    ],
+    "e5_tavernier": [
+      {
+        "op": "if",
+        "when": "flag_adieux_n7",
+        "then": [
+          { "op": "say", "speaker": "Tavernier", "text": "On ferme ! Tout le monde dehors, la nuit est courte." },
+          {
+            "op": "choice",
+            "prompt": "Quitter la taverne ?",
+            "options": [
+              { "label": "Oui", "do": [{ "op": "run", "script": "e6_depart" }, { "op": "end" }] },
+              { "label": "Non", "do": [{ "op": "system", "text": "Tu peux reparler à qui tu veux." }] }
+            ]
+          }
+        ],
+        "else": [{ "op": "say", "speaker": "Tavernier", "text": "Pas si vite ! Tu n'as pas dit adieu à tout le monde." }]
+      }
+    ],
+    "e6_depart": [
+      { "op": "set", "flag": "flag_adieux_faits" },
+      { "op": "leave", "id": "hugues_de_fer" },
+      { "op": "leave", "id": "averroes" },
+      { "op": "leave", "id": "nedjm_arslan" },
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_quais_vieux_port", "at": [11, 9], "facing": "right" },
+      { "op": "card", "text": "Les quais, à l'aube.\nUne brume légère.\nLes voyageurs ont leurs sacs." },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues", "text": "Bonne route, Guilhem. Marseille tient, pour l'instant." },
+      { "op": "say", "speaker": "Averroès", "text": "Que la route vous soit légère." },
+      { "op": "say", "speaker": "Nedjm", "text": "Je ne ferai pas de feu pour vous dire adieu. Presque." },
+      { "op": "say", "speaker": "Mousse", "text": "Revenez chanter !" },
+      { "op": "say", "text": "Guilhem sourit sans répondre." },
+      { "op": "say", "speaker": "Bartoloméo", "text": "Je porte les sacs, c'est ça ?" },
+      { "op": "say", "speaker": "Guilhem", "text": "Allons-y. La route chante toute seule." },
+      { "op": "say", "speaker": "Guilhem", "text": "On dit que Paris a des histoires à raconter." },
+      { "op": "system", "text": "Guilhem et ses compagnons quittent Marseille." },
+      { "op": "set", "flag": "flag_depart_toulouse" },
+      { "op": "set", "flag": "flag_jeu_termine" },
+      { "op": "save", "id": "sv_epilogue_fin", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Votre aventure continue." },
+      { "op": "fade", "to": "black" },
+      { "op": "card", "text": "FIN\n\nMarseille, 1198" }
+    ]
+  },
+  "maps": {
+    "loc_quais_vieux_port": {
+      "npcs": {
+        "npc_vieux_pecheur": { "talk": [{ "run": "e1_pecheur" }] },
+        "npc_marchand_genois": { "talk": [{ "run": "e1_marchand" }] },
+        "npc_garde_port": { "talk": [{ "run": "e1_garde" }] },
+        "npc_badaud_quais": {
+          "talk": [
+            { "when": "flag_choix_conscience_vu", "run": "e1_badaud_hesite" },
+            { "run": "e1_badaud_ferme" }
+          ]
+        }
+      },
+      "addNpcs": [
+        { "id": "npc_mousse_quais", "at": [14, 9], "sprite": "gamin_place", "facing": "left", "dialogue": "Revenez chanter !", "talk": [{ "when": "!flag_adieux_faits", "run": "e1_mousse" }] }
+      ],
+      "guards": [{ "at": [19, 13], "when": "flag_jeu_termine", "blocked": "e1_choix" }]
+    },
+    "loc_taverne_sanglier_borgne": {
+      "onEnter": [{ "id": "e2_arrivee", "once": true, "run": "e2_arrivee" }],
+      "npcs": {
+        "npc_tavernier_sanglier": {
+          "talk": [
+            { "when": "!flag_chant_epilogue_joue", "run": "e2_demande_chant" },
+            { "run": "e5_tavernier" }
+          ]
+        }
+      },
+      "addNpcs": [
+        { "id": "taverne_hugues", "at": [3, 4], "sprite": "hugues_de_fer", "facing": "right", "visible": "party:hugues_de_fer", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_hugues" }, { "run": "e2_hugues" }] },
+        { "id": "taverne_averroes", "at": [6, 4], "sprite": "averroes", "facing": "down", "visible": "party:averroes", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_averroes" }, { "run": "e2_averroes" }] },
+        { "id": "taverne_nedjm", "at": [9, 4], "sprite": "nedjm_arslan", "facing": "down", "visible": "party:nedjm_arslan", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_nedjm" }, { "run": "e2_nedjm" }] },
+        { "id": "taverne_locksley", "at": [12, 4], "sprite": "robert_de_locksley", "facing": "left", "visible": "party:robert_de_locksley", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_locksley" }, { "run": "e2_locksley" }] },
+        { "id": "taverne_bartolomeo", "at": [4, 8], "sprite": "bartolomeo", "facing": "right", "visible": "party:bartolomeo", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_bartolomeo" }, { "run": "e2_bartolomeo" }] },
+        { "id": "taverne_anna", "at": [5, 8], "sprite": "anna_maria", "facing": "left", "visible": "party:anna_maria", "talk": [{ "when": "flag_chant_epilogue_joue", "run": "e5_anna" }, { "run": "e2_anna" }] },
+        { "id": "taverne_constance", "at": [13, 2], "sprite": "constance", "facing": "left", "visible": "flag_chant_epilogue_joue", "talk": [{ "run": "e5_constance" }] }
+      ]
+    }
+  }
+}

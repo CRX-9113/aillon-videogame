@@ -1,0 +1,443 @@
+{
+  "chapter": "ch2",
+  "title": "Sept contre les Baux",
+  "start": {
+    "map": "loc_ville_basse",
+    "gold": 150,
+    "level": 3,
+    "companions": ["hugues_de_fer", "averroes"],
+    "flags": ["flag_ch1_termine", "flag_cavalcade_vue", "flag_hugues_recrute", "flag_averroes_recrute"],
+    "clues": ["etoffe_des_baux", "fiole_somnifere", "ambition_consuls", "madeleine_tanneuse", "piste_ville_basse", "raid_bien_renseigne"],
+    "items": [{ "id": "potion_d_herbes", "qty": 2 }]
+  },
+  "clues": {
+    "etoffe_des_baux": {
+      "title": "Etoffe des Baux",
+      "text": "Un lambeau aux armes des Baux serré dans la main d'un mort. Presque trop évident : piste ou mise en scène ?"
+    },
+    "fiole_somnifere": {
+      "title": "Fiole de somnifère",
+      "text": "Jusquiame et opium d'Orient : un produit rare et coûteux. On voulait le vicomte vivant et silencieux."
+    },
+    "ambition_consuls": {
+      "title": "L'ambition des consuls",
+      "text": "L'envoyé des consuls se dit prêt à gouverner Marseille si le vicomte reste introuvable."
+    },
+    "madeleine_tanneuse": {
+      "title": "Madeleine, tanneuse",
+      "text": "Madeleine, tanneuse, est morte dans la maison du vicomte. Sa sœur Constance exige les noms des coupables."
+    },
+    "piste_ville_basse": {
+      "title": "La piste de la Ville Basse",
+      "text": "Un docker a vu trois hommes en capes sombres porter un corps vers la Ville Basse. Des écorcheurs rôdent près des remparts."
+    },
+    "raid_bien_renseigne": {
+      "title": "Un raid bien renseigné",
+      "text": "La porte dérobée n'a pas été forcée et peu de gens savaient où le vicomte passait ses nuits. Quelqu'un connaissait la maison."
+    },
+    "clue_temoin_ecuyer_felon": {
+      "title": "L'ecuyer felon",
+      "text": "Un ecuyer endette a vendu des renseignements sur la maison du vicomte. Il n'a jamais vu le visage de son acheteur."
+    },
+    "clue_roncelin_prisonnier_baux": {
+      "title": "Roncelin aux Baux",
+      "text": "Selon les saltimbanques, un prisonnier de haut rang est gardé dans la forteresse des Baux. Un vicomte, peut-etre."
+    },
+    "clue_mission_saltimbanques": {
+      "title": "La mission des saltimbanques",
+      "text": "Bartolomeo et Anna portent une lettre pour les Baux. Ils ne savent pas qui l'a écrite."
+    },
+    "clue_nedjm_bateleur_accuse": {
+      "title": "Un bateleur accuse",
+      "text": "Un clerc accuse Nedjm de sorcellerie pour un tour de feu. Faut-il le croire ? A verifier."
+    },
+    "clue_odeur_tan_alun": {
+      "title": "Odeur de tan et d'alun",
+      "text": "Les hommes de main sentaient le tan et l'alun, comme le tissu des Baux trouvé près du mort. Une coincidence ?"
+    },
+    "clue_temoignage_rostang": {
+      "title": "Rostang des Baux",
+      "text": "Guilhem affirme avoir reconnu Rostang, frère du sire des Baux, parmi les cavaliers de la nuit du rapt."
+    },
+    "clue_plan_infiltration": {
+      "title": "Plan d'infiltration",
+      "text": "Un medecin, des saltimbanques et un chevalier sous un faux nom entreront aux Baux. Hugues restera en retrait."
+    },
+    "clue_guide_d_aurelien": {
+      "title": "Le guide d'Aurelien",
+      "text": "Aurelien offre un guide et des provisions pour la route de Provence. Il n'a rien demande en retour."
+    },
+    "clue_metiers_ecartes": {
+      "title": "Les metiers ecartes",
+      "text": "Les consuls refusent toujours d'admettre les corporations a la commune. Une doleance ordinaire."
+    },
+    "clue_annexe_sceau_borgne": {
+      "title": "Le sceau du Borgne",
+      "text": "Un parchemin scellé trouvé sur le chef des contrebandiers. Le sceau reste à identifier."
+    }
+  },
+  "scripts": {
+    "intro_ch2": [
+      { "op": "night", "on": false },
+      { "op": "card", "text": "Chapitre 2 : Sept contre les Baux" },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Hugues", "text": "Voici la Ville Basse, Guilhem. Ses marchés, ses tavernes... et ses mauvaises langues." },
+      { "op": "say", "speaker": "Averroès", "text": "Une piste de ruelle se nourrit de bavardages. Ecoutons ceux qui boivent." },
+      { "op": "system", "text": "Fais tes emplettes, puis cherche des rumeurs a la taverne du Sanglier Borgne." }
+    ],
+    "boutique_armurier": [
+      { "op": "say", "speaker": "Armurier", "text": "Un chevalier sans bonne lame, c'est un troubadour sans voix ! Que te faut-il ?" },
+      { "op": "choice", "prompt": "Que veux-tu acheter ?", "options": [
+        { "label": "Gambison (45)", "again": true, "do": [
+          { "op": "if", "when": "gold:45", "then": [
+            { "op": "gold", "amount": -45 },
+            { "op": "give", "item": "gambison_matelasse" }
+          ], "else": [{ "op": "say", "speaker": "Armurier", "text": "Reviens avec plus de deniers." }] }
+        ] },
+        { "label": "Dague (40)", "again": true, "do": [
+          { "op": "if", "when": "gold:40", "then": [
+            { "op": "gold", "amount": -40 },
+            { "op": "give", "item": "dague_de_marche" }
+          ], "else": [{ "op": "say", "speaker": "Armurier", "text": "Reviens avec plus de deniers." }] }
+        ] },
+        { "label": "Partir", "do": [{ "op": "say", "speaker": "Armurier", "text": "Bonne route, messire." }] }
+      ] }
+    ],
+    "boutique_apothicaire": [
+      { "op": "say", "speaker": "Apothicaire", "text": "Des simples, des onguents, des antidotes. Tout est frais, ou presque." },
+      { "op": "choice", "prompt": "Que veux-tu acheter ?", "options": [
+        { "label": "Potion (8)", "again": true, "do": [
+          { "op": "if", "when": "gold:8", "then": [
+            { "op": "gold", "amount": -8 },
+            { "op": "give", "item": "potion_d_herbes" }
+          ], "else": [{ "op": "say", "speaker": "Apothicaire", "text": "Il te manque quelques deniers." }] }
+        ] },
+        { "label": "Antidote (12)", "again": true, "do": [
+          { "op": "if", "when": "gold:12", "then": [
+            { "op": "gold", "amount": -12 },
+            { "op": "give", "item": "antidote_herbes" }
+          ], "else": [{ "op": "say", "speaker": "Apothicaire", "text": "Il te manque quelques deniers." }] }
+        ] },
+        { "label": "Partir", "do": [{ "op": "say", "speaker": "Apothicaire", "text": "Que la santé te suive." }] }
+      ] }
+    ],
+    "tavernier": [
+      { "op": "say", "speaker": "Tavernier", "text": "Une chambre, un bon feu et un lit sans punaises (ou presque) : 10 deniers." },
+      { "op": "choice", "prompt": "Que faire ?", "options": [
+        { "label": "Dormir (10)", "again": true, "do": [
+          { "op": "if", "when": "gold:10", "then": [
+            { "op": "gold", "amount": -10 },
+            { "op": "fade", "to": "black" },
+            { "op": "heal" },
+            { "op": "fade", "to": "clear" },
+            { "op": "say", "text": "La troupe se repose. PV et PM sont restaurés." }
+          ], "else": [{ "op": "say", "speaker": "Tavernier", "text": "Pas de deniers, pas de lit." }] }
+        ] },
+        { "label": "Sauvegarder", "again": true, "do": [
+          { "op": "save", "id": "sv_ch2_taverne", "prompt": "Sauvegarder dans le Carnet d'enquete ?", "declined": "Une autre fois, alors." }
+        ] },
+        { "label": "Partir" }
+      ] }
+    ],
+    "habitue_rumeurs": [
+      { "op": "say", "speaker": "Habitue", "text": "Un bateleur du bout du monde crache du feu sur la place. Le clergé fronce le nez." },
+      { "op": "if", "when": "!flag_habitue_rumeurs", "then": [
+        { "op": "say", "speaker": "Habitue", "text": "Et ces ruffians dans les entrepôts, vers l'est ? Ils guettent un ecuyer qui leur doit de l'argent." },
+        { "op": "say", "speaker": "Guilhem", "text": "Un ecuyer pressé par des ruffians ? Voila qui pourrait nous mener quelque part." },
+        { "op": "set", "flag": "flag_habitue_rumeurs" }
+      ] }
+    ],
+    "garde_entrepots": [
+      { "op": "say", "speaker": "Guilhem", "text": "Rien n'indique que ce soit par la. Ecoutons d'abord les rumeurs de la taverne." }
+    ],
+    "garde_saltimbanques": [
+      { "op": "say", "speaker": "Hugues", "text": "Les archers des quais d'abord. Il nous faut du monde avant de nous aventurer plus loin." }
+    ],
+    "entrepots_arrivee": [
+      { "op": "say", "speaker": "Ruffian", "text": "Tu nous dois de l'argent, petit ecuyer ! Ou tu paieras autrement." },
+      { "op": "say", "speaker": "Ecuyer", "text": "Messires ! A l'aide ! Je vous dirai tout, mais chassez-les !" },
+      { "op": "battle", "enemies": ["ruffian_bas_fonds", "ruffian_bas_fonds", "ruffian_bas_fonds"], "intro": "Trois ruffians barrent la route !", "canFlee": false, "noFleeMessage": "L'ecuyer n'a pas d'autre defense !", "onVictory": [
+        { "op": "say", "speaker": "Ecuyer", "text": "Merci ! J'ai vendu des renseignements sur la maison du vicomte, pour payer mes dettes. L'acheteur etait masqué." },
+        { "op": "say", "speaker": "Guilhem", "text": "Un homme masqué qui connaît les habitudes du vicomte... et qui paie bien." },
+        { "op": "clue", "id": "clue_temoin_ecuyer_felon" },
+        { "op": "set", "flag": "flag_ecuyer_interroge" },
+        { "op": "system", "text": "Une flèche a sifflé au-dessus des toits. Retourne dans la rue des Tanneurs." }
+      ] }
+    ],
+    "rue_place_barree": [
+      { "op": "say", "text": "La rue continue vers la place, mais ce n'est pas encore le moment." }
+    ],
+    "rue_tanneries_barre": [
+      { "op": "say", "text": "Les tanneries sont fermées. Constance doit d'abord nous y conduire." }
+    ],
+    "locksley_recrutement": [
+      { "op": "say", "speaker": "Locksley", "text": "C'est donc toi qui as chassé les ruffians. Mon arc les avait en ligne de mire ; ton épée m'a épargné des flèches." },
+      { "op": "say", "speaker": "Locksley", "text": "Robert de Locksley, archer d'Angleterre, au service de personne. Un vicomte disparu, dit-on ? Voila une chasse qui m'intéresse." },
+      { "op": "choice", "prompt": "Locksley veut se joindre a vous. Accepter ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [{ "op": "say", "speaker": "Locksley", "text": "Je tire droit et je ne demande pas grand-chose. Reflechis." }] }
+      ] },
+      { "op": "say", "speaker": "Guilhem", "text": "Bienvenue, archer. Un tireur de plus ne sera pas de trop." },
+      { "op": "join", "id": "robert_de_locksley" },
+      { "op": "set", "flag": "flag_locksley_recrute" },
+      { "op": "say", "speaker": "Locksley", "text": "On dit que des saltimbanques romains campent sur la place, à l'ouest de la Ville Basse. Ils sont de ceux qui voient tout." }
+    ],
+    "saltimbanques_arrivee": [
+      { "op": "say", "speaker": "Ruffian", "text": "Rendez la bourse, bateleurs ! Ou l'on casse tout." },
+      { "op": "say", "speaker": "Bartolomeo", "text": "Ma bourse ! Ils ont bien choisi leur jour..." },
+      { "op": "say", "speaker": "Hugues", "text": "Trois ruffians contre des artistes. Defendons-les !" },
+      { "op": "battle", "enemies": ["ruffian_bas_fonds", "ruffian_bas_fonds", "ruffian_bas_fonds"], "intro": "Trois ruffians encerclent la place !", "canFlee": false, "noFleeMessage": "On ne laisse pas les bateleurs seuls !", "onVictory": [
+        { "op": "say", "speaker": "Anna", "text": "Merci, messires. Roncelin ? Un prisonnier de grande naissance, gardé dans la forteresse des Baux. On nous l'a murmuré." },
+        { "op": "say", "speaker": "Bartolomeo", "text": "Nous portons une lettre pour les Baux. Qui l'a écrite ? On nous paie pour ne pas le savoir." },
+        { "op": "clue", "id": "clue_roncelin_prisonnier_baux" },
+        { "op": "clue", "id": "clue_mission_saltimbanques" },
+        { "op": "choice", "prompt": "Bartolomeo et Anna veulent vous suivre. Accepter ?", "options": [
+          { "label": "Oui" },
+          { "label": "Non", "again": true, "do": [{ "op": "say", "speaker": "Bartolomeo", "text": "Sans nous, vous n'entrerez jamais aux Baux. Pensez-y !" }] }
+        ] },
+        { "op": "join", "id": "bartolomeo" },
+        { "op": "join", "id": "anna_maria" },
+        { "op": "set", "flag": "flag_saltimbanques_recrutes" },
+        { "op": "set", "flag": "flag_roncelin_aux_baux_connu" },
+        { "op": "system", "text": "Quatre compagnons combattent avec Guilhem... Les autres restent en réserve.\nChange l'équipe dans le menu : Equipe." }
+      ] }
+    ],
+    "place_nedjm": [
+      { "op": "say", "speaker": "Clerc", "text": "Sorcier ! Il a fait venir le feu sans bois ni silex !" },
+      { "op": "say", "speaker": "Nedjm", "text": "Je ne suis qu'un artiste, mes amis. Le feu m'obéit parce que je l'aime." },
+      { "op": "say", "speaker": "Fanatique", "text": "Au bûcher, le Persan !" },
+      { "op": "choice", "prompt": "Intervenir ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [{ "op": "say", "speaker": "Averroès", "text": "On ne laisse pas brûler un homme pour un tour de bateleur, Guilhem." }] }
+      ] },
+      { "op": "battle", "enemies": ["fanatique_bucher", "fanatique_bucher"], "intro": "Des fanatiques se jettent sur vous !", "canFlee": false, "noFleeMessage": "Nedjm est en danger !", "onVictory": [
+        { "op": "say", "speaker": "Clerc", "text": "Il reviendra ! Cette ville se paiera cette sorcellerie !" },
+        { "op": "say", "speaker": "Nedjm", "text": "Nedjm Arslan, bateleur et fils de nulle part. Vous m'avez sauvé la peau. Je vous suis, pour un temps." },
+        { "op": "clue", "id": "clue_nedjm_bateleur_accuse" },
+        { "op": "join", "id": "nedjm_arslan" },
+        { "op": "set", "flag": "flag_nedjm_recrute" },
+        { "op": "say", "speaker": "Nedjm", "text": "Je sais jongler avec le feu, messire. D'autres choses aussi, que je garde pour plus tard." }
+      ] }
+    ],
+    "habitue_place": [
+      { "op": "say", "speaker": "Habitue", "text": "Hé, si vous cherchez de l'action : on dit que des contrebandiers génois cachent leur butin sous les entrepôts." },
+      { "op": "if", "when": "!flag_annexe_caves_debloquee", "then": [
+        { "op": "set", "flag": "flag_annexe_caves_debloquee" },
+        { "op": "system", "text": "Rumeur : des caves de contrebandiers sous les entrepôts. Facultatif." }
+      ] }
+    ],
+    "constance_tanneries": [
+      { "op": "say", "speaker": "Constance", "text": "Vous voila, enfin. J'ai fouillé l'atelier de ma sœur : les hommes qui rodent près des tanneries ne sont pas des gens d'ici." },
+      { "op": "say", "speaker": "Constance", "text": "Prenez cette clé, celle de l'atelier de Madeleine. Il y a de l'alun et du tan partout. Quelqu'un en veut a ce qu'on y trouve." },
+      { "op": "give", "item": "cle_atelier_madeleine" },
+      { "op": "set", "flag": "flag_cle_atelier_obtenue" },
+      { "op": "choice", "prompt": "Aller aux tanneries ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "do": [{ "op": "say", "speaker": "Constance", "text": "Je vous attends. N'oubliez pas ma sœur." }, { "op": "end" }] }
+      ] },
+      { "op": "fade", "to": "black" },
+      { "op": "teleport", "map": "loc_tanneries", "at": [1, 11], "facing": "right" },
+      { "op": "fade", "to": "clear" }
+    ],
+    "tanneries_arrivee": [
+      { "op": "say", "speaker": "Constance", "text": "Ma sœur est morte ici, chez elle. Cherchez..." },
+      { "op": "say", "speaker": "Averroès", "text": "Une odeur d'alun et de tan, très forte. Les mêmes que sur l'étoffe des Baux. Je l'avais déja sentie..." },
+      { "op": "clue", "id": "clue_odeur_tan_alun" },
+      { "op": "say", "speaker": "Homme de main", "text": "Ces fouineurs ! Qu'ils ne repartent pas !" },
+      { "op": "battle", "enemies": ["homme_corporation", "homme_corporation"], "intro": "Des hommes de main surgissent de la cour !", "canFlee": false, "noFleeMessage": "Ils bloquent la sortie !", "onVictory": [
+        { "op": "battle", "enemies": ["homme_corporation", "homme_corporation_aguerri"], "intro": "Une deuxième vague arrive !", "canFlee": false, "noFleeMessage": "Ils sont trop nombreux !", "onVictory": [
+          { "op": "battle", "enemies": ["homme_corporation", "homme_corporation"], "intro": "Encore des hommes de main !", "canFlee": false, "noFleeMessage": "Il faut tenir !", "onVictory": [
+            { "op": "set", "flag": "flag_tanneries_visitees" },
+            { "op": "set", "flag": "flag_aurelien_rencontre" },
+            { "op": "say", "speaker": "Aurelien", "text": "Messire viguier, vous êtes chez les tanneurs. Je suis Aurelien, syndic de la corporation. Je viens voir ce tapage." },
+            { "op": "say", "speaker": "Hugues", "text": "Syndic ? Alors vous connaissez Madeleine." },
+            { "op": "say", "speaker": "Aurelien", "text": "Elle était des nôtres. Que Dieu la garde. Les consuls ne nous écoutent guère, mais nous écoutons, nous." },
+            { "op": "say", "speaker": "Constance", "text": "Retournons à la rue. Nous avons assez vu ici." },
+            { "op": "fade", "to": "black" },
+            { "op": "teleport", "map": "loc_rue_tanneurs", "at": [10, 3], "facing": "down" },
+            { "op": "fade", "to": "clear" },
+            { "op": "say", "speaker": "Hugues", "text": "Je réunis un conseil à mon hôtel. Parle à Constance quand tu es prêt." }
+          ] }
+        ] }
+      ] }
+    ],
+    "constance_conseil": [
+      { "op": "say", "speaker": "Constance", "text": "Vous voila prêts, je crois." },
+      { "op": "choice", "prompt": "Convoquer le conseil ? (Les caves facultatives seront fermées)", "options": [
+        { "label": "Oui", "do": [
+          { "op": "fade", "to": "black" },
+          { "op": "teleport", "map": "loc_hotel_viguier", "at": [10, 12], "facing": "up" },
+          { "op": "fade", "to": "clear" },
+          { "op": "run", "script": "conseil" }
+        ] },
+        { "label": "Pas encore", "do": [{ "op": "say", "speaker": "Constance", "text": "Je vous attends ici." }] }
+      ] }
+    ],
+    "conseil": [
+      { "op": "say", "speaker": "Hugues", "text": "Sept lames contre un rocher. Voila notre armée." },
+      { "op": "say", "speaker": "Hugues", "text": "L'étoffe des Baux, la piste de la Ville Basse, les saltimbanques, l'atelier... Tout pointe au même endroit." },
+      { "op": "say", "speaker": "Guilhem", "text": "Attends. La cavalcade... le troisième cavalier... Je le connais. C'est Rostang des Baux." },
+      { "op": "say", "speaker": "Hugues", "text": "Le frère du sire. Tu en es sur ?" },
+      { "op": "choice", "prompt": "Es-tu sur de toi ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [{ "op": "say", "speaker": "Guilhem", "text": "Aussi sur que je chante juste. Et je chante très juste." }] }
+      ] },
+      { "op": "clue", "id": "clue_temoignage_rostang" },
+      { "op": "say", "speaker": "Bartolomeo", "text": "Et le vicomte est bien là-haut." },
+      { "op": "say", "speaker": "Hugues", "text": "L'étoffe disait vrai. Je me suis trompé : elle n'était pas trop évidente, elle était exacte." },
+      { "op": "system", "text": "Indice résolu : Etoffe des Baux." },
+      { "op": "say", "speaker": "Averroès", "text": "Un médecin passe où une armée échoue." },
+      { "op": "say", "speaker": "Nedjm", "text": "Et un bateleur sait détourner l'attention." },
+      { "op": "say", "speaker": "Hugues", "text": "Alors : un médecin, des saltimbanques, et Guilhem sous un autre nom. Je suivrai en retrait." },
+      { "op": "clue", "id": "clue_plan_infiltration" },
+      { "op": "say", "speaker": "Aurelien", "text": "Les consuls refusent toujours d'admettre les métiers à la commune. Comme si nous n'étions que des mains, pas des voix." },
+      { "op": "clue", "id": "clue_metiers_ecartes" },
+      { "op": "say", "speaker": "Aurelien", "text": "Je vous prête un guide, un garçon sur. Il connaît les routes. Et ces provisions ne sont qu'un début." },
+      { "op": "clue", "id": "clue_guide_d_aurelien" },
+      { "op": "system", "text": "Un guide rejoint votre convoi !" },
+      { "op": "say", "speaker": "Constance", "text": "Ramenez-le, et ramenez-moi ceux qui ont tué ma sœur." },
+      { "op": "say", "speaker": "Guilhem", "text": "Par ma vielle et mon épée, je le jure." },
+      { "op": "set", "flag": "flag_plan_infiltration_valide" },
+      { "op": "set", "flag": "flag_ch2_termine" },
+      { "op": "card", "text": "Chapitre 2 : Sept contre les Baux\nTERMINE" },
+      { "op": "save", "id": "sv_ch2_conseil", "prompt": "Sauvegarder dans le Carnet d'enquete ?", "declined": "La route des Baux t'attend." }
+    ],
+    "hotel_sortie_barre": [
+      { "op": "say", "text": "La route de Provence commencera au prochain chapitre." }
+    ],
+    "caves_entree": [
+      { "op": "say", "speaker": "Contrebandier", "text": "Des fouineurs dans l'entrepôt ? Ca ne se passera pas comme ça !" },
+      { "op": "battle", "enemies": ["contrebandier_genois", "contrebandier_genois"], "intro": "Deux contrebandiers gênois !", "canFlee": false, "noFleeMessage": "La porte est fermée derrière vous !", "onVictory": [
+        { "op": "give", "item": "cle_contremaitre" },
+        { "op": "set", "flag": "flag_annexe_entrepot_ouvert" },
+        { "op": "system", "text": "La clé du contremaître ouvre la trappe, au fond de l'entrepôt." }
+      ] }
+    ],
+    "levier_anna": [
+      { "op": "say", "speaker": "Anna", "text": "Un levier ! Je passe par la poutre..." },
+      { "op": "openDoor", "map": "loc_entrepot_contrebandiers", "at": [12, 8] },
+      { "op": "set", "flag": "flag_annexe_entrepot_ouvert" },
+      { "op": "system", "text": "Anna actionne le levier : la trappe s'ouvre." }
+    ],
+    "levier_sans_anna": [
+      { "op": "say", "text": "Un levier rouillé, hors de portée. Il faudrait une acrobate pour l'atteindre." }
+    ],
+    "entrepots_caves_barre": [
+      { "op": "say", "text": "Une porte marquée de croix gênoises. Rien ne presse de ce côté." }
+    ],
+    "borgne_avertissement": [
+      { "op": "say", "text": "Un puissant adversaire vous attend." },
+      { "op": "choice", "prompt": "Continuer ?", "options": [
+        { "label": "Oui", "do": [{ "op": "set", "flag": "flag_borgne_avertissement" }] },
+        { "label": "Non" }
+      ] }
+    ],
+    "borgne_combat": [
+      { "op": "say", "speaker": "Borgne", "text": "Tiens, des visiteurs. Vous avez fouillé mes caves, vous paierez." },
+      { "op": "battle", "enemies": ["borgne_de_genes", "mercenaire_genois", "mercenaire_genois"], "intro": "Le Borgne de Gênes et ses mercenaires !", "canFlee": false, "noFleeMessage": "Il n'y a nulle part où fuir !", "onVictory": [
+        { "op": "give", "item": "parchemin_scelle" },
+        { "op": "clue", "id": "clue_annexe_sceau_borgne" },
+        { "op": "set", "flag": "flag_borgne_vaincu" },
+        { "op": "set", "flag": "flag_annexe_caves_terminee" },
+        { "op": "say", "speaker": "Borgne", "text": "Prenez-le, ce parchemin. Je n'en savais pas tant, de toute façon." }
+      ] }
+    ]
+  },
+  "maps": {
+    "loc_ville_basse": {
+      "onEnter": [{ "id": "intro_ch2", "once": true, "run": "intro_ch2" }],
+      "guards": [
+        { "at": [21, 6], "when": "flag_habitue_rumeurs", "blocked": "garde_entrepots" },
+        { "at": [0, 6], "when": "flag_locksley_recrute", "blocked": "garde_saltimbanques" }
+      ]
+    },
+    "loc_armurerie_ville_basse": {
+      "npcs": { "npc_armurier": { "talk": [{ "run": "boutique_armurier" }] } }
+    },
+    "loc_apothicaire_ville_basse": {
+      "npcs": { "npc_apothicaire": { "talk": [{ "run": "boutique_apothicaire" }] } }
+    },
+    "loc_taverne_sanglier_borgne": {
+      "npcs": {
+        "npc_tavernier_sanglier": { "talk": [{ "run": "tavernier" }] },
+        "npc_habitue_taverne": { "talk": [{ "run": "habitue_rumeurs" }] }
+      }
+    },
+    "loc_ville_basse_entrepots": {
+      "onEnter": [{ "id": "entrepots_arrivee", "once": true, "when": "!flag_ecuyer_interroge", "run": "entrepots_arrivee" }],
+      "guards": [{ "at": [4, 2], "when": "flag_annexe_caves_debloquee", "blocked": "entrepots_caves_barre" }]
+    },
+    "loc_rue_tanneurs": {
+      "npcs": {
+        "npc_constance": { "talk": [
+          { "when": "flag_tanneries_visitees", "run": "constance_conseil" },
+          { "when": "flag_nedjm_recrute", "run": "constance_tanneries" }
+        ] }
+      },
+      "addNpcs": [
+        { "id": "npc_locksley", "at": [6, 4], "sprite": "robert_de_locksley", "facing": "left", "visible": ["flag_ecuyer_interroge", "!flag_locksley_recrute"], "talk": [{ "run": "locksley_recrutement" }], "dialogue": "Je guette." }
+      ],
+      "guards": [
+        { "at": [19, 4], "when": "flag_saltimbanques_recrutes", "blocked": "rue_place_barree" },
+        { "at": [19, 6], "when": "flag_ch2_termine", "blocked": "rue_tanneries_barre" }
+      ]
+    },
+    "loc_place_saltimbanques": {
+      "onEnter": [{ "id": "saltimbanques_arrivee", "once": true, "when": "flag_locksley_recrute", "run": "saltimbanques_arrivee" }],
+      "addNpcs": [
+        { "id": "npc_bartolomeo", "at": [9, 5], "sprite": "bartolomeo", "facing": "down", "visible": "!flag_saltimbanques_recrutes", "dialogue": "On répète, messire. Le public est capricieux." },
+        { "id": "npc_anna", "at": [4, 5], "sprite": "anna_maria", "facing": "right", "visible": "!flag_saltimbanques_recrutes", "dialogue": "Un pas de travers et c'est la chute." }
+      ]
+    },
+    "loc_place_publique": {
+      "onEnter": [{ "id": "place_nedjm", "once": true, "when": "!flag_nedjm_recrute", "run": "place_nedjm" }],
+      "npcs": {
+        "nedjm_arslan": { "visible": "!flag_nedjm_recrute" },
+        "npc_habitue_taverne": { "talk": [{ "when": "flag_nedjm_recrute", "run": "habitue_place" }] }
+      }
+    },
+    "loc_tanneries": {
+      "onEnter": [{ "id": "tanneries_arrivee", "once": true, "when": "!flag_tanneries_visitees", "run": "tanneries_arrivee" }],
+      "npcs": {
+        "npc_aurelien": { "visible": "flag_aurelien_rencontre" },
+        "npc_constance": { "visible": "!flag_tanneries_visitees" }
+      }
+    },
+    "loc_entrepot_contrebandiers": {
+      "onEnter": [{ "id": "caves_entree", "once": true, "run": "caves_entree" }],
+      "cells": [
+        { "at": [14, 5], "when": ["party:anna_maria", "!flag_annexe_entrepot_ouvert"], "run": "levier_anna" },
+        { "at": [14, 5], "when": "!flag_annexe_entrepot_ouvert", "run": "levier_sans_anna" }
+      ]
+    },
+    "loc_caves_contrebandiers_n1": {
+      "encounters": [
+        { "id": "galeries_aleatoires", "at": [1, 2, 14, 10], "rate": 0.1, "groups": [["contrebandier_genois", "mercenaire_genois"]] }
+      ]
+    },
+    "loc_caves_contrebandiers_n2": {
+      "encounters": [
+        { "id": "galeries_inondees", "at": [1, 2, 14, 10], "rate": 0.1, "groups": [["chien_de_garde", "mercenaire_genois"]] }
+      ],
+      "guards": [{ "at": [14, 6], "when": "flag_borgne_avertissement", "blocked": "borgne_avertissement" }]
+    },
+    "loc_quai_souterrain": {
+      "onEnter": [{ "id": "borgne_combat", "once": true, "when": "!flag_borgne_vaincu", "run": "borgne_combat" }]
+    },
+    "loc_hotel_viguier": {
+      "npcs": {
+        "hugues_de_fer": { "visible": { "not": "party:hugues_de_fer" } },
+        "averroes": { "visible": { "not": "party:averroes" } }
+      },
+      "addNpcs": [
+        { "id": "npc_aurelien_conseil", "at": [7, 5], "sprite": "aurelien", "facing": "down", "dialogue": "Les métiers sont des mains qui travaillent." },
+        { "id": "npc_constance_conseil", "at": [9, 5], "sprite": "constance", "facing": "down", "dialogue": "Ramenez-le." },
+        { "id": "npc_guide_conseil", "at": [11, 5], "sprite": "guide_provence", "facing": "down", "dialogue": "Je connais les routes de Provence." }
+      ],
+      "guards": [
+        { "at": [9, 14], "when": "!flag_ch2_termine", "blocked": "hotel_sortie_barre" },
+        { "at": [4, 14], "when": "!flag_ch2_termine", "blocked": "hotel_sortie_barre" }
+      ]
+    }
+  }
+}
