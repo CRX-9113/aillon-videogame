@@ -1,0 +1,36 @@
+{
+ "id": "constance",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "c": "#d8c9a3",
+  "C": "#a8997a",
+  "h": "#5a3a24",
+  "s": "#d9a57a",
+  "S": "#b17c58",
+  "d": "#8a5a33",
+  "D": "#5e3b20",
+  "l": "#6b4a2e",
+  "k": "#3a2a2a"
+ },
+ "frames": [
+  [
+   "................",
+   "....oooooooo....",
+   "...occccccccco..",
+   "..occhhhhhhcco..",
+   "..occsossoscco..",
+   "..occssSSsscco..",
+   "..occCCCCCCcco..",
+   "..odddddDDDDDo..",
+   "..oddllllllDDo..",
+   "..odllllllllDo..",
+   ".osdlllllllDDso.",
+   "..oDddddddddDo..",
+   "...oDDDDDDDDo...",
+   "..okko....okko..",
+   "..oooo....oooo..",
+   "................"
+  ]
+ ]
+}

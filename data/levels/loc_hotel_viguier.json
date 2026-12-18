@@ -1,0 +1,111 @@
+{
+  "id": "loc_hotel_viguier",
+  "name": "Hôtel du Viguier",
+  "chapter": "ch1",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Par la fenêtre, on devine les toits de Marseille.",
+    ".": "interieurs:floor_stone_a",
+    ",": "interieurs:floor_stone_b",
+    "w": "interieurs:floor_wood",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    "=": "interieurs:rug_center",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "F": "interieurs:floor_stone_a+interieurs:fireplace|solid|text=Le feu crépite. Il fait bon dans le cabinet du viguier.",
+    "K": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Des registres de la viguerie et quelques rouleaux de cire.",
+    "d": "interieurs:floor_stone_a+interieurs:desk|solid|text=Le bureau du viguier. Des rapports de ronde couverts de ratures.",
+    "l": "interieurs:floor_stone_a+interieurs:candelabra|solid",
+    "B": "interieurs:floor_wood+interieurs:bed_head|solid|text=Un lit de camp. Guilhem n'a pas le temps de dormir.",
+    "b": "interieurs:floor_wood+interieurs:bed_foot|solid|text=Un lit de camp. Guilhem n'a pas le temps de dormir.",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une lourde table de chêne, encore chargée de gobelets.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "C": "interieurs:floor_stone_a+interieurs:chest|solid|chest",
+    "Y": "interieurs:floor_wood+interieurs:chest|solid|chest",
+    "D": "interieurs:floor_wood+interieurs:door|solid|door|key=cle_du_viguier",
+    "S": "interieurs:floor_stone_a+interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Cabinet du viguier",
+      "tiles": [
+        "TTTTTTTTTTTTTTTTTTTT",
+        "###W######W#####W###",
+        "#KK.F..d....l..wwBw#",
+        "#..............wwbw#",
+        "#.,............wwww#",
+        "#...........,..wwww#",
+        "#..ctc............C#",
+        "#.......^^^^^......#",
+        "#.......<===>.######",
+        "#..,....vvvvv.#wwww#",
+        "#.....,.......#wwYw#",
+        "#.............Dwwww#",
+        "#C...,....@...#wwww#",
+        "#.............#wwww#",
+        "TTTTSTTTTSTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "hugues_de_fer",
+          "at": [7, 3],
+          "sprite": "hugues_de_fer",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Messire Guilhem ! Le vicomte reste introuvable…\nMes hommes fouillent la ville, mais les coupe-jarrets nous devancent.\nLa clé de mon cabinet dort dans le coffre, près de l'entrée. Servez-vous."
+        },
+        {
+          "id": "averroes",
+          "at": [9, 3],
+          "sprite": "averroes",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Je suis Ibn Rushd, que les vôtres nomment Averroès. Pour les remèdes, je m'en charge."
+        },
+        {
+          "id": "npc_garde_viguier",
+          "at": [11, 12],
+          "sprite": "garde_viguier",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Messire Hugues est occupé. Les consuls s'agitent déjà en ville !"
+        }
+      ],
+      "chests": [
+        {
+          "at": [18, 6],
+          "item": "potion_d_herbes"
+        },
+        {
+          "at": [1, 12],
+          "item": "cle_du_viguier"
+        },
+        {
+          "at": [17, 10],
+          "item": "bourse_du_viguier"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_quais_vieux_port",
+      "at": [9, 14],
+      "arrive": [19, 14],
+      "facing": "down",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_ruelle_embuscade",
+      "at": [4, 14],
+      "arrive": [1, 4],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "flag_hugues_recrute et flag_averroes_recrute (ch1_s2) ; déclenche ch1_s3"
+    }
+  ]
+}

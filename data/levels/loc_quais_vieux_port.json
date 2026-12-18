@@ -1,0 +1,95 @@
+{
+  "id": "loc_quais_vieux_port",
+  "name": "Quais du Vieux-Port",
+  "chapter": "ch1",
+  "kind": "hub",
+  "legend": {
+    "W": "vieux_port:eau_a|solid",
+    "w": "vieux_port:eau_b|solid",
+    "M": "vieux_port:eau_b+vieux_port:nef_mat|solid|text=Une nef amarrée. Celle qui t'a amené, bercée par la houle.",
+    "H": "vieux_port:eau_b+vieux_port:nef_coque|solid|text=La coque est encore mouillée d'embruns.",
+    "j": "vieux_port:ponton_v",
+    "q": "vieux_port:quai_plein",
+    "p": "vieux_port:pave_a",
+    "P": "vieux_port:pave_b",
+    "b": "vieux_port:pave_a+vieux_port:bollard|solid|text=Un bollard rongé par les amarres.",
+    "t": "vieux_port:pave_a+vieux_port:tonneau|solid|text=Un tonneau qui sent la saumure.",
+    "c": "vieux_port:pave_a+vieux_port:caisse|solid|text=Des caisses marquées de signes génois.",
+    "C": "vieux_port:pave_a+vieux_port:pile_caisses|solid|text=Une pile de caisses. Mieux vaut ne pas y toucher.",
+    "n": "vieux_port:pave_a+vieux_port:filet|solid|text=Des filets qui sèchent au soleil.",
+    "F": "vieux_port:toit_faite|solid",
+    "r": "vieux_port:toit_a|solid",
+    "R": "vieux_port:toit_b|solid",
+    "h": "vieux_port:facade|solid",
+    "f": "vieux_port:fenetre|solid|text=Les volets sont clos.",
+    "E": "vieux_port:porte|stairs",
+    "@": "spawn|vieux_port:ponton_v"
+  },
+  "floors": [
+    {
+      "name": "Quais",
+      "tiles": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWwWMWWWwWWWWWMWWWWWwWWW",
+        "WWWWHWWWWWWWWWHWWWWWWWWW",
+        "WWWW@WWWWWWWWWjWWWWWWWWW",
+        "qqqqjqqqqqqqqqjqqqqqqqqq",
+        "ppPppppppPpppppppPpppppp",
+        "pbppcCpptpppppppbpppnnpp",
+        "pppppppppppppppppppppppp",
+        "ppPppppppppPpppppppppPpp",
+        "pppppppppppppppppppppppp",
+        "FFFFFFFFppppppppFFFFFFFF",
+        "rrrrrrrrppppppppRRRRRRRR",
+        "hhfhhhfhppppppppfhhhfhhh",
+        "hhhhhhhhpppppppphhhEhhhh",
+        "pppppppppppppppppppppppp",
+        "pppppppppppppppppppppppp"
+      ],
+      "npcs": [
+        {
+          "id": "npc_marchand_genois",
+          "at": [7, 7],
+          "sprite": "marchand_genois",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Bienvenue à Marseille, étranger ! Ici, tout s'achète et tout se vend... même le silence."
+        },
+        {
+          "id": "npc_vieux_pecheur",
+          "at": [12, 4],
+          "sprite": "vieux_pecheur",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Méfie-toi de la nuit, jeune homme. Entre les écorcheurs hors des murs et les querelles entre le vicomte Roncelin et les consuls, la ville est une poudrière !"
+        },
+        {
+          "id": "npc_badaud_quais",
+          "at": [10, 8],
+          "sprite": "badaud_quais",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Des cavaliers ont filé cette nuit, tu les as vus ? Moi, je n'ai rien vu. Je n'ai jamais rien vu."
+        },
+        {
+          "id": "npc_garde_port",
+          "at": [18, 14],
+          "sprite": "garde_port",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Tu cherches du travail avec cette épée ? Passe donc voir le viguier Hugues de Fer, à son hôtel. Il a toujours besoin de bras fiables."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_hotel_viguier",
+      "at": [19, 13],
+      "arrive": [9, 13],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "npc_garde_port a parlé (message : « Un garde du port te fait signe. Écoute-le d'abord. »)"
+    }
+  ]
+}

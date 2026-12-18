@@ -1,0 +1,115 @@
+{
+  "id": "loc_maison_rdv_vicomte",
+  "name": "Maison de rendez-vous du vicomte",
+  "chapter": "ch1",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Les volets ont été arrachés. La rue est trop calme.",
+    ".": "interieurs:floor_stone_a",
+    ",": "interieurs:floor_stone_b",
+    "w": "interieurs:floor_wood",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    "=": "interieurs:rug_center",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "K": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Des coffrets ouverts, fouillés à la hâte.",
+    "l": "interieurs:floor_stone_a+interieurs:candelabra|solid|text=Les chandelles ont brûlé jusqu'au bout.",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Des gobelets renversés. Personne n'a touché à rien depuis cette nuit.",
+    "V": "interieurs:floor_stone_a+interieurs:table|solid|text=Une fiole vide, un fond de liquide trouble.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "o": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Un tonnelet de vin, intact.",
+    "B": "interieurs:floor_wood+interieurs:bed_head|solid|text=Un drap couvre le lit. Guilhem baisse les yeux.",
+    "b": "interieurs:floor_wood+interieurs:bed_foot|solid|text=Un drap couvre le lit. Guilhem baisse les yeux.",
+    "Y": "interieurs:floor_wood+interieurs:chest|solid|chest",
+    "Z": "interieurs:floor_wood+interieurs:door|solid|door|key=porte_derobee",
+    "S": "interieurs:floor_stone_a+interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Salle et chambre",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "###W######W#####",
+        "#K..l.tc.V#wwBw#",
+        "#.........#wwbw#",
+        "#.........#wwww#",
+        "#.,.......#wwwY#",
+        "#..........wwww#",
+        "#...^^^^^.#wwww#",
+        "#...<===>.#wwwZ#",
+        "#...vvvvv.#wwww#",
+        "#o......@.#wwww#",
+        "TTTSTTTTSTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_garde_cordon_1",
+          "at": [5, 10],
+          "sprite": "garde_cordon",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Le viguier a ouvert l'accès. Ne touchez à rien sans qu'on vous le dise."
+        },
+        {
+          "id": "npc_garde_cordon_2",
+          "at": [7, 10],
+          "sprite": "garde_cordon",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Faites vite. Les consuls rôdent déjà."
+        },
+        {
+          "id": "npc_envoye_consuls",
+          "at": [8, 6],
+          "sprite": "envoye_consuls",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Si le vicomte reste introuvable, nous devrons bien assurer seuls le gouvernement de Marseille."
+        }
+      ],
+      "chests": [
+        {
+          "at": [14, 5],
+          "item": "potion_d_herbes"
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "clue_etoffe_des_baux",
+          "solution": "Examiner le lit couvert d'un drap en (13, 3) ; Averroès analyse l'étoffe.",
+          "requires": "averroes"
+        },
+        {
+          "id": "clue_fiole_somnifere",
+          "solution": "Examiner la table en (9, 2) ; Averroès analyse la fiole.",
+          "requires": "averroes"
+        },
+        {
+          "id": "clue_ambition_consuls",
+          "solution": "Parler à npc_envoye_consuls en (8, 6) une fois les deux premiers indices relevés."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ruelle_embuscade",
+      "at": [3, 11],
+      "arrive": [14, 4],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_rue_tanneurs",
+      "at": [8, 11],
+      "arrive": [1, 5],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "flag_maison_rdv_inspectee et envoyé des consuls entendu"
+    }
+  ]
+}

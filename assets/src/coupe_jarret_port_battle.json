@@ -1,0 +1,53 @@
+{
+ "id": "coupe_jarret_port_battle",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "h": "#4f4560",
+  "m": "#6a5f78",
+  "d": "#362e42",
+  "k": "#1a1520",
+  "s": "#d9a57a",
+  "f": "#b17c58",
+  "b": "#bcc3cc",
+  "g": "#8d96a3",
+  "L": "#8a5a33",
+  "l": "#6b4a2e"
+ },
+ "frames": [
+  [
+   "................................",
+   "................................",
+   "..............oooo..............",
+   "............oohhhhoo............",
+   "...........ohmhhhhmho...........",
+   "..........ohhddddddhho..........",
+   ".........ohddssssssddho.........",
+   ".........ohdsossssosdho.........",
+   ".........ohdsssffsssdho.........",
+   ".........ohddffffffddho.........",
+   "........ohhddddddddddhho........",
+   ".......ohhhmmddddddmmhhho.bg....",
+   ".......ohhhddddddddddhhhho.bg...",
+   ".......ohhhddddddddddhhho..bg...",
+   ".......oLLLLLLLLLLLLLLLLo..bg...",
+   "........ohddddddddddddho...bg...",
+   "........ohddddddddddddho...gggg.",
+   "........ohddddddddddddho...LL...",
+   "........ohddddddddddddho...LL...",
+   ".......ohdddddddddddddddho......",
+   ".......ohdddddddddddddddho......",
+   "........odddddd..dddddddo.......",
+   "........odddddd..dddddddo.......",
+   "........ollllll..llllllo........",
+   "........oooooo....oooooo........",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................"
+  ]
+ ]
+}

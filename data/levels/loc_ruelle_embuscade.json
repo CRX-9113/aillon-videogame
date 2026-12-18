@@ -1,0 +1,63 @@
+{
+  "id": "loc_ruelle_embuscade",
+  "name": "Ruelle de l'embuscade",
+  "chapter": "ch1",
+  "kind": "dungeon",
+  "legend": {
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "B": "ruelles_cour:mur_pierre_milieu|solid",
+    "C": "ruelles_cour:mur_pierre_bas|solid",
+    "w": "ruelles_cour:fenetre_volets|solid|text=Des volets clos. Personne ne se montre.",
+    "D": "ruelles_cour:porte_fermee|solid|text=Une porte verrouillée de l'intérieur.",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_humide_2",
+    ";": "ruelles_cour:pave_humide_3",
+    "f": "ruelles_cour:pave_flaque",
+    "s": "ruelles_cour:pave_humide_1+ruelles_cour:sang_seche",
+    "L": "ruelles_cour:pave_humide_1+ruelles_cour:linge|solid|text=Du linge tendu d'un mur à l'autre. Il goutte.",
+    "P": "ruelles_cour:pave_humide_2+ruelles_cour:pot_plantes|solid",
+    "T": "ruelles_cour:pave_humide_1+ruelles_cour:tonneau|solid|text=Un tonneau vide, couvert de mousse.",
+    "S": "ruelles_cour:arche|stairs",
+    "@": "spawn|ruelles_cour:pave_humide_1"
+  },
+  "floors": [
+    {
+      "name": "Ruelle",
+      "tiles": [
+        "AAAAAAAAAAAAAAAA",
+        "BBwBBDBBBwBBBwBB",
+        "CCCCCCCCCCCCCCCC",
+        "..,.L..,..f..;..",
+        "S@...s.f.s...,.S",
+        "..,.P..;.T...,..",
+        "CCCCCCCCCCCCCCCC",
+        "BBBBBBBBBBBBBBBB",
+        "AAAAAAAAAAAAAAAA"
+      ],
+      "encounters": [
+        {
+          "zone": "milieu_ruelle_scripte",
+          "enemies": ["coupe_jarret_port", "coupe_jarret_port"],
+          "rate": null
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_hotel_viguier",
+      "at": [0, 4],
+      "arrive": [4, 13],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_maison_rdv_vicomte",
+      "at": [15, 4],
+      "arrive": [3, 10],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_tutoriel_combat_termine"
+    }
+  ]
+}

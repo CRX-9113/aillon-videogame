@@ -1,0 +1,78 @@
+{
+  "id": "loc_rue_tanneurs",
+  "name": "Rue des Tanneurs",
+  "chapter": "ch1",
+  "kind": "hub",
+  "legend": {
+    "r": "ruelles_cour:toit_milieu|solid",
+    "h": "ruelles_cour:mur_enduit|solid",
+    "w": "ruelles_cour:fenetre_volets|solid|text=Des volets clos.",
+    "D": "ruelles_cour:porte_fermee|solid|text=La maison de Constance. L'atelier reste fermé.",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_humide_2",
+    ";": "ruelles_cour:pave_humide_3",
+    "f": "ruelles_cour:pave_flaque",
+    "e": "ruelles_cour:terre_battue",
+    "L": "ruelles_cour:pave_humide_1+ruelles_cour:linge|solid|text=Des peaux tendues sur des cordes, à sécher.",
+    "Q": "ruelles_cour:pave_humide_1+ruelles_cour:puits|solid|text=Un puits. L'eau a un goût de fer.",
+    "T": "ruelles_cour:terre_battue+ruelles_cour:tonneau|solid|text=Une cuve de tanneur, pleine d'un liquide sombre.",
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "C": "ruelles_cour:mur_pierre_bas|solid",
+    "S": "ruelles_cour:arche|stairs",
+    "@": "spawn|ruelles_cour:pave_humide_1"
+  },
+  "floors": [
+    {
+      "name": "Rue",
+      "tiles": [
+        "rrrrrrrrrrrrrrrrrrrr",
+        "hhwhhhwhhDhhhwhhhwhh",
+        "..,...;..,..;....,..",
+        "..,..L..;...L..,..;.",
+        "..;....,.....;...,..",
+        "S@..,..f..Q..,...;..",
+        "..,....;.....,....,.",
+        "ee..eTTeeeeTTeeee..e",
+        "eeTe..eeeTeeeTeeeeee",
+        "eeeeeeeeeeeeeeeeeeee",
+        "AAAAAAAAAAAAAAAAAAAA",
+        "CCCCCCCCCCCCCCCCCCCC"
+      ],
+      "npcs": [
+        {
+          "id": "npc_constance",
+          "at": [9, 2],
+          "sprite": "constance",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Qui a fait ça ? Je veux les noms. Retrouvez-les. Je ne vous demande rien d'autre."
+        },
+        {
+          "id": "npc_tanneur_1",
+          "at": [14, 6],
+          "sprite": "tanneur",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Le travail ne s'arrête pas pour les malheurs des autres."
+        },
+        {
+          "id": "npc_passante_tanneries",
+          "at": [4, 4],
+          "sprite": "passante",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "Pauvre Constance... Laissez-la tranquille."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_maison_rdv_vicomte",
+      "at": [0, 5],
+      "arrive": [8, 10],
+      "facing": "up",
+      "kind": "stairs"
+    }
+  ]
+}
