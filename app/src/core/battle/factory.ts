@@ -42,6 +42,7 @@ export function buildEnemy(raw: unknown, uid: string): Combatant {
     drops,
   };
   const ai = data['ai'];
+  enemy.stealable = drops;
   enemy.ai = ai === 'weakest' || ai === 'random' ? (ai as EnemyAi) : 'random';
   return enemy;
 }

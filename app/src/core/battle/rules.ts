@@ -1,4 +1,4 @@
-import { COURAGE_ATK_MULT } from './defaults';
+import { COURAGE_ATK_MULT, GUARD_DEF_MULT, SLOW_AGI_MULT } from './defaults';
 import type { Combatant, EnemyAi, Rng, Side, StatusEffect, StatusId } from './types';
 
 export const MAX_PARTY = 4;
@@ -17,14 +17,15 @@ export function hasStatus(c: Combatant, id: StatusId): boolean {
 }
 
 /** Ajoute ou prolonge un statut (jamais sur un mort) ; renvoie vrai si le statut était absent. */
-export function addStatus(c: Combatant, id: StatusId, turns: number): boolean {
+export function addStatus(c: Combatant, id: StatusId, turns: number, forUid?: string): boolean {
   if (!isAlive(c)) return false;
   const existing: StatusEffect | undefined = c.statuses.find((s) => s.id === id);
   if (existing) {
     existing.turns = Math.max(existing.turns, turns);
+    if (forUid !== undefined) existing.for = forUid;
     return false;
   }
-  c.statuses.push({ id, turns });
+  c.statuses.push({ id, turns, ...(forUid !== undefined ? { for: forUid } : {}) });
   return true;
 }
 
@@ -39,11 +40,15 @@ export function effectiveAtk(c: Combatant): number {
   return hasStatus(c, 'courage') ? c.atk * COURAGE_ATK_MULT : c.atk;
 }
 
+export const effectiveDef = (c: Combatant): number => (hasStatus(c, 'guard') ? c.def * GUARD_DEF_MULT : c.def);
+
+export const effectiveAgi = (c: Combatant): number => (hasStatus(c, 'slow') ? c.agi * SLOW_AGI_MULT : c.agi);
+
 /** Dégâts = max(1, (Attaque × puissance − Défense) × variation ±10 %), puis ×1,5 en critique (1/16). */
-export function computeDamage(attacker: Combatant, defender: Combatant, rng: Rng, power = 1): { amount: number; crit: boolean } {
+export function computeDamage(attacker: Combatant, defender: Combatant, rng: Rng, power = 1, critMult = 1): { amount: number; crit: boolean } {
   const variance = 1 - DAMAGE_VARIANCE + 2 * DAMAGE_VARIANCE * rng();
-  const crit = rng() < CRIT_CHANCE;
-  const base = Math.max(1, Math.round((effectiveAtk(attacker) * power - defender.def) * variance));
+  const crit = rng() < CRIT_CHANCE * critMult;
+  const base = Math.max(1, Math.round((effectiveAtk(attacker) * power - effectiveDef(defender)) * variance));
   return { amount: crit ? Math.max(1, Math.round(base * CRIT_MULTIPLIER)) : base, crit };
 }
 
@@ -53,7 +58,7 @@ export function orderBySpeed<T extends { actor: Combatant }>(entries: readonly T
     .map((entry, index) => ({
       entry,
       index,
-      initiative: entry.actor.agi * (1 - INITIATIVE_VARIANCE + 2 * INITIATIVE_VARIANCE * rng()),
+      initiative: effectiveAgi(entry.actor) * (1 - INITIATIVE_VARIANCE + 2 * INITIATIVE_VARIANCE * rng()),
     }))
     .sort((a, b) => b.initiative - a.initiative || sideRank(a.entry.actor.side) - sideRank(b.entry.actor.side) || a.index - b.index)
     .map((e) => e.entry);
@@ -75,6 +80,8 @@ export function fleeChance(party: readonly Combatant[], enemies: readonly Combat
 export function chooseTarget(ai: EnemyAi, party: readonly Combatant[], rng: Rng): Combatant | undefined {
   const alive = party.filter(isAlive);
   if (alive.length === 0) return undefined;
+  const taunter = alive.find((c) => hasStatus(c, 'taunt'));
+  if (taunter) return taunter;
   if (ai === 'weakest') return alive.reduce((low, c) => (c.hp < low.hp ? c : low));
   return alive[Math.min(alive.length - 1, Math.floor(rng() * alive.length))];
 }
@@ -94,4 +101,7 @@ export const STATUS_TEXT: Readonly<Record<StatusId, { start: (name: string) => s
   sleep: { start: (n) => `${n} s'endort !`, end: (n) => `${n} se réveille.` },
   burn: { start: (n) => `${n} est en feu !`, end: (n) => `${n} n'est plus en feu.` },
   courage: { start: (n) => `${n} est plein de courage !`, end: (n) => `Le courage de ${n} retombe.` },
+  slow: { start: (n) => `${n} est ralenti !`, end: (n) => `${n} retrouve son allure.` },
+  taunt: { start: (n) => `${n} attire tous les regards !`, end: (n) => `${n} n'attire plus les coups.` },
+  guard: { start: (n) => `${n} se tient en garde !`, end: (n) => `${n} baisse sa garde.` },
 };

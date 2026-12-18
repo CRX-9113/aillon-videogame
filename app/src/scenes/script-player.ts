@@ -17,7 +17,7 @@ export interface ScriptHost {
   teleport(effect: Extract<Effect, { kind: 'teleport' }>): void;
   npc(effect: Extract<Effect, { kind: 'npc' }>): void;
   /** Lance le combat ; `done` est appelé à son issue. */
-  battle(effect: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase') => void): void;
+  battle(effect: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase', bossHp?: number) => void): void;
   /** Lance un mini-jeu ; `done(true)` s'il est réussi. */
   minigame(effect: Extract<Effect, { kind: 'minigame' }>, done: (won: boolean) => void): void;
   /** Compte à rebours (en exploration) ; remplace le précédent. */
@@ -123,8 +123,8 @@ export class ScriptPlayer {
         break;
       case 'battle':
         this.mode = { kind: 'external' };
-        this.host.battle(effect, (outcome) => {
-          this.runner.resolveBattle(outcome);
+        this.host.battle(effect, (outcome, bossHp) => {
+          this.runner.resolveBattle(outcome, bossHp);
           this.mode = { kind: 'pull' };
         });
         break;

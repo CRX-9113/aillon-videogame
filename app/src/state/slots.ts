@@ -28,10 +28,18 @@ export function browserStorage(): StorageLike | undefined {
   }
 }
 
+/** Points de reprise après une défaite, écrits avec la partie : début de la scène, dernier `sv_…` du chapitre. */
+export interface SavedCheckpoints {
+  sceneStart?: GameState;
+  lastSv?: GameState;
+}
+
 export interface SaveGame {
   /** Horodatage de l'écriture, en millisecondes depuis l'époque. */
   savedAt: number;
   state: GameState;
+  /** Absent des sauvegardes plus anciennes ou si les points de reprise sont illisibles. */
+  checkpoints?: SavedCheckpoints;
 }
 
 /**
@@ -67,12 +75,17 @@ function stateFields(state: GameState) {
   };
 }
 
-export function serializeSave(state: GameState, savedAt: number): string {
+export function serializeSave(state: GameState, savedAt: number, checkpoints?: SavedCheckpoints): string {
+  const saved = checkpoints && {
+    ...(checkpoints.sceneStart ? { sceneStart: stateFields(checkpoints.sceneStart) } : {}),
+    ...(checkpoints.lastSv ? { lastSv: stateFields(checkpoints.lastSv) } : {}),
+  };
   return JSON.stringify({
     version: SAVE_VERSION,
     savedAt,
     playTimeSec: Math.floor(state.playTicks / TICKS_PER_SECOND),
     ...stateFields(state),
+    ...(saved ? { checkpoints: saved } : {}),
   });
 }
 
@@ -161,6 +174,15 @@ function parseState(data: Obj, playTicks: number, isValidPosition: PositionCheck
   };
 }
 
+/** Points de reprise facultatifs : un point illisible est ignoré sans invalider la partie. */
+function parseCheckpoints(raw: unknown, playTicks: number, isValidPosition: PositionCheck): SavedCheckpoints | undefined {
+  if (!isObj(raw)) return undefined;
+  const sceneStart = isObj(raw.sceneStart) ? parseState(raw.sceneStart, playTicks, isValidPosition) : null;
+  const lastSv = isObj(raw.lastSv) ? parseState(raw.lastSv, playTicks, isValidPosition) : null;
+  if (!sceneStart && !lastSv) return undefined;
+  return { ...(sceneStart ? { sceneStart } : {}), ...(lastSv ? { lastSv } : {}) };
+}
+
 function parseJson(raw: string): Obj | null {
   try {
     const data: unknown = JSON.parse(raw);
@@ -175,7 +197,9 @@ export function parseSave(raw: string, isValidPosition: PositionCheck): SaveGame
   const data = parseJson(raw);
   if (!data || data.version !== SAVE_VERSION || !isCount(data.savedAt) || !isCount(data.playTimeSec)) return null;
   const state = parseState(data, data.playTimeSec * TICKS_PER_SECOND, isValidPosition);
-  return state && { savedAt: data.savedAt, state };
+  if (!state) return null;
+  const checkpoints = parseCheckpoints(data.checkpoints, state.playTicks, isValidPosition);
+  return { savedAt: data.savedAt, state, ...(checkpoints ? { checkpoints } : {}) };
 }
 
 // --- stockage ------------------------------------------------------------------------------
@@ -197,10 +221,10 @@ export function readSlots(storage: StorageLike | undefined, isValidPosition: Pos
 }
 
 /** Écrit un emplacement ; faux si le stockage est absent ou refuse l'écriture (quota, mode privé). */
-export function writeSlot(storage: StorageLike | undefined, slot: SlotNumber, state: GameState, savedAt: number): boolean {
+export function writeSlot(storage: StorageLike | undefined, slot: SlotNumber, state: GameState, savedAt: number, checkpoints?: SavedCheckpoints): boolean {
   if (!storage) return false;
   try {
-    storage.setItem(slotKey(slot), serializeSave(state, savedAt));
+    storage.setItem(slotKey(slot), serializeSave(state, savedAt, checkpoints));
     return true;
   } catch {
     return false;

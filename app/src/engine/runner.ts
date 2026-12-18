@@ -21,7 +21,7 @@ export type Effect =
   | { kind: 'say'; speaker?: string; text: string }
   | { kind: 'card'; text: string }
   | { kind: 'choice'; prompt: string; options: string[] }
-  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; phase?: { below?: number; turns?: number } }
+  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; defMult?: number; phase?: { below?: number; turns?: number } }
   | { kind: 'minigame'; game: 'rhythm' | 'archery' | 'dosage' }
   | { kind: 'timer'; seconds: number; label: string; onExpire: readonly Command[] }
   | { kind: 'timerStop' }
@@ -34,6 +34,9 @@ export type Effect =
   | { kind: 'npc'; action: 'show' | 'hide' | 'move' | 'face'; id: string; at?: readonly [number, number]; facing?: Direction };
 
 export type BattleOutcome = 'victory' | 'defeat' | 'flee' | 'phase';
+
+/** Fraction de PV restante du boss (premier ennemi) à la fin d'une phase. */
+export type BossHp = number | undefined;
 
 /** Dépendances de données (noms d'objets, fiches de personnages) : le runner ne lit aucun fichier. */
 export interface RunnerDeps {
@@ -65,8 +68,10 @@ const MAX_DEPTH = 32;
 export class ScriptRunner {
   private readonly stack: Frame[] = [];
   private readonly queue: Effect[] = [];
-  private awaiting: { kind: 'choice'; cmd: Extract<Command, { op: 'choice' }> } | { kind: 'battle'; cmd: Extract<Command, { op: 'battle' }>; snap: Snapshot } | { kind: 'minigame'; cmd: Extract<Command, { op: 'minigame' }> } | null = null;
+  private awaiting: { kind: 'choice'; cmd: Extract<Command, { op: 'choice' }> } | { kind: 'battle'; cmd: Extract<Command, { op: 'battle' }>; snap: Snapshot; carry: number | undefined } | { kind: 'minigame'; cmd: Extract<Command, { op: 'minigame' }> } | null = null;
   private done = false;
+  /** PV du boss laissés par la phase qui vient de finir : reportés sur le combat suivant. */
+  private carryHp: number | undefined;
 
   constructor(
     private readonly state: GameState,
@@ -104,11 +109,12 @@ export class ScriptRunner {
   }
 
   /** Fin d'un combat ; l'interface a déjà reporté PV/PM et récompenses sur la partie. */
-  resolveBattle(outcome: BattleOutcome): void {
+  resolveBattle(outcome: BattleOutcome, bossHp?: BossHp): void {
     const a = this.awaiting;
     if (!a || a.kind !== 'battle') throw new Error('Aucun combat en attente');
     this.awaiting = null;
-    const { cmd, snap } = a;
+    const { cmd, snap, carry } = a;
+    this.carryHp = outcome === 'phase' ? bossHp : undefined;
     if (outcome === 'victory') {
       if (cmd.onVictory) this.stack.push({ cmds: cmd.onVictory, i: 0 });
     } else if (outcome === 'phase') {
@@ -120,7 +126,7 @@ export class ScriptRunner {
       this.state.companions.splice(0, this.state.companions.length, ...snap.companions.map((c) => ({ ...c })));
       this.state.inventory.splice(0, this.state.inventory.length, ...snap.inventory.map((e) => ({ ...e })));
       if (cmd.retryMessage) this.say(undefined, cmd.retryMessage);
-      this.beginBattle(cmd);
+      this.beginBattle(cmd, carry);
     }
   }
 
@@ -160,13 +166,16 @@ export class ScriptRunner {
     this.emit({ kind: 'say', ...(speaker ? { speaker } : {}), text });
   }
 
-  private beginBattle(cmd: Extract<Command, { op: 'battle' }>): void {
+  private beginBattle(cmd: Extract<Command, { op: 'battle' }>, carried?: number): void {
+    const carry = carried ?? this.carryHp;
+    this.carryHp = undefined;
+    const enemyHp = carry ?? cmd.enemyHp;
     const snap: Snapshot = {
       hero: { ...this.state.hero },
       companions: this.state.companions.map((c) => ({ ...c })),
       inventory: this.state.inventory.map((e) => ({ ...e })),
     };
-    this.awaiting = { kind: 'battle', cmd, snap };
+    this.awaiting = { kind: 'battle', cmd, snap, carry };
     this.emit({
       kind: 'battle',
       enemies: cmd.enemies,
@@ -175,8 +184,10 @@ export class ScriptRunner {
       ...(cmd.noFleeMessage ? { noFleeMessage: cmd.noFleeMessage } : {}),
       drops: cmd.drops ?? false,
       onDefeat: cmd.onDefeat ?? 'checkpoint',
-      ...(cmd.enemyHp !== undefined ? { enemyHp: cmd.enemyHp } : {}),
+      ...(enemyHp !== undefined ? { enemyHp } : {}),
       ...(cmd.atkMult !== undefined ? { atkMult: cmd.atkMult } : {}),
+      ...(cmd.defMult !== undefined ? { defMult: cmd.defMult } : {}),
+      ...(cmd.phase ? { phase: cmd.phase } : {}),
     });
   }
 

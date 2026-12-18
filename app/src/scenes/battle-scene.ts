@@ -31,7 +31,7 @@ const COMMANDS: readonly { id: CommandId; label: string }[] = [
   { id: 'flee', label: 'Fuir' },
 ];
 
-const STATUS_SHORT = { stun: 'étourdi', bleed: 'saigne', poison: 'poison', sleep: 'endormi', burn: 'brûlure', courage: 'courage' } as const;
+const STATUS_SHORT = { stun: 'étourdi', bleed: 'saigne', poison: 'poison', sleep: 'endormi', burn: 'brûlure', courage: 'courage', slow: 'ralenti', taunt: 'défi', guard: 'garde' } as const;
 
 interface QueuedMessage {
   text: string;
@@ -55,6 +55,8 @@ export interface BattleOptions {
 export interface BattleResult {
   outcome: BattleOutcome;
   rewards?: Rewards;
+  /** Fraction de PV restante du premier ennemi (le boss), à reporter sur la phase suivante. */
+  bossHp?: number;
 }
 
 /**
@@ -209,7 +211,8 @@ export class BattleScene implements Scene {
     const { battle } = this;
     const outcome = battle.outcome ?? 'fled';
     if (outcome !== 'victory') this.syncHero();
-    const result: BattleResult = { outcome, ...(battle.rewards ? { rewards: battle.rewards } : {}) };
+    const boss = battle.enemies[0];
+    const result: BattleResult = { outcome, ...(battle.rewards ? { rewards: battle.rewards } : {}), ...(boss ? { bossHp: boss.hp / boss.maxHp } : {}) };
     this.result = result;
     this.ctx.stack.pop();
     this.onEnd(result);
@@ -314,7 +317,7 @@ export class BattleScene implements Scene {
     }
     const skill = this.battle.skills.get(choice.id);
     if (!skill) return;
-    if (skill.target === 'party') this.submit({ kind: 'skill', skillId: skill.id });
+    if (skill.target === 'party' || skill.target === 'self' || skill.target === 'all_enemies') this.submit({ kind: 'skill', skillId: skill.id });
     else if (skill.target === 'ally') this.openTarget(this.battle.party.filter((c) => c.hp > 0), (uid) => ({ kind: 'skill', skillId: skill.id, target: uid }));
     else this.openTarget(this.battle.enemies.filter((c) => c.hp > 0), (uid) => ({ kind: 'skill', skillId: skill.id, target: uid }));
   }

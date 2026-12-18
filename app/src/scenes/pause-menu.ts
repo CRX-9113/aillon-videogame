@@ -5,7 +5,7 @@ import type { Input } from '../core/input';
 import { getClue, getItem, getLevel, isValidPosition } from '../content';
 import { ACTIVE_COMPANIONS } from '../core/progression';
 import { countItem, type GameState } from '../state/game-state';
-import { readSlots, writeSlot, type SlotNumber, type StorageLike } from '../state/slots';
+import { readSlots, writeSlot, type SavedCheckpoints, type SlotNumber, type StorageLike } from '../state/slots';
 import { Carnet, drawCarnet } from '../ui/carnet';
 import { Confirm, drawConfirm } from '../ui/confirm';
 import { HelpViewer, drawHelp } from '../ui/help';
@@ -47,7 +47,7 @@ export const MENU_MESSAGES = {
 export type PauseOutcome =
   | { kind: 'close' }
   | { kind: 'say'; text: string }
-  | { kind: 'load'; state: GameState }
+  | { kind: 'load'; state: GameState; checkpoints?: SavedCheckpoints }
   | { kind: 'quit' };
 
 /** Ce dont le menu a besoin du jeu en cours (injecté : testable sans canvas ni navigateur). */
@@ -59,6 +59,8 @@ export interface PauseDeps {
   /** Vrai si la progression a changé depuis la dernière sauvegarde ou le dernier chargement. */
   hasUnsavedProgress: () => boolean;
   markSaved: () => void;
+  /** Points de reprise après défaite, écrits avec la partie. */
+  checkpoints?: () => SavedCheckpoints;
 }
 
 type Mode =
@@ -312,15 +314,15 @@ export class PauseMenu {
     if (content.status === 'empty') picker.notice = MENU_MESSAGES.emptySlot;
     else if (content.status === 'unreadable') picker.notice = MENU_MESSAGES.unreadable;
     else {
-      const { state } = content.save;
-      const load = (): PauseOutcome => ({ kind: 'load', state });
+      const { state, checkpoints } = content.save;
+      const load = (): PauseOutcome => ({ kind: 'load', state, ...(checkpoints ? { checkpoints } : {}) });
       return this.deps.hasUnsavedProgress() ? this.ask(MENU_MESSAGES.confirmLoad, load) : load();
     }
     return undefined;
   }
 
   private save(slot: SlotNumber, picker: SlotPicker): PauseOutcome | undefined {
-    if (!writeSlot(this.deps.storage, slot, this.deps.state, this.deps.now())) {
+    if (!writeSlot(this.deps.storage, slot, this.deps.state, this.deps.now(), this.deps.checkpoints?.())) {
       this.sfx('error');
       picker.notice = MENU_MESSAGES.saveFailed;
       this.mode = { kind: 'slots', picker };

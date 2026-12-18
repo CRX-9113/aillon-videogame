@@ -9,7 +9,7 @@ import type { Command, ScriptRef } from '../engine/types';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
 import { restoreCheckpoint, takeCheckpoint, type Checkpoint } from '../state/checkpoint';
-import { progressSignature } from '../state/slots';
+import { progressSignature, type SavedCheckpoints } from '../state/slots';
 import { Dialogue } from '../ui/dialogue';
 import { drawHint } from '../ui/hint';
 import { drawText, textWidth } from '../ui/text';
@@ -73,12 +73,15 @@ export class GameScene implements Scene {
     private readonly companions: readonly string[] = [],
     /** Générateur des rencontres aléatoires, [0, 1) (injecté en test). */
     private readonly rng: () => number = Math.random,
+    /** Points de reprise lus dans une sauvegarde (partie chargée). */
+    checkpoints?: SavedCheckpoints,
   ) {
     this.book = state.chapter ? new Book(getBook(state.chapter), state) : undefined;
     this.world = this.loadMap(state.mapId);
     this.walker = createWalker(state.x, state.y, state.facing);
     this.savedSignature = progressSignature(state);
-    this.sceneStart = takeCheckpoint(state);
+    this.sceneStart = checkpoints?.sceneStart ? takeCheckpoint(checkpoints.sceneStart) : takeCheckpoint(state);
+    if (checkpoints?.lastSv) this.lastSv = takeCheckpoint(checkpoints.lastSv);
   }
 
   get currentMode(): Mode['kind'] {
@@ -95,7 +98,7 @@ export class GameScene implements Scene {
         const outcome = this.mode.menu.update(input);
         if (outcome?.kind === 'close') this.mode = { kind: 'explore' };
         else if (outcome?.kind === 'say') this.say(outcome.text);
-        else if (outcome?.kind === 'load') this.ctx.openGame(outcome.state);
+        else if (outcome?.kind === 'load') this.ctx.openGame(outcome.state, outcome.checkpoints);
         else if (outcome?.kind === 'quit') this.ctx.openTitle();
         break;
       }
@@ -259,6 +262,7 @@ export class GameScene implements Scene {
       audio: this.ctx.audio,
       storage: this.ctx.storage,
       now: this.ctx.now,
+      checkpoints: () => ({ sceneStart: this.sceneStart.state, ...(this.lastSv ? { lastSv: this.lastSv.state } : {}) }),
       hasUnsavedProgress: () => progressSignature(this.state) !== this.savedSignature,
       markSaved: () => {
         this.savedSignature = progressSignature(this.state);
@@ -393,19 +397,20 @@ export class GameScene implements Scene {
     if (e.facing) npc.facing = e.facing;
   }
 
-  private startScriptedBattle(e: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase') => void): void {
+  private startScriptedBattle(e: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase', bossHp?: number) => void): void {
     this.syncState();
     const battle = createScriptedBattle(this.state, e.enemies, {
       canFlee: e.canFlee,
       drops: e.drops,
       ...(e.enemyHp !== undefined ? { enemyHp: e.enemyHp } : {}),
       ...(e.atkMult !== undefined ? { atkMult: e.atkMult } : {}),
+      ...(e.defMult !== undefined ? { defMult: e.defMult } : {}),
       ...(e.phase ? { phase: e.phase } : {}),
     });
     const options = { partyRewards: true, ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
     const onEnd = (r: BattleResult) => {
       if (r.outcome === 'defeat' && e.onDefeat === 'checkpoint') this.returnToCheckpoint();
-      else done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : r.outcome === 'phase' ? 'phase' : 'flee');
+      else done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : r.outcome === 'phase' ? 'phase' : 'flee', r.bossHp);
     };
     this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, e.intro, options));
   }

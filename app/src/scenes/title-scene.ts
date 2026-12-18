@@ -82,7 +82,7 @@ export class TitleScene implements Scene {
 
   private pick(picker: SlotPicker, content: SlotContent): void {
     this.ctx.audio.emit({ kind: content.status === 'ok' ? 'menuConfirm' : 'error' });
-    if (content.status === 'ok') this.ctx.openGame(content.save.state);
+    if (content.status === 'ok') this.ctx.openGame(content.save.state, content.save.checkpoints);
     else picker.notice = content.status === 'empty' ? TITLE_MESSAGES.emptySlot : TITLE_MESSAGES.unreadable;
   }
 

@@ -3,13 +3,15 @@ export type Rng = () => number;
 
 export type Side = 'party' | 'enemy';
 
-/** Étourdi, Saignement, Poison, Sommeil, Brûlure, Courage (buff d'attaque). */
-export type StatusId = 'stun' | 'bleed' | 'poison' | 'sleep' | 'burn' | 'courage';
+/** Étourdi, Saignement, Poison, Sommeil, Brûlure, Courage (buff d'attaque), Ralenti (Agilité −30 %), Provocation (attire les coups ennemis), Garde (protège un allié, Défense +50 %). */
+export type StatusId = 'stun' | 'bleed' | 'poison' | 'sleep' | 'burn' | 'courage' | 'slow' | 'taunt' | 'guard';
 
 export interface StatusEffect {
   id: StatusId;
   /** Tours restants (décrémentés en fin de tour). */
   turns: number;
+  /** `guard` : uid de l'allié protégé. */
+  for?: string;
 }
 
 /** IA ennemie : cible au hasard, ou le membre le plus blessé. */
@@ -48,6 +50,10 @@ export interface Combatant {
   /** Ennemis seulement. */
   ai?: EnemyAi;
   rewards?: EnemyRewards;
+  /** Objets que le vol à la tire peut dérober (indépendants du butin de fin de combat). */
+  stealable?: readonly string[];
+  /** Vrai une fois qu'un vol a été tenté sur cet ennemi (une tentative par ennemi). */
+  stealTried?: boolean;
   /** Statut infligé par les coups de ce combattant. */
   onHit?: { status: StatusId; chance: number; turns: number };
 }
@@ -55,11 +61,25 @@ export interface Combatant {
 export interface SkillDef {
   id: string;
   name: string;
-  kind: 'attack' | 'heal' | 'buff';
-  target: 'enemy' | 'ally' | 'party';
+  kind: 'attack' | 'heal' | 'buff' | 'debuff' | 'cure' | 'steal' | 'utility';
+  target: 'enemy' | 'ally' | 'party' | 'all_enemies' | 'self';
   mpCost: number;
-  /** attack : multiplicateur d'Attaque ; heal : PV rendus. */
+  /** attack : multiplicateur d'Attaque ; heal : PV rendus (avant `atkScale`). */
   power: number;
+  /** attack : nombre de coups (1 par défaut). */
+  hits?: number;
+  /** attack : multiplicateur de la chance de coup critique. */
+  critMult?: number;
+  /** heal : PV supplémentaires = `atkScale` × Attaque du lanceur. */
+  atkScale?: number;
+  /** Statut infligé à chaque cible touchée (attack, debuff). */
+  inflict?: { status: StatusId; chance: number; turns: number };
+  /** cure : statuts guéris. */
+  cure?: readonly StatusId[];
+  /** Objet consommé à chaque usage (le lancement est refusé sans lui). */
+  consumes?: string;
+  /** utility/buff/debuff : effet particulier. */
+  effect?: 'flee' | 'analyse' | 'guard' | 'taunt';
 }
 
 export type BattleAction =

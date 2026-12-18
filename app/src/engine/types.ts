@@ -64,9 +64,11 @@ export type Command =
       onDefeat?: 'checkpoint' | 'retry' | 'continue';
       retryMessage?: string;
       onFlee?: readonly Command[];
-      /** Boss en phases : PV de départ du premier ennemi (fraction), rage (× Attaque), fin de phase (PV sous `below`, ou après `turns` tours). */
+      /** Boss en phases : PV de départ du premier ennemi (fraction ; ignorés si une phase précédente a laissé ses PV, qui se reportent), rage (× Attaque), fin de phase (PV sous `below`, ou après `turns` tours). */
       enemyHp?: number;
       atkMult?: number;
+      /** Multiplicateur de Défense du boss (premier ennemi), ex. 0,7 = −30 %. */
+      defMult?: number;
       phase?: { below?: number; turns?: number };
       /** Joué quand la phase prend fin (le script enchaîne avec le combat suivant). */
       onPhase?: readonly Command[];
