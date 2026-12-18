@@ -140,8 +140,10 @@ export class AudioManager {
 
   /** À appeler au premier geste de l'utilisateur. */
   unlock(): void {
-    this.backend.unlock();
+    const pending = this.backend.unlock();
     this.music?.retry();
+    // Le contexte reprend de façon asynchrone : relancer le thème demandé une fois la sortie réellement active.
+    if (pending) void pending.then(() => this.music?.retry());
   }
 
   /** Volume maître (0..1) et coupure ; ne lève jamais. */

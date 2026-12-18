@@ -18,7 +18,8 @@ export interface PlayParams {
  */
 export interface AudioBackend {
   /** Débloque la sortie (politique d'autoplay) ; à appeler depuis un geste de l'utilisateur. Idempotent. */
-  unlock(): void;
+  /** Peut renvoyer une promesse résolue quand la sortie tourne réellement (le contexte reprend de façon asynchrone). */
+  unlock(): void | Promise<void>;
   /** Décode un fichier ; `undefined` si le format est illisible (jamais d'exception). */
   decode(data: ArrayBuffer): Promise<DecodedSound | undefined>;
   /**
@@ -163,7 +164,7 @@ export class WebAudioBackend implements AudioBackend {
     return typeof AudioContext !== 'undefined' && typeof OfflineAudioContext !== 'undefined';
   }
 
-  unlock(): void {
+  unlock(): Promise<void> | undefined {
     try {
       if (!this.ctx) {
         this.ctx = new AudioContext();
@@ -171,10 +172,11 @@ export class WebAudioBackend implements AudioBackend {
         this.master.gain.value = this.masterVolume;
         this.master.connect(this.ctx.destination);
       }
-      if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => undefined);
+      if (this.ctx.state === 'suspended') return this.ctx.resume().catch(() => undefined);
     } catch (error) {
       console.warn('[audio] impossible de démarrer le contexte audio :', error);
     }
+    return undefined;
   }
 
   async decode(data: ArrayBuffer): Promise<DecodedSound | undefined> {
