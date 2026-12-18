@@ -145,6 +145,18 @@ Chaque emplacement affiche lieu, niveau, PV, or, date/heure et temps de jeu.
 - **Migration** : au lancement, si aucun emplacement n'existe, l'ancienne sauvegarde unique de la v0 (`marseille1198.save`,
   version 1) est copiée dans l'emplacement 1 (daté du jour de la migration, temps de jeu 0) ; l'ancienne clé n'est pas effacée.
 
+## Chapitres (moteur de scripts)
+
+Un chapitre = un JSON `src/content/chN.json` (types dans `src/engine/types.ts`), sans code spécifique : `Lancer le jeu` ouvre `ch1` (`?autostart=ch1` en dev).
+
+- `scripts` : commandes `say`, `system`, `card`, `choice` (`again` repose la question), `set/clear/if/run/end`, `join/leave` (compagnons), `clue` (Carnet, +8 EXP à l'équipe), `give/take/gold/exp/heal`, `battle` (combat scripté, `onVictory/onFlee`, défaite = on recommence), `fade/wait/teleport`, `save` (point `sv_*`), `showNpc/hideNpc/moveNpc/faceNpc`, `openChest`, `night`.
+- `maps.<carte>` : `onEnter` (`once`), `triggers` (case ou rectangle), `npcs` (visibilité, dialogues conditionnels), `addNpcs`, `cells` (remplace texte/coffre), `guards` (case infranchissable tant que la condition est fausse).
+- Conditions : `flag`, `!flag`, `item:x`, `clue:x`, `party:x`, tableau = ET, `{or}`, `{not}`.
+- `engine/validate.ts` vérifie un livre (références, coordonnées, drapeaux jamais posés, glyphes de la police) : `tests/chapter.test.ts`. Pas de capitales accentuées dans les textes (la police n'en a pas).
+- Le Carnet (menu pause) liste les indices ; l'état de partie sauvegarde drapeaux, indices et compagnons.
+
+Pour ajouter ch2 : écrire `ch2.json` et ajouter ses cartes `loc_*` au glob de `src/content.ts`.
+
 ## Limites connues de la v0
 
 - Stats de Guilhem : **placeholders** dans `src/state/game-state.ts` (les stats du JSON sont `null`, rôle de l'agent rpg-systems) ; effet de la potion (15 PV) dans `src/world/interactions.ts`.

@@ -1,8 +1,3 @@
-import interieursUrl from '../../assets/tiles/interieurs.png?url';
-import averroesUrl from '../../assets/sprites/averroes.png?url';
-import guilhemUrl from '../../assets/sprites/guilhem_d_ussel.png?url';
-import huguesUrl from '../../assets/sprites/hugues_de_fer.png?url';
-
 export interface Assets {
   /** Feuilles de tuiles 128×64, par nom de feuille. */
   sheets: Readonly<Record<string, HTMLImageElement>>;
@@ -10,13 +5,21 @@ export interface Assets {
   sprites: Readonly<Record<string, HTMLImageElement>>;
 }
 
-// Imports explicites : on ne charge que les PNG 1× (jamais les aperçus @6x/@8x du dossier assets/).
-const SHEET_URLS: Record<string, string> = { interieurs: interieursUrl };
-const SPRITE_URLS: Record<string, string> = {
-  guilhem_d_ussel: guilhemUrl,
-  hugues_de_fer: huguesUrl,
-  averroes: averroesUrl,
-};
+// Tous les PNG 1× des tuiles et des planches de personnage (jamais les aperçus `@8x`, les portraits ni les sprites de combat).
+const sheetFiles = import.meta.glob<string>('../../assets/tiles/*.png', { eager: true, query: '?url', import: 'default' });
+const spriteFiles = import.meta.glob<string>('../../assets/sprites/*.png', { eager: true, query: '?url', import: 'default' });
+
+function urlsByName(files: Record<string, string>, exclude: RegExp): Record<string, string> {
+  const urls: Record<string, string> = {};
+  for (const [path, url] of Object.entries(files)) {
+    const name = path.slice(path.lastIndexOf('/') + 1, -'.png'.length);
+    if (!exclude.test(name)) urls[name] = url;
+  }
+  return urls;
+}
+
+const SHEET_URLS = urlsByName(sheetFiles, /@/);
+const SPRITE_URLS = urlsByName(spriteFiles, /@|_portrait|_battle/);
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {

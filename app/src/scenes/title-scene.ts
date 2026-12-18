@@ -1,8 +1,7 @@
 import { SCREEN_H, SCREEN_W } from '../core/constants';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
-import { MAP_START } from '../state/game-state';
-import { getLevel, isValidPosition, newGameAt } from '../content';
+import { getLevel, isValidPosition, newChapterGame } from '../content';
 import { readSlots, type SlotContent } from '../state/slots';
 import { BUTTON_KEYS, buttonKeysText, keyLabel, moveKeysText } from '../core/keys';
 import { HelpViewer, drawHelp } from '../ui/help';
@@ -97,7 +96,7 @@ export class TitleScene implements Scene {
     if (!input.pressed('confirm')) return;
     const choice = this.menu.selected;
     this.ctx.audio.emit({ kind: choice?.enabled ? 'menuConfirm' : 'error' });
-    if (choice?.id === 'start') this.ctx.openGame(newGameAt(MAP_START));
+    if (choice?.id === 'start') this.ctx.openGame(newChapterGame('ch1'));
     else if (choice?.id === 'help') this.mode = { kind: 'help', viewer: new HelpViewer() };
     else if (choice?.id === 'load') {
       if (choice.enabled) this.mode = { kind: 'load', picker: new SlotPicker('load', readSlots(this.ctx.storage, isValidPosition)) };

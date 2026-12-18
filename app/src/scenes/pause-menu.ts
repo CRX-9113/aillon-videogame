@@ -2,9 +2,10 @@ import { SOUND_LEVEL_LABELS } from '../audio/settings';
 import type { SfxEvent } from '../audio/events';
 import type { AudioManager } from '../audio/manager';
 import type { Input } from '../core/input';
-import { getItem, getLevel, isValidPosition } from '../content';
+import { getClue, getItem, getLevel, isValidPosition } from '../content';
 import { countItem, type GameState } from '../state/game-state';
 import { readSlots, writeSlot, type SlotNumber, type StorageLike } from '../state/slots';
+import { Carnet, drawCarnet } from '../ui/carnet';
 import { Confirm, drawConfirm } from '../ui/confirm';
 import { HelpViewer, drawHelp } from '../ui/help';
 import { Menu, type MenuItem } from '../ui/menu';
@@ -14,11 +15,12 @@ import { drawWindow } from '../ui/window';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
 import { MESSAGES, useItem } from '../world/interactions';
 
-export type MenuId = 'status' | 'items' | 'help' | 'sound' | 'save' | 'load' | 'quit';
+export type MenuId = 'status' | 'items' | 'carnet' | 'help' | 'sound' | 'save' | 'load' | 'quit';
 
 const ENTRIES: readonly { id: MenuId; label: string }[] = [
   { id: 'status', label: 'Statut' },
   { id: 'items', label: 'Objets' },
+  { id: 'carnet', label: 'Carnet' },
   { id: 'help', label: 'Commandes' },
   { id: 'sound', label: 'Son' },
   { id: 'save', label: 'Sauvegarder' },
@@ -60,6 +62,7 @@ type Mode =
   | { kind: 'root' }
   | { kind: 'status' }
   | { kind: 'items'; menu: Menu<string> }
+  | { kind: 'carnet'; carnet: Carnet }
   | { kind: 'help'; viewer: HelpViewer }
   | { kind: 'slots'; picker: SlotPicker }
   | { kind: 'confirm'; confirm: Confirm; onYes: () => PauseOutcome | undefined; back: Mode; quietYes: boolean };
@@ -76,19 +79,25 @@ export class PauseMenu {
   readonly root: Menu<MenuId>;
   private mode: Mode = { kind: 'root' };
 
-  constructor(private readonly deps: PauseDeps) {
+  /** `start: 'save'` : ouvre directement le choix d'emplacement (point de sauvegarde de trame) ; fermer renvoie `close`. */
+  constructor(
+    private readonly deps: PauseDeps,
+    private readonly start: 'root' | 'save' = 'root',
+  ) {
     const canLoad = readSlots(deps.storage, isValidPosition).some((s) => s.status === 'ok');
     const enabled: Record<MenuId, boolean> = {
       status: true,
       items: deps.state.inventory.length > 0,
+      carnet: true,
       help: true,
       sound: true,
       save: deps.storage !== undefined,
       load: canLoad,
       quit: true,
     };
-    const items: MenuItem<MenuId>[] = ENTRIES.map((e) => ({ id: e.id, label: e.id === 'sound' ? soundLabel(deps.audio) : e.label, enabled: enabled[e.id] }));
+    const items: MenuItem<MenuId>[] = ENTRIES.filter((e) => e.id !== 'carnet' || deps.state.chapter !== undefined).map((e) => ({ id: e.id, label: e.id === 'sound' ? soundLabel(deps.audio) : e.label, enabled: enabled[e.id] }));
     this.root = new Menu(items);
+    if (start === 'save') this.openSlots('save');
   }
 
   private sfx(kind: SfxEvent['kind']): void {
@@ -121,6 +130,12 @@ export class PauseMenu {
         return undefined;
       case 'items':
         return this.updateItems(input, mode.menu);
+      case 'carnet': {
+        const { sound, close } = mode.carnet.update(input);
+        if (sound) this.sfx(sound);
+        if (close) this.mode = { kind: 'root' };
+        return undefined;
+      }
       case 'help':
         {
           const page = mode.viewer.page;
@@ -159,6 +174,9 @@ export class PauseMenu {
         this.mode = { kind: 'items', menu: new Menu(items) };
         return undefined;
       }
+      case 'carnet':
+        this.mode = { kind: 'carnet', carnet: new Carnet(this.deps.state.clues.map((id) => ({ id, ...getClue(id) }))) };
+        return undefined;
       case 'help':
         this.mode = { kind: 'help', viewer: new HelpViewer() };
         return undefined;
@@ -231,6 +249,7 @@ export class PauseMenu {
     }
     if (result.kind === 'close') {
       this.sfx('menuCancel');
+      if (this.start === 'save') return { kind: 'close' };
       this.mode = { kind: 'root' };
       return undefined;
     }
@@ -281,9 +300,11 @@ export class PauseMenu {
       case 'root':
       case 'status':
       case 'items':
+      case 'carnet':
         this.drawRoot(c);
         if (mode.kind === 'status') this.drawStatus(c);
         else if (mode.kind === 'items') this.drawItems(c, mode.menu);
+        else if (mode.kind === 'carnet') drawCarnet(c, mode.carnet);
     }
   }
 
@@ -299,7 +320,8 @@ export class PauseMenu {
   }
 
   private drawStatus(c: CanvasRenderingContext2D): void {
-    const { hero } = this.deps.state;
+    const { hero, companions } = this.deps.state;
+    if (companions.length > 0) return this.drawParty(c);
     const x = SUB_X;
     const y = 8;
     const w = 168;
@@ -317,6 +339,24 @@ export class PauseMenu {
       drawText(c, label, x + 12, ty);
       drawText(c, value, x + w - 12 - textWidth(value), ty);
     });
+  }
+
+  /** Équipe de plusieurs membres : une fiche compacte (nom, niveau, PV, PM) par personnage, puis la bourse. */
+  private drawParty(c: CanvasRenderingContext2D): void {
+    const { hero, companions } = this.deps.state;
+    const x = SUB_X;
+    const y = 8;
+    const w = 200;
+    const members = [hero, ...companions];
+    drawWindow(c, x, y, w, 24 + members.length * 3 * LINE_HEIGHT);
+    members.forEach((m, i) => {
+      const ty = y + 10 + i * 3 * LINE_HEIGHT;
+      drawText(c, m.name, x + 12, ty);
+      const level = `Niv ${m.level}`;
+      drawText(c, level, x + w - 12 - textWidth(level), ty);
+      drawText(c, `PV ${m.hp}/${m.maxHp}   PM ${m.mp}/${m.maxMp}`, x + 12, ty + LINE_HEIGHT);
+    });
+    drawText(c, `Or ${hero.gold}`, x + 12, y + 10 + members.length * 3 * LINE_HEIGHT - LINE_HEIGHT);
   }
 
   private drawItems(c: CanvasRenderingContext2D, menu: Menu<string>): void {

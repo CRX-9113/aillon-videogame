@@ -1,6 +1,6 @@
 import { TICKS_PER_SECOND } from '../core/constants';
 import type { Direction } from '../core/input';
-import type { GameState, Hero, InventoryEntry } from './game-state';
+import type { Companion, GameState, Hero, InventoryEntry } from './game-state';
 
 /** Version du format des emplacements ; elle est aussi dans les clés (`…save.v2.slotN`). */
 export const SAVE_VERSION = 2;
@@ -51,6 +51,7 @@ export function progressSignature(state: GameState): string {
 
 function stateFields(state: GameState) {
   return {
+    ...(state.chapter !== undefined ? { chapter: state.chapter } : {}),
     mapId: state.mapId,
     x: state.x,
     y: state.y,
@@ -59,6 +60,9 @@ function stateFields(state: GameState) {
     inventory: state.inventory,
     openedChests: [...state.openedChests],
     openedDoors: [...state.openedDoors],
+    flags: [...state.flags].sort(),
+    clues: state.clues,
+    companions: state.companions,
   };
 }
 
@@ -91,6 +95,27 @@ function parseHero(raw: unknown): Hero | null {
   return hero as Hero;
 }
 
+const COMPANION_FIELDS = ['level', 'exp', 'hp', 'maxHp', 'mp', 'maxMp'] as const;
+
+function parseCompanions(raw: unknown): Companion[] | null {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) return null;
+  const list: Companion[] = [];
+  for (const e of raw) {
+    if (!isObj(e) || typeof e.id !== 'string' || typeof e.name !== 'string') return null;
+    const member: Partial<Companion> = { id: e.id, name: e.name };
+    for (const field of COMPANION_FIELDS) {
+      const value = e[field];
+      if (!isCount(value)) return null;
+      member[field] = value;
+    }
+    const c = member as Companion;
+    if (c.hp > c.maxHp || c.mp > c.maxMp) return null;
+    list.push(c);
+  }
+  return list;
+}
+
 function parseInventory(raw: unknown): InventoryEntry[] | null {
   if (!Array.isArray(raw)) return null;
   const entries: InventoryEntry[] = [];
@@ -109,8 +134,15 @@ function parseState(data: Obj, playTicks: number, isValidPosition: PositionCheck
   const hero = parseHero(data.hero);
   const inventory = parseInventory(data.inventory);
   if (!hero || !inventory || !isStringArray(data.openedChests) || !isStringArray(data.openedDoors)) return null;
+  // Champs de chapitre : absents des sauvegardes de sandbox, donc facultatifs.
+  const flags = data.flags ?? [];
+  const clues = data.clues ?? [];
+  const companions = parseCompanions(data.companions);
+  if (!isStringArray(flags) || !isStringArray(clues) || !companions) return null;
+  if (data.chapter !== undefined && typeof data.chapter !== 'string') return null;
   if (hero.hp > hero.maxHp || hero.mp > hero.maxMp) return null;
   return {
+    ...(typeof data.chapter === 'string' ? { chapter: data.chapter } : {}),
     mapId,
     x,
     y,
@@ -119,6 +151,9 @@ function parseState(data: Obj, playTicks: number, isValidPosition: PositionCheck
     inventory,
     openedChests: new Set(data.openedChests),
     openedDoors: new Set(data.openedDoors),
+    flags: new Set(flags),
+    clues,
+    companions,
     playTicks,
   };
 }

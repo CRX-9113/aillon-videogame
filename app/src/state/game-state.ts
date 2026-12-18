@@ -16,7 +16,21 @@ export interface InventoryEntry {
   qty: number;
 }
 
+/** Compagnon recruté : progression propre (niveau, EXP, PV/PM) ; les stats de combat se déduisent du niveau. */
+export interface Companion {
+  id: string;
+  name: string;
+  level: number;
+  exp: number;
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
+}
+
 export interface GameState {
+  /** Chapitre en cours (`ch1`…) ; absent dans la sandbox. */
+  chapter?: string;
   mapId: string;
   x: number;
   y: number;
@@ -26,6 +40,12 @@ export interface GameState {
   /** Clés `carte:x,y` des coffres déjà ouverts / des portes déjà déverrouillées. */
   openedChests: Set<string>;
   openedDoors: Set<string>;
+  /** Drapeaux de trame (`flag_…`), jalons (`sv_…`) et scripts déjà joués (`done_…`). */
+  flags: Set<string>;
+  /** Ids des indices du Carnet, dans l'ordre de découverte. */
+  clues: string[];
+  /** Compagnons de l'équipe, dans l'ordre de recrutement (le héros n'en fait pas partie). */
+  companions: Companion[];
   /** Temps de jeu cumulé, en ticks de 1/60 s. */
   playTicks: number;
 }
@@ -69,6 +89,9 @@ export function newGameState(mapId: string, x: number, y: number, facing: Direct
     inventory: [],
     openedChests: new Set(),
     openedDoors: new Set(),
+    flags: new Set(),
+    clues: [],
+    companions: [],
     playTicks: 0,
   };
 }
@@ -98,4 +121,16 @@ export function healHero(state: GameState, amount: number): number {
   const before = state.hero.hp;
   state.hero.hp = Math.min(state.hero.maxHp, before + amount);
   return state.hero.hp - before;
+}
+
+export function hasFlag(state: GameState, flag: string): boolean {
+  return state.flags.has(flag);
+}
+
+export function setFlag(state: GameState, flag: string): void {
+  state.flags.add(flag);
+}
+
+export function clearFlag(state: GameState, flag: string): void {
+  state.flags.delete(flag);
 }

@@ -6,7 +6,7 @@ import { startLoop, startTimerLoop } from './core/loop';
 import { create2dContext, fitCanvas } from './core/renderer';
 import { KeyScript } from './core/script';
 import { SceneStack } from './core/scene';
-import { LEVELS, isValidPosition, newGameAt } from './content';
+import { LEVELS, isValidPosition, newChapterGame, newGameAt } from './content';
 import { GameScene } from './scenes/game-scene';
 import { TitleScene } from './scenes/title-scene';
 import { browserStorage, migrateLegacySave } from './state/slots';
@@ -46,12 +46,16 @@ async function main(): Promise<void> {
     openTitle: () => stack.replace(new TitleScene(game)),
   };
 
-  // `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
+  // `?autostart=ch1` lance le chapitre 1 ; `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;
   // `?keys=ArrowRight:16,Enter` rejoue des touches (voir core/script.ts).
   const params = new URLSearchParams(window.location.search);
   const autostart = `sandbox_${params.get('autostart') ?? ''}`;
   const companions = (params.get('party') ?? '').split(',').filter(Boolean);
-  const first = LEVELS.has(autostart) ? new GameScene(game, newGameAt(autostart), companions) : new TitleScene(game);
+  const first = params.get('autostart') === 'ch1'
+    ? new GameScene(game, newChapterGame('ch1'))
+    : LEVELS.has(autostart)
+      ? new GameScene(game, newGameAt(autostart), companions)
+      : new TitleScene(game);
   stack.push(first);
   // `?autostart=abbaye&battle` lance directement l'embuscade ; `&party=hugues_de_fer,averroes` ajoute des compagnons.
   if (first instanceof GameScene && params.has('battle')) first.startAmbush();

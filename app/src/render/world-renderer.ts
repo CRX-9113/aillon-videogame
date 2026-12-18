@@ -37,6 +37,17 @@ export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: 
   for (const actor of actors) {
     const sheet = assets.sprites[actor.sprite];
     if (sheet) drawSprite(ctx, sheet, actor.frame, actor.x, actor.y);
+    else drawPlaceholder(ctx, actor.sprite, actor.x, actor.y);
   }
   ctx.restore();
+}
+
+/** Silhouette provisoire (corps + tête, couleur dérivée de l'id) pour un PNJ dont le sprite n'existe pas encore. */
+export function drawPlaceholder(ctx: CanvasRenderingContext2D, id: string, x: number, y: number): void {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  ctx.fillStyle = `hsl(${h} 45% 40%)`;
+  ctx.fillRect(x + 3, y + 6, TILE - 6, TILE - 7);
+  ctx.fillStyle = '#e8c8a0';
+  ctx.fillRect(x + 4, y + 1, TILE - 8, 6);
 }

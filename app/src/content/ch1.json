@@ -1,0 +1,275 @@
+{
+  "chapter": "ch1",
+  "title": "L'Ombre sur le Port",
+  "start": {
+    "map": "loc_quais_vieux_port",
+    "gold": 20,
+    "items": [{ "id": "potion_d_herbes", "qty": 2 }],
+    "script": "ouverture"
+  },
+  "clues": {
+    "etoffe_des_baux": {
+      "title": "Etoffe des Baux",
+      "text": "Un lambeau aux armes des Baux serré dans la main d'un mort. Presque trop évident : piste ou mise en scène ?"
+    },
+    "fiole_somnifere": {
+      "title": "Fiole de somnifère",
+      "text": "Jusquiame et opium d'Orient : un produit rare et coûteux. On voulait le vicomte vivant et silencieux."
+    },
+    "ambition_consuls": {
+      "title": "L'ambition des consuls",
+      "text": "L'envoyé des consuls se dit prêt à gouverner Marseille si le vicomte reste introuvable."
+    },
+    "madeleine_tanneuse": {
+      "title": "Madeleine, tanneuse",
+      "text": "Madeleine, tanneuse, est morte dans la maison du vicomte. Sa sœur Constance exige les noms des coupables."
+    },
+    "piste_ville_basse": {
+      "title": "La piste de la Ville Basse",
+      "text": "Un docker a vu trois hommes en capes sombres porter un corps vers la Ville Basse. Des écorcheurs rôdent près des remparts."
+    },
+    "raid_bien_renseigne": {
+      "title": "Un raid bien renseigné",
+      "text": "La porte dérobée n'a pas été forcée et peu de gens savaient où le vicomte passait ses nuits. Quelqu'un connaissait la maison."
+    }
+  },
+  "scripts": {
+    "ouverture": [
+      { "op": "card", "text": "An de grâce 1198.\nDepuis la première croisade, Marseille s'est formidablement enrichie.\nMais l'or attire les convoitises." },
+      { "op": "card", "text": "Le comte de Toulouse envoie Guilhem d'Ussel, chevalier troubadour, tâter le pouls de la cité." },
+      { "op": "card", "text": "Cette nuit-là, au loin, des cavaliers filent dans les ruelles.\nUne silhouette pend en travers d'une selle.\nUn visage passe, éclairé par une torche.\nRien ne dit qui il est." },
+      { "op": "set", "flag": "flag_cavalcade_vue" },
+      { "op": "fade", "to": "clear" },
+      { "op": "say", "speaker": "Guilhem", "text": "Ah, Marseille... L'odeur du sel, du poisson et des intrigues. Voyons un peu ce qui se raconte sur les quais." },
+      { "op": "system", "text": "Déplace-toi avec les flèches, ZQSD ou WASD.\nAgis avec les gens et les objets avec Entrée, Espace ou E." }
+    ],
+    "garde_port": [
+      { "op": "say", "speaker": "Garde du port", "text": "Un étranger en armes sur les quais, par ces temps... Le viguier te fait demander à son hôtel. Va, avant que la ville ne s'échauffe." },
+      { "op": "if", "when": "!flag_garde_port_parle", "then": [
+        { "op": "say", "speaker": "Guilhem", "text": "Le viguier, hein ? Je finirai bien par le trouver." },
+        { "op": "set", "flag": "flag_garde_port_parle" }
+      ] }
+    ],
+    "garde_port_barre": [
+      { "op": "say", "text": "Un garde du port te fait signe. Ecoute-le d'abord." }
+    ],
+    "rencontre_viguier": [
+      { "op": "say", "speaker": "Hugues", "text": "Te revoir à Marseille est un miracle, vieil ami ! Sans toi, je serais encore en train de pourrir dans une geôle de Damas." },
+      { "op": "say", "speaker": "Averroès", "text": "La providence guide nos pas, Hugues. Mais dis-moi... l'air de ta cité semble bien lourd aujourd'hui." },
+      { "op": "say", "speaker": "Hugues", "text": "Tiens donc ! Guilhem d'Ussel ! Qu'est-ce qui amène un chevalier troubadour dans mon bureau ?" },
+      { "op": "say", "speaker": "Guilhem", "text": "Une chanson à vendre et une lame à louer, messire viguier. Mais à voir ta mine, tu as moins besoin de musique que d'un bon remède." },
+      { "op": "say", "speaker": "Averroès", "text": "Pour les remèdes, je m'en charge. Je suis Ibn Rushd, que les vôtres nomment Averroès." },
+      { "op": "sfx", "event": "bump" },
+      { "op": "say", "speaker": "Garde", "text": "Messire Hugues ! Catastrophe ! La maison de plaisir du vicomte a été attaquée cette nuit ! Des morts... et Roncelin a disparu ! Les consuls s'agitent déjà en ville !" },
+      { "op": "say", "speaker": "Hugues", "text": "Si les consuls ou le pape apprennent que je ne maîtrise plus la ville, Marseille va basculer dans le chaos !" },
+      { "op": "choice", "prompt": "Guilhem ! Veux-tu m'aider à retrouver le vicomte ?", "options": [
+        { "label": "Oui" },
+        { "label": "Non", "again": true, "do": [
+          { "op": "say", "speaker": "Hugues", "text": "Je paie en deniers, en vin et en reconnaissance éternelle." }
+        ] }
+      ] },
+      { "op": "say", "speaker": "Guilhem", "text": "Marché conclu, viguier. Une enquête, un complot et de beaux deniers à la clé... de quoi écrire ma plus belle chanson." },
+      { "op": "say", "speaker": "Averroès", "text": "Permettez que je vous accompagne. Mes yeux de médecin pourraient voir ce que vos épées ignorent." },
+      { "op": "join", "id": "hugues_de_fer" },
+      { "op": "join", "id": "averroes" },
+      { "op": "set", "flag": "flag_hugues_recrute" },
+      { "op": "set", "flag": "flag_averroes_recrute" },
+      { "op": "hideNpc", "id": "hugues_de_fer" },
+      { "op": "hideNpc", "id": "averroes" },
+      { "op": "say", "speaker": "Hugues", "text": "Allons voir la maison de rendez-vous du vicomte. On y accède par la ruelle, derrière l'hôtel." }
+    ],
+    "hotel_sortie_ruelle_barre": [
+      { "op": "say", "speaker": "Guilhem", "text": "Je ne vais pas partir sans le viguier. Parlons d'abord à Hugues." }
+    ],
+    "embuscade": [
+      { "op": "say", "speaker": "Coupe-jarret", "text": "Halte-là, messire le viguier ! On nous a payés pour que personne ne fourre son nez dans cette affaire..." },
+      { "op": "say", "speaker": "Hugues", "text": "Payés ? Par qui ?" },
+      { "op": "say", "speaker": "Coupe-jarret", "text": "Ca, mon bon seigneur, on ne le dit pas." },
+      { "op": "system", "text": "2 Coupe-jarrets du port apparaissent !\nChoisis une action : Attaquer, Compétences, Objets, Fuir." },
+      { "op": "battle", "enemies": ["coupe_jarret_port", "coupe_jarret_port"], "intro": "Deux coupe-jarrets surgissent !", "canFlee": false, "noFleeMessage": "On ne fuit pas devant le viguier !", "retryMessage": "Les compagnons se relèvent. Reprenons !", "onVictory": [
+        { "op": "set", "flag": "flag_tutoriel_combat_termine" },
+        { "op": "say", "speaker": "Hugues", "text": "Des mercenaires de quai. Quelqu'un a de l'argent et peu de scrupules." }
+      ] }
+    ],
+    "ruelle_sortie_barre": [
+      { "op": "say", "text": "Des coupe-jarrets barrent encore la ruelle." }
+    ],
+    "cordon_ouvre": [
+      { "op": "say", "speaker": "Hugues", "text": "Laissez passer. Le viguier, c'est moi." },
+      { "op": "hideNpc", "id": "npc_garde_cordon_1" },
+      { "op": "hideNpc", "id": "npc_garde_cordon_2" },
+      { "op": "say", "speaker": "Guilhem", "text": "Ici, plus de plaisanteries." },
+      { "op": "system", "text": "Nouveau ! Le Carnet d'enquête consigne les indices.\nOuvre-le depuis le menu." },
+      { "op": "set", "flag": "flag_cordon_ouvert" }
+    ],
+    "lit": [
+      { "op": "if", "when": "party:averroes", "then": [
+        { "op": "if", "when": "!flag_etoffe_des_baux_obtenue", "then": [
+          { "op": "say", "speaker": "Averroès", "text": "Un lambeau aux armes des Baux, serré dans sa main. Presque trop évident... Et cette odeur, âcre, tenace." },
+          { "op": "say", "speaker": "Hugues", "text": "Trop évident, oui. Ou alors on nous a laissé exactement ce qu'il fallait voir." },
+          { "op": "clue", "id": "etoffe_des_baux" },
+          { "op": "give", "item": "etoffe_des_baux" },
+          { "op": "set", "flag": "flag_etoffe_des_baux_obtenue" },
+          { "op": "run", "script": "verifie_inspection" }
+        ], "else": [
+          { "op": "say", "text": "Un drap couvre le lit. Mieux vaut ne pas s'attarder." }
+        ] }
+      ], "else": [
+        { "op": "say", "text": "Un drap couvre le lit. Sans l'œil d'un médecin, Guilhem n'y voit rien d'utile." }
+      ] }
+    ],
+    "table": [
+      { "op": "if", "when": "!flag_fiole_obtenue", "then": [
+        { "op": "say", "speaker": "Averroès", "text": "De la jusquiame mêlée à de l'opium d'Orient. Un somnifère puissant et coûteux. Ils voulaient le vicomte vivant, et sans bruit." },
+        { "op": "clue", "id": "fiole_somnifere" },
+        { "op": "give", "item": "fiole_somnifere" },
+        { "op": "set", "flag": "flag_fiole_obtenue" },
+        { "op": "run", "script": "verifie_inspection" }
+      ], "else": [
+        { "op": "say", "text": "Une table renversée, des gobelets brisés." }
+      ] }
+    ],
+    "envoye": [
+      { "op": "if", "when": "!flag_envoye_parle", "then": [
+        { "op": "say", "speaker": "Envoyé des consuls", "text": "Si le vicomte reste introuvable, nous devrons bien assurer seuls le gouvernement de Marseille." },
+        { "op": "clue", "id": "ambition_consuls" },
+        { "op": "set", "flag": "flag_envoye_parle" },
+        { "op": "run", "script": "verifie_inspection" }
+      ], "else": [
+        { "op": "say", "speaker": "Envoyé des consuls", "text": "Les consuls attendent des nouvelles, messire." }
+      ] }
+    ],
+    "envoye_attente": [
+      { "op": "say", "speaker": "Envoyé des consuls", "text": "Le viguier n'a pas fini d'examiner les lieux, je crois." }
+    ],
+    "verifie_inspection": [
+      { "op": "if", "when": ["flag_etoffe_des_baux_obtenue", "flag_fiole_obtenue", "flag_envoye_parle", "!flag_maison_rdv_inspectee"], "then": [
+        { "op": "set", "flag": "flag_maison_rdv_inspectee" },
+        { "op": "say", "speaker": "Hugues", "text": "Venez. Sa famille doit l'apprendre de ma bouche." },
+        { "op": "system", "text": "Madeleine, tanneuse, est parmi les victimes." }
+      ] }
+    ],
+    "maison_sortie_barre": [
+      { "op": "say", "speaker": "Hugues", "text": "Pas encore. Examinons d'abord les lieux, et entendons l'envoyé des consuls." }
+    ],
+    "porte_verrouillee": [
+      { "op": "say", "text": "Cette porte est verrouillée." }
+    ],
+    "constance": [
+      { "op": "if", "when": "flag_serment_constance", "then": [
+        { "op": "say", "speaker": "Constance", "text": "Reviens me dire leurs noms. Je serai ici." }
+      ], "else": [
+        { "op": "run", "script": "annonce_constance" }
+      ] }
+    ],
+    "annonce_constance": [
+      { "op": "say", "speaker": "Hugues", "text": "Constance. Je viens moi-même. J'ai une triste nouvelle sur ta sœur." },
+      { "op": "say", "speaker": "Constance", "text": "Madeleine ? Non... Dis-moi que ce n'est pas vrai." },
+      { "op": "say", "speaker": "Hugues", "text": "Elle est morte cette nuit. Je suis désolé." },
+      { "op": "say", "speaker": "Constance", "text": "Qui a fait ça ? Je veux les noms. Retrouvez-les. Je ne vous demande rien d'autre." },
+      { "op": "choice", "prompt": "Que réponds-tu à Constance ?", "options": [
+        { "label": "Je te le promets." },
+        { "label": "Je ne peux rien promettre.", "again": true, "do": [
+          { "op": "say", "speaker": "Hugues", "text": "Guilhem..." }
+        ] }
+      ] },
+      { "op": "say", "speaker": "Guilhem", "text": "Je te le jure, Constance. Ceux qui ont fait ça rendront des comptes." },
+      { "op": "say", "speaker": "Constance", "text": "Alors reviens me dire leurs noms. Je serai ici." },
+      { "op": "clue", "id": "madeleine_tanneuse" },
+      { "op": "set", "flag": "flag_constance_prevenue" },
+      { "op": "set", "flag": "flag_serment_constance" },
+      { "op": "system", "text": "Quête : Retrouver les meurtriers de Madeleine." },
+      { "op": "fade", "to": "black" },
+      { "op": "night", "on": true },
+      { "op": "teleport", "map": "loc_hotel_viguier", "at": [10, 12], "facing": "up" },
+      { "op": "showNpc", "id": "hugues_de_fer" },
+      { "op": "showNpc", "id": "averroes" },
+      { "op": "fade", "to": "clear" },
+      { "op": "run", "script": "nuit_viguier" }
+    ],
+    "nuit_viguier": [
+      { "op": "say", "speaker": "Docker", "text": "J'ai vu trois hommes en capes sombres qui portaient un corps vers la Ville Basse ! Et des écorcheurs rôdent près des remparts..." },
+      { "op": "clue", "id": "piste_ville_basse" },
+      { "op": "say", "speaker": "Hugues", "text": "Peu de gens savaient où le vicomte passait ses nuits. Et la porte dérobée n'a pas été forcée. Réfléchissez à cela." },
+      { "op": "say", "speaker": "Averroès", "text": "Quelqu'un connaissait la maison. Gardons-le en mémoire." },
+      { "op": "clue", "id": "raid_bien_renseigne" },
+      { "op": "gold", "amount": 100, "text": "Guilhem reçoit la Bourse du Viguier (100 deniers) !" },
+      { "op": "set", "flag": "flag_bourse_recue" },
+      { "op": "say", "speaker": "Hugues", "text": "Guilhem, prends cette bourse et équipe-toi. Va dans les tavernes de la Ville Basse et demande après un duo de saltimbanques romains... Ils savent tout ce qui se murmure dans les bas-fonds." },
+      { "op": "give", "item": "cle_du_viguier" },
+      { "op": "openChest", "map": "loc_hotel_viguier", "at": [1, 12] },
+      { "op": "say", "speaker": "Hugues", "text": "Cette clé ouvre mon cabinet. Sers-toi, il y a de quoi te soigner." },
+      { "op": "set", "flag": "flag_ville_basse_ouverte" },
+      { "op": "say", "speaker": "Guilhem", "text": "Pour Madeleine. Pour Constance. Pour Marseille." },
+      { "op": "card", "text": "Chapitre 1 : L'Ombre sur le Port\nTermine" },
+      { "op": "save", "id": "sv_ch1_serment", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Un point sûr se trouve ici, à l'hôtel du viguier." },
+      { "op": "set", "flag": "flag_ch1_termine" },
+      { "op": "system", "text": "La Ville Basse est désormais accessible." }
+    ],
+    "coffre_viguier": [
+      { "op": "say", "text": "Les affaires du viguier. Guilhem n'y touche pas." }
+    ],
+    "coffre_cabinet": [
+      { "op": "if", "when": "!flag_cabinet_vide", "then": [
+        { "op": "give", "item": "potion_d_herbes", "qty": 2 },
+        { "op": "openChest", "map": "loc_hotel_viguier", "at": [17, 10] },
+        { "op": "set", "flag": "flag_cabinet_vide" },
+        { "op": "say", "text": "Un registre repose parmi les flacons. Guilhem le referme sans le lire." }
+      ], "else": [
+        { "op": "say", "text": "Le coffre est vide." }
+      ] }
+    ],
+    "bureau_sauvegarde": [
+      { "op": "save", "id": "sv_ch1_serment", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Un point sûr se trouve ici, à l'hôtel du viguier." }
+    ]
+  },
+  "maps": {
+    "loc_quais_vieux_port": {
+      "npcs": {
+        "npc_garde_port": { "talk": [{ "run": "garde_port" }] }
+      },
+      "guards": [{ "at": [19, 13], "when": "flag_garde_port_parle", "blocked": "garde_port_barre" }]
+    },
+    "loc_hotel_viguier": {
+      "onEnter": [{ "id": "rencontre_viguier", "once": true, "when": "!flag_hugues_recrute", "run": "rencontre_viguier" }],
+      "npcs": {
+        "hugues_de_fer": { "visible": "!flag_hugues_recrute", "talk": [{ "when": "flag_hugues_recrute", "run": [{ "op": "say", "speaker": "Hugues", "text": "Retrouve le vicomte, Guilhem. Marseille retient son souffle." }] }] },
+        "averroes": { "visible": "!flag_averroes_recrute", "talk": [{ "when": "flag_averroes_recrute", "run": [{ "op": "say", "speaker": "Averroès", "text": "Chaque indice compte, Guilhem." }] }] }
+      },
+      "addNpcs": [
+        { "id": "npc_docker", "at": [9, 10], "sprite": "npc_docker", "facing": "up", "visible": "flag_serment_constance", "dialogue": "Je n'ai rien d'autre à dire, messire." }
+      ],
+      "cells": [
+        { "at": [1, 12], "when": "!flag_ch1_termine", "run": "coffre_viguier" },
+        { "at": [18, 6], "when": "!flag_ch1_termine", "run": "coffre_viguier" },
+        { "at": [17, 10], "run": "coffre_cabinet" },
+        { "at": [7, 2], "when": "flag_ch1_termine", "run": "bureau_sauvegarde" }
+      ],
+      "guards": [{ "at": [4, 14], "when": "flag_hugues_recrute", "blocked": "hotel_sortie_ruelle_barre" }]
+    },
+    "loc_ruelle_embuscade": {
+      "triggers": [{ "id": "embuscade", "at": [8, 3, 8, 5], "once": true, "when": "!flag_tutoriel_combat_termine", "run": "embuscade" }],
+      "guards": [{ "at": [15, 4], "when": "flag_tutoriel_combat_termine", "blocked": "ruelle_sortie_barre" }]
+    },
+    "loc_maison_rdv_vicomte": {
+      "onEnter": [{ "id": "cordon_ouvre", "once": true, "run": "cordon_ouvre" }],
+      "npcs": {
+        "npc_envoye_consuls": { "talk": [
+          { "when": ["flag_etoffe_des_baux_obtenue", "flag_fiole_obtenue"], "run": "envoye" },
+          { "run": "envoye_attente" }
+        ] }
+      },
+      "cells": [
+        { "at": [13, 2], "run": "lit" },
+        { "at": [13, 3], "run": "lit" },
+        { "at": [9, 2], "run": "table" }
+      ],
+      "guards": [{ "at": [8, 11], "when": "flag_maison_rdv_inspectee", "blocked": "maison_sortie_barre" }]
+    },
+    "loc_rue_tanneurs": {
+      "npcs": {
+        "npc_constance": { "talk": [{ "run": "constance" }] }
+      }
+    }
+  }
+}

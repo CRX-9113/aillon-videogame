@@ -119,7 +119,7 @@ describe('emplacements', () => {
 
 describe('migration de la sauvegarde v0', () => {
   const legacy = () => {
-    const { playTicks: _ignored, ...rest } = playedState();
+    const { playTicks: _ignored, flags: _flags, clues: _clues, companions: _companions, ...rest } = playedState();
     return JSON.stringify({ ...rest, version: 1, openedChests: [...rest.openedChests], openedDoors: [...rest.openedDoors] });
   };
   it('copie l’ancienne partie dans l’emplacement 1 quand tout est vide', () => {

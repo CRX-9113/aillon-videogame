@@ -1,0 +1,166 @@
+import type { Direction } from '../core/input';
+
+/**
+ * Format des scripts de chapitre (JSON dans `src/content/<chapitre>.json`).
+ * Tout est donnée : le moteur (`runner.ts`, `book.ts`) n'a aucune connaissance d'un chapitre en particulier.
+ */
+
+/**
+ * Condition : `flag_x`, `!flag_x`, `item:<objet>`, `clue:<indice>`, `party:<personnage>` (préfixe `!` = négation).
+ * Un tableau est un ET ; `{ "or": [...] }` un OU ; `{ "not": c }` une négation.
+ */
+export type Condition = string | readonly Condition[] | { or: readonly Condition[] } | { not: Condition };
+
+
+/** Un script : suite de commandes, ou id d'un script nommé du livre. */
+export type ScriptRef = string | readonly Command[];
+
+export interface ChoiceOption {
+  label: string;
+  /** Commandes jouées si ce choix est retenu. */
+  do?: readonly Command[];
+  /** Après `do`, la question est reposée (ex. « NON » qui renvoie vers « OUI »). */
+  again?: boolean;
+}
+
+export type Command =
+  /** Boîte de dialogue : `speaker` s'affiche dans une étiquette ; un `\n` dans `text` = nouvelle page. */
+  | { op: 'say'; speaker?: string; text: string }
+  /** Message système (sans locuteur). */
+  | { op: 'system'; text: string }
+  /** Écran noir et texte défilant (cinématique). */
+  | { op: 'card'; text: string }
+  | { op: 'choice'; prompt: string; options: readonly ChoiceOption[] }
+  | { op: 'set'; flag: string }
+  | { op: 'clear'; flag: string }
+  | { op: 'if'; when: Condition; then?: readonly Command[]; else?: readonly Command[] }
+  /** Joue un script nommé. */
+  | { op: 'run'; script: string }
+  | { op: 'end' }
+  /** Recrute un compagnon (niveau moyen de l'équipe − 1, minimum 1). */
+  | { op: 'join'; id: string }
+  | { op: 'leave'; id: string }
+  /** Ajoute un indice au Carnet (une seule fois) : message, EXP d'enquête, drapeau `clue_…` implicite via `clue:`. */
+  | { op: 'clue'; id: string }
+  | { op: 'give'; item: string; qty?: number; silent?: boolean }
+  | { op: 'take'; item: string; qty?: number }
+  | { op: 'gold'; amount: number; text?: string }
+  | { op: 'exp'; amount: number }
+  | { op: 'heal' }
+  /** Combat scripté ; `drops` : butin d'objets des ennemis (faux par défaut). */
+  | {
+      op: 'battle';
+      enemies: readonly string[];
+      intro: string;
+      canFlee?: boolean;
+      noFleeMessage?: string;
+      drops?: boolean;
+      onVictory?: readonly Command[];
+      /** Défaite : `retry` (défaut) recommence le combat, équipe remise comme avant ; `continue` poursuit le script. */
+      onDefeat?: 'retry' | 'continue';
+      retryMessage?: string;
+      onFlee?: readonly Command[];
+    }
+  | { op: 'fade'; to: 'black' | 'clear'; ticks?: number }
+  | { op: 'wait'; ticks: number }
+  /** Change de carte (à jouer sous un fondu au noir). */
+  | { op: 'teleport'; map: string; at: readonly [number, number]; facing?: Direction }
+  /** Point de sauvegarde : pose `sv_…`, propose un emplacement. */
+  | { op: 'save'; id: string; prompt: string; declined?: string }
+  | { op: 'sfx'; event: 'itemGet' | 'saveOk' | 'error' | 'menuConfirm' | 'bump' | 'stairs' }
+  | { op: 'night'; on: boolean }
+  | { op: 'showNpc'; id: string; at?: readonly [number, number]; facing?: Direction }
+  | { op: 'hideNpc'; id: string }
+  | { op: 'moveNpc'; id: string; to: readonly [number, number]; facing?: Direction }
+  | { op: 'faceNpc'; id: string; facing: Direction }
+  /** Marque un coffre comme ouvert sans rien donner. */
+  | { op: 'openChest'; map: string; at: readonly [number, number] };
+
+export type CommandOp = Command['op'];
+
+export interface ClueDef {
+  title: string;
+  /** Texte du Carnet (paraphrase, courte). */
+  text: string;
+  /** EXP d'enquête ; 8 par défaut. */
+  exp?: number;
+}
+
+export interface TalkRule {
+  when?: Condition;
+  run: ScriptRef;
+}
+
+export interface NpcRule {
+  /** Présence sur la carte (toujours présent par défaut). */
+  visible?: Condition;
+  /** Premier `when` vrai : ce script remplace le dialogue statique du JSON de la carte. */
+  talk?: readonly TalkRule[];
+}
+
+/** PNJ ajouté par le livre (absent du JSON de la carte). */
+export interface AddedNpc extends NpcRule {
+  id: string;
+  at: readonly [number, number];
+  sprite: string;
+  facing?: Direction;
+  /** Texte si aucune règle `talk` ne s'applique. */
+  dialogue?: string;
+}
+
+export interface EnterHook {
+  id?: string;
+  when?: Condition;
+  /** Ne joue qu'une fois (drapeau `done_<id>`) ; `id` requis. */
+  once?: boolean;
+  run: ScriptRef;
+}
+
+export interface Trigger {
+  id: string;
+  /** Une case `[x, y]`, ou un rectangle `[x0, y0, x1, y1]`. */
+  at: readonly number[];
+  when?: Condition;
+  once?: boolean;
+  run: ScriptRef;
+}
+
+/** Remplace l'interaction par défaut (texte, coffre, porte) de la case visée. */
+export interface CellRule {
+  at: readonly [number, number];
+  when?: Condition;
+  run: ScriptRef;
+}
+
+/** Tant que `when` est faux, la case est infranchissable ; la poussée contre elle joue `blocked`. */
+export interface Guard {
+  at: readonly [number, number];
+  when: Condition;
+  blocked: ScriptRef;
+}
+
+export interface MapScripts {
+  onEnter?: readonly EnterHook[];
+  triggers?: readonly Trigger[];
+  npcs?: Readonly<Record<string, NpcRule>>;
+  addNpcs?: readonly AddedNpc[];
+  cells?: readonly CellRule[];
+  guards?: readonly Guard[];
+}
+
+export interface StartState {
+  map: string;
+  gold?: number;
+  items?: readonly { id: string; qty: number }[];
+  /** Script joué au premier affichage (cinématique d'ouverture). */
+  script?: ScriptRef;
+}
+
+export interface ChapterBook {
+  chapter: string;
+  title: string;
+  start: StartState;
+  clues: Readonly<Record<string, ClueDef>>;
+  scripts: Readonly<Record<string, readonly Command[]>>;
+  maps: Readonly<Record<string, MapScripts>>;
+}

@@ -8,13 +8,31 @@ export interface NpcRuntime extends NpcDef {
 
 /** Carte + état dynamique (coffres/portes ouverts, orientation des PNJ) ; la source de vérité des collisions. */
 export class World {
+  /** PNJ visibles (ceux de la carte, plus ceux ajoutés par le livre de chapitre). */
   readonly npcs: NpcRuntime[];
+  /** Cases infranchissables en plus de la carte (gardes de scénario). */
+  blocker: ((x: number, y: number) => boolean) | undefined;
+  private readonly known = new Map<string, NpcRuntime>();
 
   constructor(
     readonly level: Level,
     private readonly state: GameState,
   ) {
-    this.npcs = level.npcs.map((n) => ({ ...n }));
+    for (const n of level.npcs) this.known.set(n.id, { ...n });
+    this.npcs = [...this.known.values()];
+  }
+
+  addNpc(def: NpcDef): void {
+    this.known.set(def.id, { ...def });
+  }
+
+  /** Recalcule les PNJ visibles ; un PNJ masqué puis réaffiché garde sa position et son orientation. */
+  syncNpcs(isVisible: (id: string) => boolean): void {
+    this.npcs.splice(0, this.npcs.length, ...[...this.known.values()].filter((n) => isVisible(n.id)));
+  }
+
+  npcById(id: string): NpcRuntime | undefined {
+    return this.known.get(id);
   }
 
   cell(x: number, y: number): Cell | undefined {
@@ -50,7 +68,7 @@ export class World {
 
   /** Bord de carte, tuile solide, coffre fermé, porte fermée ou PNJ. */
   isBlocked(x: number, y: number): boolean {
-    return !inLevel(this.level, x, y) || this.isSolid(x, y) || this.npcAt(x, y) !== undefined;
+    return !inLevel(this.level, x, y) || this.isSolid(x, y) || this.npcAt(x, y) !== undefined || this.blocker?.(x, y) === true;
   }
 
   exitAt(x: number, y: number): ExitDef | undefined {

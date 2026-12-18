@@ -3,6 +3,7 @@ import { SCREEN_H, SCREEN_W } from '../core/constants';
 import { Battle, applyRewards, sfxForBattleEvent, type BattleAction, type BattleEvent, type BattleOutcome, type Combatant, type Rewards } from '../core/battle';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
+import { applyPartyRewards } from '../core/progression';
 import { addItem, type GameState } from '../state/game-state';
 import { Dialogue } from '../ui/dialogue';
 import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
@@ -44,6 +45,13 @@ type Mode =
   | { kind: 'target'; menu: Menu<string>; build: (uid: string) => BattleAction }
   | { kind: 'done' };
 
+export interface BattleOptions {
+  /** Combat de chapitre : EXP à toute l'équipe (compagnons compris) et PV/PM de tous reportés sur la partie. */
+  partyRewards?: boolean;
+  /** Message affiché si le joueur tente de fuir un combat où c'est impossible. */
+  noFleeMessage?: string;
+}
+
 export interface BattleResult {
   outcome: BattleOutcome;
   rewards?: Rewards;
@@ -69,6 +77,7 @@ export class BattleScene implements Scene {
     private readonly state: GameState,
     private readonly onEnd: (result: BattleResult) => void,
     intro = 'Des ennemis surgissent !',
+    private readonly options: BattleOptions = {},
   ) {
     for (const c of battle.all) this.shown.set(c.uid, { hp: c.hp, mp: c.mp });
     this.mode = { kind: 'messages', queue: [{ text: intro }], dialogue: undefined, waited: 0 };
@@ -155,13 +164,18 @@ export class BattleScene implements Scene {
     this.syncHero();
     const { hero } = this.state;
     hero.hp = Math.max(1, hero.hp);
-    const levels = applyRewards(hero, rewards);
     const messages: QueuedMessage[] = [{ text: `${rewards.exp} points d'expérience.` }, { text: `${rewards.deniers} deniers.` }];
     for (const drop of rewards.drops) {
       addItem(this.state, drop);
       messages.push({ text: `Vous trouvez : ${getItem(drop).name}.` });
     }
-    if (levels > 0) messages.push({ text: `${hero.name} passe au niveau ${hero.level} !` });
+    if (this.options.partyRewards) {
+      for (const c of this.state.companions) c.hp = Math.max(1, c.hp);
+      for (const text of applyPartyRewards(this.state, { ...rewards, drops: [] })) messages.push({ text });
+    } else {
+      const levels = applyRewards(hero, rewards);
+      if (levels > 0) messages.push({ text: `${hero.name} passe au niveau ${hero.level} !` });
+    }
     return messages;
   }
 
@@ -211,6 +225,13 @@ export class BattleScene implements Scene {
     if (!hero) return;
     this.state.hero.hp = Math.min(hero.hp, this.state.hero.maxHp);
     this.state.hero.mp = Math.min(hero.mp, this.state.hero.maxMp);
+    if (!this.options.partyRewards) return;
+    this.state.companions.forEach((c, i) => {
+      const member = this.battle.party[i + 1];
+      if (!member) return;
+      c.hp = Math.min(member.hp, c.maxHp);
+      c.mp = Math.min(member.mp, c.maxMp);
+    });
   }
 
   // --- saisie des ordres -----------------------------------------------------------------------
@@ -241,7 +262,7 @@ export class BattleScene implements Scene {
     const choice = menu.selected;
     if (!choice) return;
     if (!choice.enabled) {
-      this.reject(choice.id === 'flee' ? 'Impossible de fuir ce combat !' : choice.id === 'skills' ? 'Aucune compétence.' : "Rien dans l'inventaire utilisable ici.");
+      this.reject(choice.id === 'flee' ? (this.options.noFleeMessage ?? 'Impossible de fuir ce combat !') : choice.id === 'skills' ? 'Aucune compétence.' : "Rien dans l'inventaire utilisable ici.");
       return;
     }
     this.ctx.audio.emit({ kind: 'menuConfirm' });

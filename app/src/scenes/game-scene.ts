@@ -1,8 +1,11 @@
 import { SCREEN_H, SCREEN_W } from '../core/constants';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
-import { AMBUSH_INTRO, createAmbush } from '../battle-data';
-import { getItem, getLevel } from '../content';
+import { AMBUSH_INTRO, characterInfo, createAmbush, createScriptedBattle } from '../battle-data';
+import { getBook, getItem, getLevel } from '../content';
+import { Book } from '../engine/book';
+import { ScriptRunner, type Effect } from '../engine/runner';
+import type { Command, ScriptRef } from '../engine/types';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
 import { progressSignature } from '../state/slots';
@@ -17,7 +20,8 @@ import { tileName } from '../world/tilesets';
 import { countItem } from '../state/game-state';
 import { contextLabel, interact, resolveContext } from '../world/interactions';
 import type { ExitDef } from '../world/level';
-import { advanceStep, createWalker, pixelPosition, tryStartMove, type Walker } from '../world/movement';
+import { OPPOSITE, advanceStep, createWalker, front, pixelPosition, tryStartMove, type Walker } from '../world/movement';
+import { ScriptPlayer, type ScriptHost } from './script-player';
 import { World } from '../world/world';
 import type { GameContext } from './context';
 import { BattleScene, type BattleResult } from './battle-scene';
@@ -33,6 +37,8 @@ type Mode =
   | { kind: 'explore' }
   | { kind: 'menu'; menu: PauseMenu }
   | { kind: 'dialogue'; dialogue: Dialogue }
+  | { kind: 'script'; player: ScriptPlayer }
+  | { kind: 'save'; menu: PauseMenu; player: ScriptPlayer; done: (saved: boolean) => void }
   | { kind: 'fade'; phase: 'out' | 'in'; t: number; exit: ExitDef };
 
 /** Exploration d'une carte : déplacement, action contextuelle (A), menu (Échap/M/X), dialogues, escaliers. */
@@ -45,6 +51,10 @@ export class GameScene implements Scene {
   /** Signature de la progression à la dernière sauvegarde ou au dernier chargement. */
   private savedSignature: string;
   private ambushDone = false;
+  /** Livre du chapitre en cours (absent en sandbox). */
+  private readonly book: Book | undefined;
+  /** Vrai tant que les scripts d'arrivée sur la carte n'ont pas été joués. */
+  private pendingEnter = true;
 
   /** `companions` : compagnons présents à l'embuscade de démonstration (Guilhem seul par défaut). */
   constructor(
@@ -52,7 +62,8 @@ export class GameScene implements Scene {
     private readonly state: GameState,
     private readonly companions: readonly string[] = [],
   ) {
-    this.world = new World(getLevel(state.mapId), state);
+    this.book = state.chapter ? new Book(getBook(state.chapter), state) : undefined;
+    this.world = this.loadMap(state.mapId);
     this.walker = createWalker(state.x, state.y, state.facing);
     this.savedSignature = progressSignature(state);
   }
@@ -75,6 +86,13 @@ export class GameScene implements Scene {
         else if (outcome?.kind === 'quit') this.ctx.openTitle();
         break;
       }
+      case 'script':
+        this.mode.player.update(input);
+        if (this.mode.player.finished) this.endScript();
+        break;
+      case 'save':
+        this.updateSave(this.mode, input);
+        break;
       case 'dialogue':
         for (let i = this.mode.dialogue.update(); i > 0; i--) this.ctx.audio.emit({ kind: 'textBlip' });
         if (input.pressed('confirm')) {
@@ -97,6 +115,7 @@ export class GameScene implements Scene {
     if (this.walker.moving && advanceStep(this.walker)) this.onStepFinished();
     this.syncState();
     if (this.mode.kind !== 'explore' || this.walker.moving) return;
+    if (this.pendingEnter && this.playEnterScripts()) return;
 
     // Les appuis pendant un pas sont gardés en mémoire et traités à l'arrêt, à la case.
     if (this.menuBuffered) {
@@ -107,6 +126,7 @@ export class GameScene implements Scene {
     }
     if (this.confirmBuffered) {
       this.confirmBuffered = false;
+      if (this.playScriptedInteraction()) return;
       const context = resolveContext(this.world, this.state);
       const hasKey = context.kind === 'door' && countItem(this.state, context.keyId) > 0;
       const message = interact(this.world, this.state, getItem);
@@ -119,9 +139,12 @@ export class GameScene implements Scene {
     }
     const dir = input.heldDirection();
     if (dir) {
+      const ahead = front(this.walker.x, this.walker.y, dir);
+      const guard = this.book?.guardAt(this.state.mapId, ahead.x, ahead.y);
       const result = tryStartMove(this.walker, dir, (x, y) => this.world.isBlocked(x, y));
       if (result === 'blocked' || result === 'turned') this.ctx.audio.emit({ kind: 'bump' });
       this.syncState();
+      if (result === 'blocked' && guard) this.startScript(guard.blocked);
     }
   }
 
@@ -134,6 +157,12 @@ export class GameScene implements Scene {
     if (exit) {
       this.ctx.audio.emit({ kind: 'stairs' });
       this.mode = { kind: 'fade', phase: 'out', t: 0, exit };
+      return;
+    }
+    const trigger = this.book?.triggerAt(this.state.mapId, this.walker.x, this.walker.y);
+    if (trigger) {
+      this.book?.claim(trigger.id, trigger.once);
+      this.startScript(trigger.run);
       return;
     }
     if (this.shouldAmbush()) {
@@ -186,6 +215,134 @@ export class GameScene implements Scene {
     this.mode = { kind: 'dialogue', dialogue: new Dialogue(text, DIALOGUE_OPTIONS) };
   }
 
+  // --- scripts de chapitre -----------------------------------------------------------------
+
+  /** Charge la carte, y ajoute les PNJ du livre, applique leur visibilité et les gardes. */
+  private loadMap(mapId: string): World {
+    const world = new World(getLevel(mapId), this.state);
+    const { book } = this;
+    if (book) {
+      for (const n of book.addedNpcs(mapId)) {
+        world.addNpc({ id: n.id, x: n.at[0], y: n.at[1], sprite: n.sprite, facing: n.facing ?? 'down', dialogue: n.dialogue ?? '...' });
+      }
+      world.syncNpcs((id) => book.npcVisible(mapId, id));
+      world.blocker = (x, y) => book.guardAt(this.state.mapId, x, y) !== undefined;
+    }
+    return world;
+  }
+
+  private refreshNpcs(): void {
+    this.world.syncNpcs((id) => this.book?.npcVisible(this.state.mapId, id) ?? true);
+  }
+
+  private scriptDeps() {
+    return {
+      itemName: (id: string) => getItem(id).name,
+      characterName: (id: string) => characterInfo(id).name,
+      companionBase: (id: string) => characterInfo(id).base,
+    };
+  }
+
+  /** Joue un script du livre ; la scène revient à l'exploration quand il se termine. */
+  startScript(ref: ScriptRef): void {
+    if (!this.book) return;
+    this.syncState();
+    const runner = new ScriptRunner(this.state, this.book.data, this.scriptDeps(), ref);
+    const player: ScriptPlayer = new ScriptPlayer(runner, this.scriptHost(() => player), this.ctx.audio);
+    this.mode = { kind: 'script', player };
+  }
+
+  private endScript(): void {
+    this.mode = { kind: 'explore' };
+    this.refreshNpcs();
+    this.confirmBuffered = this.menuBuffered = false;
+  }
+
+  /** Scripts d'arrivée (ouverture du chapitre, puis hooks de la carte) joués d'une traite. Renvoie vrai si un script démarre. */
+  private playEnterScripts(): boolean {
+    this.pendingEnter = false;
+    const { book } = this;
+    if (!book) return false;
+    const cmds: Command[] = [];
+    const add = (ref: ScriptRef) => (typeof ref === 'string' ? cmds.push({ op: 'run', script: ref }) : cmds.push(...ref));
+    const { start } = book.data;
+    if (start.script !== undefined && !this.state.flags.has('done_start')) {
+      this.state.flags.add('done_start');
+      add(start.script);
+    }
+    for (const hook of book.enterHooks(this.state.mapId)) {
+      book.claim(hook.id, hook.once);
+      add(hook.run);
+    }
+    if (cmds.length === 0) return false;
+    this.startScript(cmds);
+    return true;
+  }
+
+  private hasScriptedCell(): boolean {
+    const t = front(this.state.x, this.state.y, this.state.facing);
+    return this.book?.cell(this.state.mapId, t.x, t.y) !== undefined;
+  }
+
+  /** Dialogue de PNJ ou fouille de case définis par le livre : ils remplacent l'interaction par défaut. */
+  private playScriptedInteraction(): boolean {
+    const { book } = this;
+    if (!book) return false;
+    const t = front(this.state.x, this.state.y, this.state.facing);
+    const npc = this.world.npcAt(t.x, t.y);
+    if (npc) {
+      const talk = book.talk(this.state.mapId, npc.id);
+      if (talk === undefined) return false;
+      npc.facing = OPPOSITE[this.state.facing];
+      this.startScript(talk);
+      return true;
+    }
+    const cell = book.cell(this.state.mapId, t.x, t.y);
+    if (!cell) return false;
+    this.startScript(cell.run);
+    return true;
+  }
+
+  private scriptHost(player: () => ScriptPlayer): ScriptHost {
+    return {
+      teleport: (e) => {
+        Object.assign(this.state, { mapId: e.map, x: e.x, y: e.y, facing: e.facing ?? this.state.facing });
+        this.world = this.loadMap(e.map);
+        this.walker = createWalker(e.x, e.y, this.state.facing);
+        this.pendingEnter = true;
+      },
+      npc: (e) => this.applyNpcEffect(e),
+      battle: (e, done) => this.startScriptedBattle(e, done),
+      save: (_e, done) => {
+        this.mode = { kind: 'save', menu: new PauseMenu(this.pauseDeps(), 'save'), player: player(), done };
+      },
+    };
+  }
+
+  private applyNpcEffect(e: Extract<Effect, { kind: 'npc' }>): void {
+    this.refreshNpcs();
+    const npc = this.world.npcById(e.id);
+    if (!npc) return;
+    if (e.at) [npc.x, npc.y] = e.at;
+    if (e.facing) npc.facing = e.facing;
+  }
+
+  private startScriptedBattle(e: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee') => void): void {
+    this.syncState();
+    const battle = createScriptedBattle(this.state, e.enemies, { canFlee: e.canFlee, drops: e.drops });
+    const options = { partyRewards: true, ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
+    const onEnd = (r: BattleResult) => done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : 'flee');
+    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, e.intro, options));
+  }
+
+  private updateSave(mode: Extract<Mode, { kind: 'save' }>, input: Input): void {
+    const outcome = mode.menu.update(input);
+    if (!outcome) return;
+    if (outcome.kind !== 'close' && outcome.kind !== 'say') return;
+    this.mode = { kind: 'script', player: mode.player };
+    mode.done(outcome.kind === 'say');
+  }
+
   // --- changement de carte -----------------------------------------------------------------
 
   private updateFade(mode: { phase: 'out' | 'in'; t: number; exit: ExitDef }): void {
@@ -194,8 +351,9 @@ export class GameScene implements Scene {
     if (mode.phase === 'out') {
       const { exit } = mode;
       Object.assign(this.state, { mapId: exit.to, x: exit.arriveX, y: exit.arriveY, facing: exit.facing });
-      this.world = new World(getLevel(exit.to), this.state);
+      this.world = this.loadMap(exit.to);
       this.walker = createWalker(exit.arriveX, exit.arriveY, exit.facing);
+      this.pendingEnter = true;
       mode.phase = 'in';
       mode.t = 0;
     } else {
@@ -207,8 +365,18 @@ export class GameScene implements Scene {
 
   render(c: CanvasRenderingContext2D): void {
     drawWorld(c, this.ctx.assets, this.world, this.walker);
+    if (this.state.flags.has('env_night')) {
+      c.fillStyle = 'rgba(8,10,48,0.5)';
+      c.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    }
     const mode = this.mode;
     switch (mode.kind) {
+      case 'script':
+        mode.player.render(c);
+        break;
+      case 'save':
+        mode.menu.render(c);
+        break;
       case 'menu':
         mode.menu.render(c);
         break;
@@ -230,7 +398,7 @@ export class GameScene implements Scene {
   /** Indice discret (« ▶ Parler »…) au-dessus du héros arrêté devant quelque chose d'actionnable. */
   private drawContextHint(c: CanvasRenderingContext2D): void {
     if (this.walker.moving) return;
-    const label = contextLabel(resolveContext(this.world, this.state));
+    const label = this.hasScriptedCell() ? 'Fouiller' : contextLabel(resolveContext(this.world, this.state));
     if (label === undefined) return;
     const { px, py } = pixelPosition(this.walker);
     const { cx, cy } = cameraOffset(px, py, this.world.level.width, this.world.level.height);
