@@ -9,6 +9,16 @@ export function spriteFrame(facing: Direction, walkFrame: 0 | 1): number {
   return DIRECTION_ROW[facing] * 2 + walkFrame;
 }
 
+/**
+ * Frame réellement présente dans la planche. Beaucoup de PNJ n'ont que 2 frames (face) : une direction
+ * sans frame (haut, gauche, droite) retombe sur la frame de face de même phase au lieu d'un rectangle vide.
+ */
+export function usableFrame(frame: number, sheetWidth: number): number {
+  const count = Math.max(1, Math.floor(sheetWidth / TILE));
+  if (frame < count) return frame;
+  return frame % 2 < count ? frame % 2 : 0;
+}
+
 export function drawSprite(
   ctx: CanvasRenderingContext2D,
   sheet: HTMLImageElement,
@@ -17,7 +27,7 @@ export function drawSprite(
   y: number,
   scale = 1,
 ): void {
-  ctx.drawImage(sheet, frame * TILE, 0, TILE, TILE, x, y, TILE * scale, TILE * scale);
+  ctx.drawImage(sheet, usableFrame(frame, sheet.width) * TILE, 0, TILE, TILE, x, y, TILE * scale, TILE * scale);
 }
 
 export function drawTile(ctx: CanvasRenderingContext2D, sheet: HTMLImageElement, index: number, x: number, y: number): void {

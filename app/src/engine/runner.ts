@@ -22,7 +22,7 @@ export type Effect =
   | { kind: 'say'; speaker?: string; text: string }
   | { kind: 'card'; text: string }
   | { kind: 'choice'; prompt: string; options: string[] }
-  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; defMult?: number; phase?: { below?: number; turns?: number }; music?: string }
+  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; defMult?: number; phase?: { below?: number; turns?: number }; music?: string; background?: string }
   | { kind: 'music'; track: string | undefined }
   | { kind: 'jingle'; track: string }
   | { kind: 'minigame'; game: 'rhythm' | 'archery' | 'dosage' }
@@ -192,6 +192,7 @@ export class ScriptRunner {
       ...(cmd.defMult !== undefined ? { defMult: cmd.defMult } : {}),
       ...(cmd.phase ? { phase: cmd.phase } : {}),
       ...(cmd.music ? { music: cmd.music } : {}),
+      ...(cmd.background ? { background: cmd.background } : {}),
     });
   }
 

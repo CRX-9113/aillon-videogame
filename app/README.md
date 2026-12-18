@@ -84,7 +84,7 @@ Module pur `src/core/battle/` (testé dans `tests/battle.test.ts`), scène `src/
 - **Données** : stats de `data/enemies` et `data/characters` lues champ par champ ; un `null` retombe sur `core/battle/defaults.ts` (Guilhem 30 PV/12 ATK/4 DEF/8 AGI, Hugues, Averroès, ennemis par palier). Les PV/PM de Guilhem viennent de la partie en cours (`state.hero`).
 - **Sons** : uniquement les événements existants (`audio/events.ts`), table `core/battle/sfx.ts` : coup `bump`, soin `potionUse`, courage `menuConfirm`, statut/échec `error`, fuite `stairs`, victoire `itemGet`, menus `menu*`, texte `text_blip`. Aucun son de combat dédié n'existe : à commander.
 - **Démo** : dans l'abbaye (`sandbox_abbaye`), marcher sur la case (11, 10) de la nef déclenche l'embuscade de ch1 (2 coupe-jarrets contre Guilhem seul), une fois par visite de la scène. Raccourci : `?autostart=abbaye&battle` (combat direct), `&party=hugues_de_fer,averroes` ajoute des compagnons. Le combat n'est pas sauvegardé : récompenses et PV passent dans la partie, la case n'est pas mémorisée.
-- **Dessin** : fenêtre d'équipe (PV/PM/statut), ennemis en silhouettes de brigands (aucun sprite d'ennemi n'existe), commandes à gauche, listes (compétences, objets, cibles) à droite, messages qui défilent seuls (A accélère).
+- **Dessin** : fenêtre d'équipe (PV/PM/statut), fond d'image (`assets/backgrounds/`, selon la carte ou le champ `background` de `battle`), ennemis en sprites `assets/sprites/<id>_battle[_v2].png` (silhouette de brigand si absent), commandes à gauche, listes (compétences, objets, cibles) à droite, messages qui défilent seuls (A accélère).
 
 ## Format de carte (`data/levels/`, schéma inchangé)
 

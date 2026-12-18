@@ -64,6 +64,8 @@ export type Command =
       onDefeat?: 'checkpoint' | 'retry' | 'continue';
       /** Thème du combat (id de piste) ; sinon boss/carte/chapitre, voir `audio/music-plan.ts`. */
       music?: string;
+      /** Fond du combat (`quais`, `ruelle`, `interieur`, `abbaye`, `route`, `chateau`, `tanneries`, `caves`) ; sinon déduit de la carte courante. */
+      background?: string;
       retryMessage?: string;
       onFlee?: readonly Command[];
       /** Boss en phases : PV de départ du premier ennemi (fraction ; ignorés si une phase précédente a laissé ses PV, qui se reportent), rage (× Attaque), fin de phase (PV sous `below`, ou après `turns` tours). */

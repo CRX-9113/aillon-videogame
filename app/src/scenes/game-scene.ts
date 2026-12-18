@@ -6,6 +6,7 @@ import { LEVELS, getBook, getItem, getLevel } from '../content';
 import { Book } from '../engine/book';
 import { ScriptRunner, type Effect } from '../engine/runner';
 import type { Command, ScriptRef } from '../engine/types';
+import { backgroundFor } from '../render/battle-backdrop';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
 import { restoreCheckpoint, takeCheckpoint, type Checkpoint } from '../state/checkpoint';
@@ -237,6 +238,7 @@ export class GameScene implements Scene {
           this.afterBattle(result);
         },
         AMBUSH_INTRO,
+        { background: backgroundFor(this.state.mapId) },
       ),
     );
   }
@@ -257,7 +259,7 @@ export class GameScene implements Scene {
       }
       this.say("L'équipe reprend connaissance au bord de la route, sonnée mais vivante.");
     };
-    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, intro, { partyRewards: true }));
+    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, onEnd, intro, { partyRewards: true, background: backgroundFor(this.state.mapId) }));
   }
 
   private afterBattle(result: BattleResult): void {
@@ -448,7 +450,7 @@ export class GameScene implements Scene {
       ...(e.defMult !== undefined ? { defMult: e.defMult } : {}),
       ...(e.phase ? { phase: e.phase } : {}),
     });
-    const options = { partyRewards: true, ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
+    const options = { partyRewards: true, background: backgroundFor(this.state.mapId, e.background), ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
     const endMusic = this.startBattleMusic(e.enemies, e.music, e.onDefeat === 'retry');
     const onEnd = (r: BattleResult) => {
       endMusic(r.outcome);

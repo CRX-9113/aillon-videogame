@@ -10,6 +10,7 @@ import { ADVANCE, LINE_HEIGHT } from '../ui/font-data';
 import { Menu, type MenuItem } from '../ui/menu';
 import { COLORS, drawText, textWidth } from '../ui/text';
 import { drawWindow } from '../ui/window';
+import { DEFAULT_BACKGROUND } from '../render/battle-backdrop';
 import type { GameContext } from './context';
 
 const MESSAGE_BOX = { x: 8, y: 168, w: 304, h: 64 };
@@ -21,6 +22,7 @@ const MESSAGE_OPTIONS = { maxChars: 44, maxLines: 3, charsPerTick: 1 };
 const AUTO_ADVANCE_TICKS = 40;
 const FLASH_TICKS = 16;
 const LIST_ROWS = 4;
+const BATTLE_SPRITE = 32;
 
 type CommandId = 'attack' | 'skills' | 'items' | 'flee';
 
@@ -50,6 +52,8 @@ export interface BattleOptions {
   partyRewards?: boolean;
   /** Message affiché si le joueur tente de fuir un combat où c'est impossible. */
   noFleeMessage?: string;
+  /** Id du fond (`render/battle-backdrop.ts`) ; fond uni si l'image manque. */
+  background?: string;
 }
 
 export interface BattleResult {
@@ -371,7 +375,9 @@ export class BattleScene implements Scene {
   render(c: CanvasRenderingContext2D): void {
     c.fillStyle = '#10142a';
     c.fillRect(0, 0, SCREEN_W, SCREEN_H);
-    c.fillStyle = '#1c2244';
+    const backdrop = this.ctx.assets.backgrounds?.[this.options.background ?? DEFAULT_BACKGROUND];
+    if (backdrop) c.drawImage(backdrop, 0, 0);
+    c.fillStyle = backdrop ? 'rgba(16, 20, 42, 0.78)' : '#1c2244';
     c.fillRect(0, 84, SCREEN_W, 12);
     this.drawEnemies(c);
     this.drawPartyWindow(c);
@@ -402,7 +408,15 @@ export class BattleScene implements Scene {
       if ((this.shown.get(enemy.uid)?.hp ?? 0) <= 0) return;
       const cx = Math.round(((i + 0.5) * SCREEN_W) / enemies.length);
       const flashing = (this.flash.get(enemy.uid) ?? 0) % 4 >= 2;
-      if (!flashing) drawSilhouette(c, cx, 74, i);
+      const sheet = this.ctx.assets.battleSprites?.[enemy.id];
+      if (!flashing) {
+        if (sheet) {
+          const size = BATTLE_SPRITE * (enemies.length > 4 ? 1 : 2);
+          const frames = Math.max(1, Math.floor(sheet.width / BATTLE_SPRITE));
+          const frame = frames > 1 ? Math.floor(this.tick / 30) % frames : 0;
+          c.drawImage(sheet, frame * BATTLE_SPRITE, 0, BATTLE_SPRITE, BATTLE_SPRITE, cx - size / 2, 82 - size, size, size);
+        } else drawSilhouette(c, cx, 74, i);
+      }
       drawText(c, enemy.name, cx - Math.floor(textWidth(enemy.name) / 2), 88);
     });
   }
@@ -465,7 +479,7 @@ export class BattleScene implements Scene {
 
 const TINTS = ['#4a3f5c', '#5c3f3f', '#3f5c4a', '#5c523f'] as const;
 
-/** Silhouette de brigand capuchonné (aucun sprite d'ennemi n'existe encore). */
+/** Silhouette provisoire de brigand capuchonné, pour un ennemi sans sprite de combat (`assets/sprites/<id>_battle[_v2].png`). */
 function drawSilhouette(c: CanvasRenderingContext2D, cx: number, baseY: number, variant: number): void {
   c.fillStyle = TINTS[variant % TINTS.length] ?? TINTS[0];
   c.fillRect(cx - 7, baseY - 44, 14, 12);

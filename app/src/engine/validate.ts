@@ -1,3 +1,4 @@
+import { isBackgroundId } from '../render/battle-backdrop';
 import { atoms } from './conditions';
 import type { ChapterBook, Command, Condition, ScriptRef } from './types';
 
@@ -102,6 +103,7 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
           if (c.enemies.length === 0) err(at, 'aucun ennemi');
           for (const e of c.enemies) facts.enemies.has(e) || err(at, `ennemi inconnu « ${e} »`);
           if (c.music !== undefined) track(at, c.music);
+          if (c.background !== undefined && !isBackgroundId(c.background)) err(at, `fond de combat inconnu « ${c.background} »`);
           text(at, c.intro);
           if (c.noFleeMessage) text(at, c.noFleeMessage);
           if (c.retryMessage) text(at, c.retryMessage);
