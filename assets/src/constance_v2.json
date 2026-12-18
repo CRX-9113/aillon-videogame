@@ -1,0 +1,55 @@
+{
+ "id": "constance_v2",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "c": "#d8c9a3",
+  "C": "#a8997a",
+  "h": "#5a3a24",
+  "s": "#d9a57a",
+  "S": "#b17c58",
+  "k": "#1a1520",
+  "d": "#5a5470",
+  "D": "#3d3850",
+  "l": "#6b4a2e",
+  "f": "#3a2a2a"
+ },
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....occcccCo....",
+   "...occhhhhcco...",
+   "...ocskssksco...",
+   "...ocssSSssco...",
+   "...ooccccccoo...",
+   "..occcccccccCo..",
+   "..odddccccddDo..",
+   ".osdddccccddDso.",
+   "..oDDDDDDDDDDo..",
+   "..odllllllllDo..",
+   "..odllllllllDo..",
+   "...ollllllllo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....occcccCo....",
+   "...occhhhhcco...",
+   "...ocskssksco...",
+   "...ocssSSssco...",
+   "...ooccccccoo...",
+   "..occcccccccCo..",
+   "..odddccccddDo..",
+   ".osdddccccddDso.",
+   "..oDDDDDDDDDDo..",
+   "..odllllllllDo..",
+   "..odllllllllDo..",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

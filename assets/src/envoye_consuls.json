@@ -1,0 +1,57 @@
+{
+ "id": "envoye_consuls",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "d": "#2a2230",
+  "w": "#f4efe0",
+  "q": "#b8b4ac",
+  "s": "#d9a57a",
+  "S": "#b17c58",
+  "k": "#1a1520",
+  "g": "#2f4a6b",
+  "G": "#1f3350",
+  "l": "#d9a441",
+  "p": "#d8c9a3",
+  "r": "#8c2f39",
+  "f": "#3a2a2a"
+ },
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....oddddddo....",
+   "...odddddddo....",
+   "....osksskso....",
+   "....ossSSsso....",
+   "...oowqwqwqoo...",
+   "..ogGllllllGgo..",
+   "..ogggggggggGopp",
+   ".osgggggggggGspp",
+   "..oGGGGlGGGGGopr",
+   "..oggggggggggo..",
+   "...oGGGGGGGGo...",
+   "...oGGGGGGGGo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....oddddddo....",
+   "...odddddddo....",
+   "....osksskso....",
+   "....ossSSsso....",
+   "...oowqwqwqoo...",
+   "..ogGllllllGgo..",
+   "..ogggggggggGopp",
+   ".osgggggggggGspp",
+   "..oGGGGlGGGGGopr",
+   "..oggggggggggo..",
+   "...oGGGGGGGGo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "garde_viguier",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "L": "#bcc3cc",
+  "a": "#8d96a3",
+  "G": "#5f6773",
+  "g": "#8d96a3",
+  "s": "#d9a57a",
+  "S": "#b17c58",
+  "k": "#1a1520",
+  "r": "#8c2f39",
+  "R": "#5e1f27",
+  "b": "#6b4a2e",
+  "t": "#4a3d33",
+  "f": "#3a2a2a",
+  "p": "#6b4a2e",
+  "n": "#bcc3cc"
+ },
+ "frames": [
+  [
+   "......rrr......n",
+   ".....orrrro....n",
+   "....oLLaaaGo...p",
+   "....oLaaaaGo...p",
+   "....oskaakso...p",
+   "....ossSSsso...p",
+   "...oogGgGgGoo..p",
+   "..ogGrrrrrrGgo.p",
+   "..ogGrrrrrrGgo.p",
+   ".osgGrrrrrrGgsop",
+   "..obbbbbbbbbbo.p",
+   "..orrrrrrrrrRo.p",
+   "...otttttttto..p",
+   "...otttttttto..p",
+   "...offo..offo..p",
+   "...oooo..oooo..."
+  ],
+  [
+   "...............n",
+   "......rrr......n",
+   ".....orrrro....p",
+   "....oLLaaaGo...p",
+   "....oLaaaaGo...p",
+   "....oskaakso...p",
+   "....ossSSsso...p",
+   "...oogGgGgGoo..p",
+   "..ogGrrrrrrGgo.p",
+   "..ogGrrrrrrGgo.p",
+   ".osgGrrrrrrGgsop",
+   "..obbbbbbbbbbo.p",
+   "..orrrrrrrrrRo.p",
+   "...otttttttto..p",
+   "...offo..offo..p",
+   "...oooo..oooo..."
+  ]
+ ]
+}

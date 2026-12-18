@@ -1,0 +1,57 @@
+{
+ "id": "vieux_pecheur",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "y": "#c9a85a",
+  "Y": "#a8863f",
+  "s": "#d9a57a",
+  "k": "#1a1520",
+  "w": "#e8e4dc",
+  "q": "#b8b4ac",
+  "b": "#5d7a8a",
+  "B": "#43606f",
+  "t": "#4a3d33",
+  "f": "#3a2a2a",
+  "p": "#6b4a2e",
+  "n": "#bcc3cc"
+ },
+ "frames": [
+  [
+   "...............n",
+   "....oooooooo...p",
+   "...oyyyyyyyyo..p",
+   "..oYYYYYYYYYYo.p",
+   "....osksskso...p",
+   "....owwwwwwo...p",
+   "....owqwwqwo...p",
+   "..obbwwwwwbBo..p",
+   "..obbbbbbbbBo..p",
+   ".osbbbbbbbbBsop.",
+   "..obbbbyybbBo.p.",
+   "..obbbbbbbbBo.p.",
+   "...ottttttto..p.",
+   "...ottttttto..p.",
+   "...offo..offo.p.",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "...............n",
+   "....oooooooo...p",
+   "...oyyyyyyyyo..p",
+   "..oYYYYYYYYYYo.p",
+   "....osksskso...p",
+   "....owwwwwwo...p",
+   "....owqwwqwo...p",
+   "..obbwwwwwbBo..p",
+   "..obbbbbbbbBo..p",
+   ".osbbbbbbbbBsop.",
+   "..obbbbyybbBo.p.",
+   "..obbbbbbbbBo.p.",
+   "...ottttttto..p.",
+   "...offo..offo.p.",
+   "...oooo..oooo..."
+  ]
+ ]
+}

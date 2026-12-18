@@ -1,0 +1,57 @@
+{
+ "id": "marchand_genois",
+ "kind": "sprite",
+ "palette": {
+  "o": "#2a1f2d",
+  "r": "#8c2f39",
+  "R": "#5e1f27",
+  "s": "#d9a57a",
+  "S": "#b17c58",
+  "k": "#1a1520",
+  "m": "#5a3a24",
+  "w": "#f4efe0",
+  "g": "#2f6b4a",
+  "G": "#1f4a33",
+  "l": "#d9a441",
+  "b": "#6b4a2e",
+  "f": "#3a2a2a"
+ },
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....orrrrrRo....",
+   "...orrrrrrrRo...",
+   "....osksskso....",
+   "....osmmmmso....",
+   "...oowwwwwwoo...",
+   "..ogllllllllGo..",
+   "..ogggggggggGo..",
+   ".osgggggggggGso.",
+   "..obbbbbbbbbbo..",
+   "..ogggggggGblo..",
+   "..ogggggggGbbo..",
+   "...oGGGGGGGGo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....orrrrrRo....",
+   "...orrrrrrrRo...",
+   "....osksskso....",
+   "....osmmmmso....",
+   "...oowwwwwwoo...",
+   "..ogllllllllGo..",
+   "..ogggggggggGo..",
+   ".osgggggggggGso.",
+   "..obbbbbbbbbbo..",
+   "..ogggggggGblo..",
+   "..ogggggggGbbo..",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}
