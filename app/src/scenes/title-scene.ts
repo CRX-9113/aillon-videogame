@@ -12,6 +12,8 @@ import { drawWindow } from '../ui/window';
 import { drawSprite, spriteFrame } from '../render/sprites';
 import type { GameContext } from './context';
 
+export const TITLE_THEME = 'bgm_title';
+
 export type TitleChoice = 'start' | 'load' | 'help';
 
 export const TITLE_MESSAGES = {
@@ -51,6 +53,7 @@ export class TitleScene implements Scene {
       { id: 'load', label: 'Charger', enabled: hasSave },
       { id: 'help', label: 'Commandes', enabled: true },
     ]);
+    ctx.audio.playMusic(TITLE_THEME);
   }
 
   get view(): Mode['kind'] {
@@ -82,8 +85,14 @@ export class TitleScene implements Scene {
 
   private pick(picker: SlotPicker, content: SlotContent): void {
     this.ctx.audio.emit({ kind: content.status === 'ok' ? 'menuConfirm' : 'error' });
-    if (content.status === 'ok') this.ctx.openGame(content.save.state, content.save.checkpoints);
+    if (content.status === 'ok') this.openGame(() => this.ctx.openGame(content.save.state, content.save.checkpoints));
     else picker.notice = content.status === 'empty' ? TITLE_MESSAGES.emptySlot : TITLE_MESSAGES.unreadable;
+  }
+
+  /** Coupe la musique du titre : la partie lance ensuite le thème de sa carte (ou le silence). */
+  private openGame(open: () => void): void {
+    this.ctx.audio.stopMusic();
+    open();
   }
 
   private updateRoot(input: Input): void {
@@ -96,7 +105,7 @@ export class TitleScene implements Scene {
     if (!input.pressed('confirm')) return;
     const choice = this.menu.selected;
     this.ctx.audio.emit({ kind: choice?.enabled ? 'menuConfirm' : 'error' });
-    if (choice?.id === 'start') this.ctx.openGame(newChapterGame('ch1'));
+    if (choice?.id === 'start') this.openGame(() => this.ctx.openGame(newChapterGame('ch1')));
     else if (choice?.id === 'help') this.mode = { kind: 'help', viewer: new HelpViewer() };
     else if (choice?.id === 'load') {
       if (choice.enabled) this.mode = { kind: 'load', picker: new SlotPicker('load', readSlots(this.ctx.storage, isValidPosition)) };
