@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: pillard_de_route
 type: enemy
 chapters: [ch3]

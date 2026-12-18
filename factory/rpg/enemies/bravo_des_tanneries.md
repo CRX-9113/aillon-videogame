@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: bravo_des_tanneries
 type: enemy
 chapters: [ch5]

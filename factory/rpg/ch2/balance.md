@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch2
 title: Équilibrage — chapitre 2 (Ville Basse, Tanneries)
 source: factory/rpg/ch1/balance.md (règles communes) ; factory/rpg/general/bestiaire.md ; factory/scenes/ch2/index.md ; factory/story/general/overview.md ; data/
@@ -74,13 +74,13 @@ Concentration de 4 compétences en s5 : palier volontaire avant les Tanneries ; 
 Les combats communs sont à la borne basse (3 tours) ; le Borgne est dans la cible 8-12 tours des boss si l'on compte la garde des mercenaires et le ciblage d'Averroès.
 
 ## Risques (pics de difficulté, snowball)
-- **Snowball d'annexe** : avec s7-s9 (+ ≈ 300 EXP), l'équipe atteint le niveau 6-7 avant ch3, au-dessus de la courbe (5). Proposition : EXP réduite de 50 % si le niveau de l'équipe ≥ niveau de l'ennemi + 2 [invention].
+- **Snowball d'annexe** : avec s7-s9 (+ ≈ 300 EXP), l'équipe atteint le niveau 6-7 avant ch3, au-dessus de la courbe (5). **Décision humaine** : les annexes restent à EXP pleine, en bonus, sans pénalité.
 - Pic réel : Borgne (cible Averroès, saignement) : prévoir antidotes et Provocation de Hugues.
 - Ruffians par 3 avec vol de deniers : pression légère, deniers rendus à la victoire.
 - Nedjm arrive niv. 3 (niveau moyen − 1) et reste sous-niveau tant que la réserve ne combat pas : l'EXP partagée à 50 % limite l'écart.
 
 ## Points ouverts
 1. Placement des 4 compétences de s5 (voir ci-dessus).
-2. Règle d'EXP dégressive contre le snowball d'annexe.
-3. Les combats communs de ce chapitre sont courts (3 tours) : accepter, ou monter les PV ennemis d'environ 30 % (non fait ici, `data/enemies/` inchangé).
+2. Annexes : EXP non dégressive (décision humaine, bonus sans pénalité).
+3. Combats communs de 2 à 4 tours : accepté ; PV ennemis inchangés (décision humaine).
 4. Plafond de 4 actifs dès s3 : confirmé ici comme règle de calcul (cf. `combat-plan.md`).

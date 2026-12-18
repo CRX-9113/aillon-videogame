@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: homme_corporation
 type: enemy
 chapters: [ch2]

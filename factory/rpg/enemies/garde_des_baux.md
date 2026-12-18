@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: garde_des_baux
 type: enemy
 chapters: [ch4]

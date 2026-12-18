@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch4
 title: Le Château des Baux
 source: factory/story/general/variant-A.md (beats 4.1 à 4.9) ; docs/bible/chapitres.md ; registry.md
@@ -53,7 +53,7 @@ Infiltrer le château en équipes séparées, rassembler les indices sur place, 
 | `ch4_s1` | L'entrée | Admis sans peine sous identités d'emprunt [roman] ; premières observations ; l'insigne des Baux porté par les gardes résout `clue_insigne_baux_ecorcheur` | `loc_chateau_baux_basse_cour` | `npc_intendant_baux`, `npc_serviteur_baux` | dialogue / exploration | A et B |
 | `ch4_s2` | Le Sire malade | Consultation de Hugues des Baux ; rencontre de Baralle ; la pharmacie du Sire contient le mélange de la fiole | `loc_chateau_baux_appartements` | `npc_hugues_des_baux`, `npc_baralle` | enquête / dialogue | A |
 | `ch4_s3` | Spectacle dans la grande salle | Mini-jeu de spectacle ; repérage des geôles | `loc_chateau_baux_grande_salle` | `npc_baralle`, `npc_serviteur_baux` | mini-jeu / dialogue | B |
-| `ch4_s4` | Le concours d'archerie | Locksley contre le champion du Sire : mini-jeu puis duel tour par tour ; faveur du Sire | `loc_chateau_baux_lices` | `npc_champion_archer_baux`, `npc_hugues_des_baux` | mini-jeu / combat | A |
+| `ch4_s4` | Le concours d'archerie | Locksley contre le champion du Sire : mini-jeu puis duel en mini-jeu d'archerie ; faveur du Sire | `loc_chateau_baux_lices` | `npc_champion_archer_baux`, `npc_hugues_des_baux` | mini-jeu / combat | A |
 | `ch4_s5` | La capture de Hugues de Fer | Hugues, arrivé en retrait, est reconnu et capturé ; accusation de « vol » de la vicomté ; Hugues quitte le groupe ; `sv_ch4_apres_capture` | `loc_chateau_baux_salle_armes` | `npc_hugues_des_baux`, `npc_baralle` | cinématique / dialogue | A (témoin caché) |
 | `ch4_s6` | Les étages et les geôles | Bartoloméo capturé, Anna s'esquive ; Guilhem seul : gardes, sergent, clé du donjon ; il entend Hugues captif (geôles) qui lui dit où est Roncelin | `loc_chateau_baux_etages`, `loc_chateau_baux_geoles` | — (Hugues et Bartoloméo en ◐ captifs) | exploration / combat / infiltration | Guilhem seul ; Anna → A |
 | `ch4_s7` | L'incendie | Poudrière : énigme de dosage / mèche ; incendie ; Hugues et Bartoloméo libérés | `loc_chateau_baux_poudriere`, `loc_chateau_baux_geoles` | — | exploration / énigme / combat | A + Anna |
@@ -76,7 +76,7 @@ Notes de scène (contrat) :
 ## Combats prévus
 | Scène | Ennemis | Nature | Enseignement |
 |---|---|---|---|
-| `ch4_s4` | `enemy_champion_archer_baux` (duel) | obligatoire (reprise possible) | Locksley en vedette |
+| `ch4_s4` | duel en mini-jeu d'archerie (`mech_archerie_concours`), pas de combat | obligatoire (reprise possible) | Locksley en vedette |
 | `ch4_s6` | `enemy_garde_des_baux`, `enemy_archer_des_baux`, `enemy_sergent_des_baux` (élite, clé) | exploration solo, combats évitables en partie | Guilhem seul : gestion des ressources |
 | `ch4_s7` | `enemy_garde_des_baux` (vagues courtes pendant l'énigme) | pression de minuteur | Coordination Nedjm / Averroès |
 | `ch4_s9` | `enemy_rostang_des_baux` (boss, éventuellement soutenu par deux `enemy_garde_des_baux`) | **boss du château** | Pic de difficulté du jeu |

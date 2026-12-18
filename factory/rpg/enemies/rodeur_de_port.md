@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: rodeur_de_port
 type: enemy
 chapters: [ch1]

@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch5
 title: Équilibrage — chapitre 5 (La vérité de Marseille)
 source: factory/rpg/ch1/balance.md (règles communes) ; factory/rpg/general/bestiaire.md ; factory/scenes/ch5/index.md ; factory/story/general/overview.md ; data/
@@ -59,6 +59,6 @@ Aurélien un peu plus facile que Rostang (équipe de 4 contre duo, 814 PV de gro
 ## Points ouverts
 1. Phase 2 d'Aurélien : soin entre les phases ou non.
 2. Usage final des deniers : voir ci-dessus.
-3. `homme_corporation_aguerri` en remplacement d'`enemy_homme_corporation` (points ouverts du bestiaire) : confirmer avec `scenes`.
+3. Ch5 (variante aguerri) : décidé ; l'ennemi est `homme_corporation_aguerri` en ch5_s3/s4/s6 (voir `scenes/ch5`).
 4. Référence obsolète à `commanditaire_final` dans l'index ch5 : à nettoyer par `scenes` (non modifié ici).
 5. Pas de balance d'épilogue (aucun combat).

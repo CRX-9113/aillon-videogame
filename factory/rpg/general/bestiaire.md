@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: general
 title: Bestiaire — Marseille, 1198
 source: factory/rpg/general/combat-plan.md ; factory/story/general/overview.md (§4 courbe de niveau) ; factory/scenes/*/index.md ; docs/bible/antagonistes.md ; data/enemies/*.json
@@ -65,7 +65,7 @@ source: factory/rpg/general/combat-plan.md ; factory/story/general/overview.md (
 | [Archer des Baux](enemies/archer_des_baux.md) `archer_des_baux` | dungeon | 8-9 | Distance, dégâts élevés | 54 | 0 | 40 | 10 | 15 | Tire depuis l'arrière-ligne ; vise le soigneur si Averroès est actif, sinon le plus faible en PV | Faib. : Corps à corps ; rés. : aucune | aucun | 52 | 55 | aucun | ch4_s6 (étages), ch4_s7, ch4_s10 (remparts) | [invention] |
 | [Sergent des Baux](enemies/sergent_des_baux.md) `sergent_des_baux` | dungeon | 9-10 | Chef d'escouade, buff | 120 | 0 | 44 | 20 | 11 | Tour 1 : cri (Courage, +atk) sur l'escouade ; appelle un garde supplémentaire sous 50 % PV (1 fois) ; cible Hugues ou le tank en priorité | Faib. : Étourdi ; rés. : aucune | Étourdi (bouclier, 15 %) | 90 | 100 | Potion d'herbes (30 %) | ch4_s6, ch4_s7, ch4_s10 (1 par zone au plus) | [invention] |
 | [Pilleur d'incendie](enemies/pilleur_d_incendie.md) `pilleur_d_incendie` | dungeon | 10-11 | Enflammé, pression de temps | 66 | 0 | 42 | 12 | 14 | Profite du chaos de l'incendie : lance une torche (enflammé) sur toute l'équipe tous les 3 tours ; priorité à l'élimination avant la fin du compte à rebours | Faib. : Eau ; rés. : aucune | Enflammé (torche, 35 %) | 62 | 60 | Résine inflammable (30 %) | ch4_s7 (poudrière, geôles, incendie minuté) | [adaptation] |
-| [Champion archer des Baux](enemies/champion_archer_baux.md) `champion_archer_baux` | mini_boss | 10 | Duel d'archerie | 210 | 0 | 50 | 14 | 20 | Alterne tir précis (×1,5, annoncé) et tir rapide (2 flèches) ; recule d'une ligne tous les 4 tours | Faib. : Corps à corps (esquive moindre de près) ; rés. : aucune | Saigné (flèche barbelée, 20 %) | 150 | 120 | Carquois de champion (100 %) | ch4_s4 (concours d'archerie, duel avec Locksley) | [invention] |
+| [Champion archer des Baux](enemies/champion_archer_baux.md) `champion_archer_baux` | mini_boss | 10 | Duel d'archerie joué en **mini-jeu** (décision 7 ; fiche = repli) | 210 | 0 | 50 | 14 | 20 | Alterne tir précis (×1,5, annoncé) et tir rapide (2 flèches) ; recule d'une ligne tous les 4 tours | Faib. : Corps à corps (esquive moindre de près) ; rés. : aucune | Saigné (flèche barbelée, 20 %) | 150 | 120 | Carquois de champion (100 %) | ch4_s4 (concours d'archerie, duel avec Locksley) | [invention] |
 | [Rostang des Baux](enemies/rostang_des_baux.md) `rostang_des_baux` | boss | 12 | Boss du jeu (sommet de difficulté), 3 phases | 480 | 0 | 56 | 24 | 16 | Boss : fuite impossible | Faib. : Étourdi (phase 2), Eau (phase 3) ; rés. : aucune | Étourdi (charge, 20 %), Enflammé (phase 3, 30 %) | 900 | 500 | Gantelet des Baux (équipement, 100 %) | ch4_s9 (donjon) | [adaptation] |
 
 ## Chapitre 5 — La vérité de Marseille (niveaux 11 → 13/14)
@@ -99,13 +99,13 @@ source: factory/rpg/general/combat-plan.md ; factory/story/general/overview.md (
 - `borgne_de_genes.json` : comportement aligné sur ch2_s9 (il se rend, plus de fuite à la nage).
 
 ## 6. Points ouverts
-1. **Phases de Rostang** : la scène ch4_s9 prévoit 3 phases (chevauchée, duel, rage), `combat-plan.md` en prévoit 2 (bascule à 50 %). Le bestiaire suit la scène ; `combat-plan.md` n'a pas été modifié.
-2. **`homme_corporation` en ch5** : ch5_s4/ch5_s6 citent `enemy_homme_corporation` ; on propose la variante `homme_corporation_aguerri` (le schéma n'a pas de mise à l'échelle par chapitre). À valider ou à retoucher dans les scènes.
+1. **Phases de Rostang** : 3 phases, validées (décision 2) ; `combat-plan.md` mis à jour.
+2. **`homme_corporation_aguerri` en ch5** : variante retenue (décision 10) ; ch5_s3, s4, s6 mis à jour.
 3. **`commanditaire_final.json` remplacé par `aurelien.json`** : cohérent avec la bible (Aurélien = boss de ch5, décision du 2026-12-15) ; références restantes à nettoyer dans `factory/scenes/ch5/index.md`, `factory/story/general/registry.md` et `combat-plan.md` (non modifiés).
-4. **Champion archer des Baux** : combat ou mini-jeu d'archerie en ch4_s4 ? Sa présence comme ennemi est une [invention].
+4. **Champion archer des Baux** : duel en mini-jeu d'archerie (décision 7) ; fiche conservée comme repli.
 5. **Placement des rencontres aléatoires** (rôdeur de port, chien enragé, pillard de route, bravo des Tanneries) : à confirmer avec `level`.
 6. **Facteur de dégâts k**, courbe d'EXP et niveaux des héros : hypothèses du §1 à calibrer ; les EXP/deniers sont indicatifs.
 7. **Types de dégâts et faiblesses** (Tranchant, Contondant, Perforant, Feu, Eau) : absents du schéma (non modifié) ; à décider avant l'implémentation.
 8. **Objets de butin** du §4 à créer dans `data/items/`.
-9. **Fuite** autorisée contre le Borgne, le chef des écorcheurs et le champion archer ? (question déjà ouverte dans `combat-plan.md`).
+9. **Fuite** : interdite contre les boss et les mini-boss (décision 8). Le Borgne se rend, le chef des écorcheurs et le champion ne fuient pas.
 10. Faits de la bible concernant Rostang, Hugues des Baux et Aurélien : [roman, à vérifier] ; aucune confrontation au livre n'a été faite ici.

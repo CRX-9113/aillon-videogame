@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: ecorcheur
 type: enemy
 chapters: [ch3]

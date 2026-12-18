@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: fanatique_bucher
 type: enemy
 chapters: [ch2]

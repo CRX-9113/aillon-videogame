@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: pilleur_d_incendie
 type: enemy
 chapters: [ch4]

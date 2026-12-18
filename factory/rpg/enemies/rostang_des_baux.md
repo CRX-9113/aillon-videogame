@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: rostang_des_baux
 type: enemy
 chapters: [ch4]

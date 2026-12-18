@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: epilogue
 title: Le Chant du Troubadour
 source: factory/story/general/variant-A.md (épilogue) ; docs/bible/chapitres.md ; docs/bible/decisions.md ; registry.md

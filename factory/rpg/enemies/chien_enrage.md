@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: chien_enrage
 type: enemy
 chapters: [ch1, ch2]

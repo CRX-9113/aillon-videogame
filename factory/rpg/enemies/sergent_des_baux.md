@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: sergent_des_baux
 type: enemy
 chapters: [ch4]

@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: mercenaire_genois
 type: enemy
 chapters: [ch2]

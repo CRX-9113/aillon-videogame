@@ -39,7 +39,7 @@ Les dix cartes `loc_chateau_baux_*` : basse_cour, appartements, grande_salle, li
 
 ## Points ouverts
 1. **Statut** : `factory/story/ch4/chapter.md` est `proposed` et non `approved` ; les fiches sont produites sur demande explicite, à valider par l'humain.
-2. **Divergence** : `flag_anna_rejoint_guilhem` est posé en ch4_s8 au registre, mais le contrat fait arriver Anna en cours de combat en ch4_s9. Proposé : le poser en s9 ; à arbitrer.
+2. **Résolu** : `flag_anna_rejoint_guilhem` est posé en ch4_s9 (décision 3).
 3. **Boss en solo ou en duo** (Guilhem + Anna) : duo recommandé ; `rpg-systems`.
 4. **Qui a tué Madeleine** : sous réserve de confirmation utilisateur (Rostang) ; seuls ch4_s9, ch5_s2, ch5_s6 à revoir. Hors-champ strict respecté (« violentée et tuée », rien de plus).
 5. **Roman à vérifier** : issue du concours, rôle de Baralle, poudre noire en 1198 (« feu persan »), sort de Hugues des Baux et de Baralle.

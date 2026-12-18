@@ -33,4 +33,4 @@ scene: 8
 - **Points ouverts** :
   - Hors-champ sur Madeleine : respecté (aucune allusion).
   - Première vue de Rostang ici (registre `npc_rostang_des_baux`) : cohérent avec la fiche.
-  - `flag_anna_rejoint_guilhem` est dans le registre en ch4_s8, mais le contrat de chapitre fait arriver Anna **en cours de combat** de ch4_s9 : divergence à arbitrer (proposé : poser le flag en ch4_s9).
+  - `flag_anna_rejoint_guilhem` est posé en ch4_s9 (validé par l'humain, décision 3).

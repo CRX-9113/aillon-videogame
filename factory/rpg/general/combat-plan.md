@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: general
 title: Plan du système de combat et des ennemis
 source: docs/bible ; factory/story/general/overview.md (§4 courbe de niveau) ; data/enemies ; data/characters
@@ -31,7 +31,7 @@ Termes affichés en français ; les clés techniques des JSON restent en anglais
 | Ordre des tours | Saisie des ordres, puis résolution triée par Agilité (+ aléa léger) [invention] |
 | Dégâts | `max(1, Attaque x k - Défense)`, variation ±10 %, coup critique 1/16 (x1,5) [invention] |
 | Pas de magie | Les compétences utilisent l'Attaque ou une valeur propre |
-| Fuite | Chance selon l'Agilité de l'équipe contre celle des ennemis ; impossible contre les boss |
+| Fuite | Chance selon l'Agilité de l'équipe contre celle des ennemis ; impossible contre les boss et les mini-boss (décision 8) |
 | Défaite | Retour au dernier point de sauvegarde (`sv_*`), deniers conservés [adaptation] |
 | Statuts | Étourdi, Saignement, Poison, Sommeil (lien avec le somnifère), Brûlure (ch4), Courage (buff) |
 
@@ -59,7 +59,7 @@ Source : tableau de présence de `factory/story/general/overview.md`. Principe :
 | ch3_s1 à s6 | 7 + guide (suiveur, ne combat pas) | 4 sur 7 | Combats aléatoires ; poudre de Nedjm |
 | ch3_s7 | Hugues en retrait | 4 sur 6 | Hugues quitte l'équipe |
 | ch4_s1 | Équipes A (Averroès, Locksley, Nedjm) et B (Guilhem, saltimbanques) | 3 par groupe | **Deux groupes séparés**, pas de combat fort |
-| ch4_s4 | Équipe A | 3 | Locksley mis en avant (archerie) |
+| ch4_s4 | Équipe A | 3 | Locksley mis en avant ; duel contre le champion en mini-jeu d'archerie (décision 7) |
 | ch4_s6 | Guilhem seul | 1 | Hugues captif, Anna s'esquive |
 | ch4_s7 | Averroès, Locksley, Nedjm, Anna (+ Hugues et Bartolomeo libérés en fin) | 4 | Incendie minuté |
 | ch4_s8 | Guilhem seul | 1 | Pas de combat |
@@ -87,7 +87,7 @@ Le détail (stats en français, IA, faiblesses, récompenses) est dans `factory/
 
 ## 5. Boss
 - **Chef des écorcheurs** (ch3, facultatif) : combat d'appel, 2 phases simples, récompense d'équipement.
-- **Rostang** (ch4, sommet du jeu) : duo Guilhem + Anna recommandé par la story, incendie minuté (compteur de tours visible), phase 2 à 50 % PV.
+- **Rostang** (ch4, sommet du jeu) : duo Guilhem + Anna recommandé par la story, incendie minuté (compteur de tours visible). **3 phases** (décision 2) : « Chevauchée » (100-66 %), « Duel au corps à corps » (66-33 %), « Rage dans les flammes » (< 33 %, incendie minuté). Fuite impossible. Détail dans `bestiaire.md` §3.
 - **Aurélien / commanditaire final** (ch5) : 2 phases. Phase 1 : escorte ; phase 2 : seul, enragé. Un peu plus facile que Rostang, comme prévu dans l'`overview`. L'identité est fixée côté story (Aurélien) ; `commanditaire_final.json` doit en tenir compte.
 
 ## 6. Courbe cible (reprise de l'`overview`, à calibrer)
@@ -109,7 +109,6 @@ Formules proposées [invention] : PV max `~ base + niveau * croissance`, XP requ
 5. Étendre `schemas/enemy.schema.json` (comportement structuré, résistances, phases) puis `python3 -I scripts/validate.py`.
 
 ## Points ouverts
-- Plafond de 4 actifs et règle de partage de l'EXP avec la réserve (50 %) à valider.
-- Fuite autorisée contre les mini-boss ?
+- Décisions validées par l'humain (2026-12-18) : 4 actifs max, réserve à 50 % de l'EXP (décision 4) ; fuite interdite contre les mini-boss (décision 8) ; Rostang en 3 phases (décision 2).
 - Rôle de combat de Nedjm Arslan et moment de son arrivée.
 - Les stats des JSON sont toutes `null` : à remplir via un `balance.md` par chapitre (gabarit `rpg-balance-sheet.md`).

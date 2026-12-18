@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: homme_corporation_aguerri
 type: enemy
 chapters: [ch5]

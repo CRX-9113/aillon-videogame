@@ -21,7 +21,7 @@ Contrat : `factory/story/ch5/chapter.md` ; ids : `factory/story/general/registry
 Sauvegardes : `sv_ch5_abbaye` (fin s2), `sv_ch5_avant_tanneries` (fin s5), `sv_ch5_fin` (fin s7). Cinématiques : `cin_ch5_retour_roncelin` (s1), `cin_ch5_pendaison` (s7, hors-champ).
 
 ## À créer
-- **Ennemis** (pour `rpg-systems`) : `enemy_homme_corporation` (affiché « Homme de main » au ch2 et en s3, « Homme de la corporation » dès s4) ; `enemy_aurelien` (boss, 2 phases). Le fichier `commanditaire_final.json` n'existe plus : remplacé par `aurelien.json`.
+- **Ennemis** (pour `rpg-systems`) : `enemy_homme_corporation_aguerri` (affiché « Homme de main » au ch2 et en s3, « Homme de la corporation » dès s4) ; `enemy_aurelien` (boss, 2 phases). Le fichier `commanditaire_final.json` n'existe plus : remplacé par `aurelien.json`.
 - **Objets** : `item_registre_corporation` (s4), `item_lettre_promesse_siege` (s4), `item_registre_portes_ville` (s5). Objets repris d'autres chapitres encore « à créer » : `item_etoffe_des_baux`, `item_cle_atelier_madeleine`, `item_bourse_deniers_neufs`, `item_quittance_scellee`, `item_fiole_somnifere`, `item_insigne_des_baux`. Existants : `item_cle_du_viguier`.
 - **Lieux** (pour `level-designer`) : zones de `loc_tanneries` (magasin de la corporation, bureau du syndic, cour du boss) ; `loc_rue_tanneurs` (barrage, Porte des Tanneurs) ; `loc_place_du_port` (zone ou carte) ; cabinet de `loc_hotel_viguier` ; cartes existantes : `data/levels/sandbox_hotel.json`, `sandbox_abbaye.json`.
 - **Mécaniques** : `mech_recoupement_carnet`, `mech_boss_deux_phases`, `mech_choix_conscience`.

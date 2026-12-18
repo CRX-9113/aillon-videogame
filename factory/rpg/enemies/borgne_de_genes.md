@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: borgne_de_genes
 type: enemy
 chapters: [ch2]

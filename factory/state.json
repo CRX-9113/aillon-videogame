@@ -20,8 +20,8 @@
         "lore": "proposed",
         "story": "approved",
         "scenes": "approved",
-        "rpg": "todo",
-        "level": "todo"
+        "rpg": "approved",
+        "level": "approved"
       }
     },
     "ch2": {
@@ -30,7 +30,7 @@
         "lore": "proposed",
         "story": "approved",
         "scenes": "approved",
-        "rpg": "todo",
+        "rpg": "approved",
         "level": "todo"
       }
     },
@@ -40,7 +40,7 @@
         "lore": "proposed",
         "story": "approved",
         "scenes": "approved",
-        "rpg": "todo",
+        "rpg": "approved",
         "level": "todo"
       }
     },
@@ -50,7 +50,7 @@
         "lore": "proposed",
         "story": "approved",
         "scenes": "approved",
-        "rpg": "todo",
+        "rpg": "approved",
         "level": "todo"
       }
     },
@@ -60,7 +60,7 @@
         "lore": "proposed",
         "story": "approved",
         "scenes": "approved",
-        "rpg": "todo",
+        "rpg": "approved",
         "level": "todo"
       }
     },

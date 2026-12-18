@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch2
 title: Sept contre les Baux
 source: factory/story/general/variant-A.md (beats 2.1 à 2.6 + annexe) ; docs/bible/chapitres.md ; registry.md

@@ -15,10 +15,10 @@ scene: 4
   1. Lices pavoisées ; Locksley s'inscrit (A : « le médecin a un archer de cortège »).
   2. `mech_archerie_concours` : manche de tir à cibles fixes puis mobiles (mini-jeu, 3 volées) ; Locksley passe en finale.
   3. Face-à-face avec le champion ; provocation ; mise en place du duel.
-  4. Duel tour par tour (voir Combat) ; Locksley seul en combat (Averroès et Nedjm en soutien hors-combat).
+  4. Duel en mini-jeu d'archerie (voir Combat) ; Locksley seul, Averroès et Nedjm en soutien hors-jeu.
   5. Victoire : acclamations ; Hugues des Baux fait appeler le vainqueur et accorde sa faveur (`flag_faveur_baux`).
   6. Nedjm et Averroès se retrouvent : « Beaucoup de gardes aux lices ; la poudrière est au nord » (indice de lieu sans résolution).
-- **Combat** : `enemy_champion_archer_baux` (duel, **à créer** [roman, issue à vérifier]). Obligatoire, reprise possible, aucun échec définitif. Enseignement : Locksley en vedette (tir ciblé, esquive, tir à longue portée).
+- **Combat** : aucun. Le duel est un **mini-jeu d'archerie** (`mech_archerie_concours`, 2e manche face au champion) [décision validée 2026-12-18 ; fiche `enemy_champion_archer_baux` conservée comme repli]. Obligatoire, reprise possible, aucun échec définitif. Enseignement : Locksley en vedette (tir ciblé, esquive, tir à longue portée).
 - **Indices / objets gagnés** : introduit `clue_faveur_hugues_baux` ; récompense : bourse de monnaie (or modeste) et, selon `rpg-systems`, une flèche spéciale (**à créer**).
 - **Dialogues-ébauche** :
   - Champion : « Un archer de médecin ? Voyons ça. »

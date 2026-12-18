@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch1
 title: Équilibrage — chapitre 1 (L'Ombre sur le Port)
 source: factory/rpg/general/combat-plan.md ; factory/rpg/general/bestiaire.md ; factory/scenes/ch1/index.md ; factory/story/general/overview.md ; data/

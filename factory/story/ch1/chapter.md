@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch1
 title: L'Ombre sur le Port
 source: factory/story/general/variant-A.md (beats 1.1 à 1.5) ; docs/bible/chapitres.md ; registry.md

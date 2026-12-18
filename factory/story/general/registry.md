@@ -139,7 +139,8 @@ Statut : **existant** = fichier `data/enemies/<id sans préfixe>.json` ; **à cr
 | `enemy_coupe_jarret_port` | Coupe-jarret du port | base | ch1_s3 | existant (chapters: ch1) | Tutoriel, attaque simple. |
 | `enemy_ruffian_bas_fonds` | Ruffian des bas-fonds | base | ch2_s2, ch2_s3 | existant (chapters: ch2) | Groupes de trois. |
 | `enemy_fanatique_bucher` | Fanatique du bûcher | base | ch2_s4 | **à créer** [adaptation] | Peuple exalté ; combat court, non létal en intention. Évite d'attaquer « l'Église » comme faction. |
-| `enemy_homme_corporation` | Homme de main / Homme de la corporation | base | ch2_s5 ; ch5_s4, ch5_s6 | **à créer** [invention] | **Même id deux chapitres** : « Homme de main » (aucune allégeance affichée) au ch2 ; « Homme de la corporation » au ch5 (phase 2 du boss). Indice dormant : mains tachées de tan. |
+| `enemy_homme_corporation` | Homme de main / Homme de la corporation | base | ch2_s5 ; ch5_s4, ch5_s6 | **à créer** [invention] | **Même id deux chapitres** : « Homme de main » (aucune allégeance affichée) au ch2 ; « Homme de la corporation » au ch5 (phase 2 du boss). Indice dormant : mains tachées de tan. En ch5, la variante `enemy_homme_corporation_aguerri` est utilisée à la place. |
+| `enemy_homme_corporation_aguerri` | Homme de main / Homme de la corporation | base | ch5_s3, ch5_s4, ch5_s6 | existant (data/enemies/homme_corporation_aguerri.json) [invention] | Variante aguerrie de `enemy_homme_corporation`, remplace celui-ci en ch5. |
 | `enemy_ecorcheur` | Écorcheur | base | ch3_s2, ch3_s4, ch3_s5 | existant (chapters: **ch4**, à corriger en ch3) | Bandes des routes [roman : présence, rôle exact non trouvé]. |
 | `enemy_ecorcheur_archer` | Écorcheur archer | base | ch3_s4, ch3_s5 | **à créer** | Pour mettre Locksley en valeur. |
 | `enemy_chef_ecorcheurs` | Chef des écorcheurs | mini-boss **facultatif** | ch3_s5 | **à créer** [invention] | Combat facultatif ; aucun indice de trame sur lui (les indices sont dans le coffre de ch3_s4). |
@@ -148,9 +149,9 @@ Statut : **existant** = fichier `data/enemies/<id sans préfixe>.json` ; **à cr
 | `enemy_garde_des_baux` | Garde des Baux | base | ch4_s6, ch4_s7, ch4_s10 | **à créer** | Insigne des Baux visible dès ch4_s1 (non combattant à ce moment). |
 | `enemy_archer_des_baux` | Archer des Baux | base | ch4_s6, ch4_s10 | **à créer** | |
 | `enemy_sergent_des_baux` | Sergent des Baux | élite | ch4_s6 | **à créer** | Détient `item_cle_donjon`. |
-| `enemy_champion_archer_baux` | Champion archer des Baux | duel | ch4_s4 | **à créer** [roman, issue à vérifier] | Duel tour par tour après le mini-jeu. |
+| `enemy_champion_archer_baux` | Champion archer des Baux | duel | ch4_s4 | **à créer** [roman, issue à vérifier] | Duel joué en mini-jeu d'archerie (décision validée) ; pas de combat. |
 | `enemy_rostang_des_baux` | Rostang des Baux | **boss** | ch4_s9 | **à créer** | Boss du château. **Il meurt** à la fin du ch4 (décision utilisateur). |
-| `enemy_aurelien` | Aurélien, syndic des tanneurs | **boss final** (2 phases) | ch5_s6 | **à créer** | Phase 1 : Aurélien (avec escorte) ; phase 2 : ses hommes de la corporation (`enemy_homme_corporation`), voir `ch5/chapter.md`. Remplace `enemy_commanditaire_final`. |
+| `enemy_aurelien` | Aurélien, syndic des tanneurs | **boss final** (2 phases) | ch5_s6 | **à créer** | Phase 1 : Aurélien (avec escorte) ; phase 2 : ses hommes de la corporation (`enemy_homme_corporation_aguerri`), voir `ch5/chapter.md`. Remplace `enemy_commanditaire_final`. |
 | `enemy_borgne_de_genes` | Le Borgne de Gênes | mini-boss **facultatif** | ch2_s9 | existant (chapters: ch2) | Annexe. Son comportement actuel (« fuit à la nage et lâche le Parchemin scellé ») est à **réécrire** : plus de lien à la trame. |
 | `enemy_mercenaire_genois` | Mercenaire génois | donjon | ch2_s8, ch2_s9 | existant | Annexe. |
 | `enemy_contrebandier_genois` | Contrebandier génois | donjon | ch2_s7, ch2_s8 | existant | Annexe. |
@@ -306,7 +307,7 @@ Booléens. « Posé » = scène qui le met à vrai ; « Lu » = scènes qui en d
 | `flag_cle_donjon_obtenue` | `item_cle_donjon` en poche | ch4_s6 | ch4_s8 |
 | `flag_incendie_declenche` | Poudrière sabotée, château en feu | ch4_s7 | ch4_s8 à ch4_s10 |
 | `flag_hugues_bartolomeo_liberes` | Hugues et Bartoloméo libérés | ch4_s7 | ch4_s10 |
-| `flag_anna_rejoint_guilhem` | Anna rejoint Guilhem avant le boss | ch4_s8 | ch4_s9 |
+| `flag_anna_rejoint_guilhem` | Anna rejoint Guilhem avant le boss | ch4_s9 | ch4_s9 |
 | `flag_roncelin_libere` | Roncelin libéré | ch4_s8 | ch4_s9, ch5_s1 |
 | `flag_rostang_vaincu` | Rostang vaincu (quel que soit son sort) | ch4_s9 | ch4_s10, ch5_s2 |
 | `flag_rostang_mort` | Rostang mort (décision utilisateur) | ch4_s9 | ch5_s2 |
@@ -373,7 +374,7 @@ Booléens. « Posé » = scène qui le met à vrai ; « Lu » = scènes qui en d
 | `mech_equipes_separees` | Équipes séparées | système [adaptation] | ch4_s1 | Deux équipes A (médecin) et B (saltimbanques + Guilhem), puis Guilhem seul. |
 | `mech_bascule_equipe` | Bascule d'équipe | système [adaptation] | ch4_s1 | Le joueur passe d'une équipe à l'autre aux scènes prévues. |
 | `mech_spectacle` | Spectacle des saltimbanques | mini-jeu [adaptation] | ch4_s3 | Rythme / choix de dialogue, sans échec définitif. |
-| `mech_archerie_concours` | Concours d'archerie | mini-jeu [roman, issue à vérifier] | ch4_s4 | Épreuve mini-jeu puis duel tour par tour (`enemy_champion_archer_baux`). |
+| `mech_archerie_concours` | Concours d'archerie | mini-jeu [roman, issue à vérifier] | ch4_s4 | Épreuve puis duel, tous deux en mini-jeu (décision validée ; `enemy_champion_archer_baux` non affronté en combat). |
 | `mech_infiltration_solo` | Infiltration solo | exploration [adaptation] | ch4_s6 | Guilhem seul : gardes, clés, repli possible. |
 | `mech_incendie_minuteur` | Incendie à minuteur | énigme [adaptation] | ch4_s7 | Dosage de poudre et mèche ; minuteur indulgent. |
 | `mech_boss_deux_phases` | Boss en deux phases | combat [adaptation] | ch5_s6 | Aurélien puis ses hommes. |

@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: loup_garrigue
 type: enemy
 chapters: [ch3]

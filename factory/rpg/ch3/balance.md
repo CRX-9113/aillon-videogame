@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch3
 title: Équilibrage — chapitre 3 (Routes de Provence)
 source: factory/rpg/ch1/balance.md (règles communes) ; factory/rpg/general/bestiaire.md ; factory/scenes/ch3/index.md ; factory/story/general/overview.md ; data/
@@ -48,7 +48,7 @@ source: factory/rpg/ch1/balance.md (règles communes) ; factory/rpg/general/best
 
 ## Objets & économie (deniers gagnés vs dépensés)
 - **Gains ≈ 450 sans facultatif** (pillards ≈ 30 × 3, écorcheurs ≈ 36 × 6, archers ≈ 36 × 3, bourse neuve 60) ; **chef : +300**. Les loups et sangliers ne donnent pas de deniers : les butins (`peau_de_loup` 18, `viande_de_sanglier` 10) valent en revente.
-- **Boutiques du village (s6)** [invention] : Baume d'herbes 35 (60 PV), Cotte de mailles 160 (Déf. +7), Épée de chevalier 180 (Att. +10), Flèche empoisonnée 15, Résine inflammable 20. Les 450 deniers couvrent 1 cotte + 1 épée + soins : choix à faire car **dernière boutique avant ch4** (le château ne vend rien).
+- **Boutiques du village (s6)** [invention] : Baume d'herbes 35 (60 PV), Cotte de mailles 160 (Déf. +7), Épée de chevalier 180 (Att. +10), Flèche empoisonnée 15, Résine inflammable 20. Les 450 deniers couvrent 1 cotte + 1 épée + soins : choix à faire. Dernière boutique fixe avant ch4 ; un **marchand ambulant** reprend ce stock au pied du rocher (ch3_s7, voir `ch4/balance.md`).
 - Objets de trame : `poudre_noire`, `feu_persan`, `insigne_des_baux`, `bourse_deniers_neufs`, déguisements (`deguisement_medecin`, `deguisement_saltimbanque`, `deguisement_menestrel`, s6).
 - `gantelets_cloutes` (chef) : Att. +4, Déf. +3.
 
@@ -64,8 +64,8 @@ Communs à la borne basse ; chef OK (7 tours, 8 avec ses renforts).
 ## Risques (pics de difficulté, snowball)
 - Meute de loups (Agilité 18, saignement) : pic de dégâts sur les fragiles (Anna, Nedjm) ; Antidote d'Averroès et Provocation requis.
 - Feu persan sur alliés (s4) : erreur de placement = pic voulu.
-- Snowball : équipe niv. 9 avec tous les facultatifs, au-dessus de la courbe (7) : même remède que ch2 (EXP dégressive).
-- Dernière boutique avant le château : un joueur sans soins entre mal en ch4 ; prévoir 2 baumes offerts en s6 [invention].
+- Snowball : équipe niv. 9 avec tous les facultatifs, au-dessus de la courbe (7) : EXP pleine conservée (décision humaine, pas de pénalité).
+- Dernière boutique fixe avant le château (le marchand ambulant de ch3_s7 reprend le stock) : un joueur sans soins entre mal en ch4 ; prévoir 2 baumes offerts en s6 [invention].
 
 ## Points ouverts
 1. Stock de feu persan et recette (3 charges + 1 par couple poudre/résine).

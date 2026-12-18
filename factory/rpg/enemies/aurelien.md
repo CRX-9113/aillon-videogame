@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: aurelien
 type: enemy
 chapters: [ch5]

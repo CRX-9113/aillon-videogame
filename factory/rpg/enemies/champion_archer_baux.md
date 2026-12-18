@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: champion_archer_baux
 type: enemy
 chapters: [ch4]
@@ -47,4 +47,4 @@ Saigné (flèche barbelée, 20 %)
 - Butin : Carquois de champion (100 %)
 
 ## Notes
-La scène ch4_s4 est un concours : ce combat peut aussi se résoudre en mini-jeu (voir points ouverts).
+La scène ch4_s4 est un concours : le duel est un mini-jeu d'archerie (décision validée 2026-12-18). Cette fiche sert de repli si le mini-jeu est remplacé par un combat.

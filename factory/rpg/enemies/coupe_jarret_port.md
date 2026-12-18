@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: coupe_jarret_port
 type: enemy
 chapters: [ch1]

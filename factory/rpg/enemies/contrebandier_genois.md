@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: contrebandier_genois
 type: enemy
 chapters: [ch2]

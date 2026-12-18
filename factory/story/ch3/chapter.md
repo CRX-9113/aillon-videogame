@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch3
 title: Sur les routes de Provence
 source: factory/story/general/variant-A.md (beats 3.1 à 3.5) ; docs/bible/chapitres.md ; registry.md

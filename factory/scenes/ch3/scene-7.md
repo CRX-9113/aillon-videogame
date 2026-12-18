@@ -10,7 +10,7 @@ scene: 7
 - **Compagnons présents** : six (`guilhem_d_ussel`, `averroes`, `robert_de_locksley`, `bartolomeo`, `anna_maria`, `nedjm_arslan`) + `hugues_de_fer` qui **quitte l'équipe** en fin de scène.
 - **Objectif joueur** : contempler le château, recueillir le plan d'après rumeurs, accepter le retrait de Hugues, vérifier ses préparatifs avant le point de non-retour.
 - **Déclencheur / condition de sortie** : entrée : `flag_deguisements_obtenus`, `flag_guide_parti` (zone ouverte depuis le village). Sortie : fin de la scène → `flag_vue_baux`, `flag_hugues_en_retrait`, `flag_ch3_termine` ; `sv_ch3_pied_des_baux` ; passage vers `ch4_s1`.
-- **PNJ** : `npc_villageois_etape` (un paysan croisé sur le chemin, reprend les rumeurs).
+- **PNJ** : `npc_villageois_etape` (un paysan croisé sur le chemin, reprend les rumeurs) ; `npc_marchand_ambulant` (étal sous la montée, boutique de dernier recours avant le château, décision validée, stock dans `rpg/ch4/balance.md`).
 - **Déroulé** :
   1. Arrivée sur le chemin en lacet ; le groupe s'arrête.
   2. Cinématique `cin_ch3_vue_baux` : plan large sur le rocher, le château, le vent ; thème des Baux annoncé.

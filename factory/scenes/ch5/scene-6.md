@@ -17,10 +17,10 @@ scene: 6
   3. Aveux : il reconnaît avoir renseigné et financé les Baux (habitudes du vicomte, accès à la maison de rendez-vous, argent de la corporation) mais **nie avoir tué Madeleine ou enlevé Roncelin** : « c'était l'affaire des Baux. »
   4. Son mobile (ambition des métiers dans la commune : siège aux consulats, statut refusé par Roncelin et les consuls) est exposé comme une revendication politique **sans le justifier**. Constance l'interrompt : sa colère nourrit la suite. `clue_metiers_ecartes` et `clue_lettre_promesse_siege` résolus.
   5. Il rompt : « Je ne tomberai pas seul. » Ses hommes entrent. Combat.
-  6. **Phase 1** : Aurélien avec 2 `enemy_homme_corporation`. À mi-vie, il rappelle ses hommes (cri, cloche d'alarme) : cinématique brève.
-  7. **Phase 2** : vagues d'`enemy_homme_corporation`, puis Aurélien vulnérable. `mech_boss_deux_phases`.
+  6. **Phase 1** : Aurélien avec 2 `enemy_homme_corporation_aguerri`. À mi-vie, il rappelle ses hommes (cri, cloche d'alarme) : cinématique brève.
+  7. **Phase 2** : vagues d'`enemy_homme_corporation_aguerri`, puis Aurélien vulnérable. `mech_boss_deux_phases`.
   8. Victoire : Aurélien est désarmé et arrêté par Hugues. Constance garde le silence, puis demande qu'il soit jugé.
-- **Combat** : `enemy_aurelien` (à créer, boss final) + `enemy_homme_corporation` (à créer). Rôle pédagogique : test de l'équipe complète à 4 actifs, gestion des soins (Averroès), buffs (Chant de vielle), cibles prioritaires entre phases. Pas de défaite définitive (retour à `sv_ch5_avant_tanneries`).
+- **Combat** : `enemy_aurelien` (à créer, boss final) + `enemy_homme_corporation_aguerri`. Rôle pédagogique : test de l'équipe complète à 4 actifs, gestion des soins (Averroès), buffs (Chant de vielle), cibles prioritaires entre phases. Pas de défaite définitive (retour à `sv_ch5_avant_tanneries`).
 - **Indices / objets gagnés** : introduit `clue_aveux_aurelien` ; résolus `clue_aurelien_informateur`, `clue_metiers_ecartes`, `clue_lettre_promesse_siege`. Butin du boss (deniers) ; aucun objet de trame nouveau.
 - **Dialogues-ébauche** [invention] :
   - AURÉLIEN : « Messire viguier. Guilhem d'Ussel. Vous venez chez moi à pareille heure ? »

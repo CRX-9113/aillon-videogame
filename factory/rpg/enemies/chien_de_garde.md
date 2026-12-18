@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: chien_de_garde
 type: enemy
 chapters: [ch2]

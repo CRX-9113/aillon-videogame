@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: ruffian_bas_fonds
 type: enemy
 chapters: [ch2]

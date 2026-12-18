@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 id: sanglier_garrigue
 type: enemy
 chapters: [ch3]
