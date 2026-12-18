@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "8-bits-music": {
+      "command": "npx",
+      "args": ["-y", "8-bits-music-mcp"]
+    },
     "spriteforge-editor": {
       "type": "http",
       "url": "https://www.spriteforge.tech/mcp/editor"
