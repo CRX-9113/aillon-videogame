@@ -59,15 +59,16 @@ export function helpPages(): HelpPage[] {
       ],
     },
     {
-      title: 'Escaliers et sauvegarde',
+      title: 'Escaliers, sauvegarde et son',
       lines: [
         ...text('Les escaliers sont automatiques : il suffit de marcher dessus.'),
         '',
         ...text('Sauvegarder (menu) : 3 emplacements, avec confirmation avant d’écraser.'),
         ...text('Charger (menu) : reprend une partie sauvegardée.'),
         ...text('Quitter (menu) : retour à l’écran titre.'),
-        '',
         ...text('Il n’y a pas de sauvegarde automatique : pensez à sauvegarder.'),
+        '',
+        ...text('Son (menu) : 100 % / 50 % / coupé, retenu d’une partie à l’autre.'),
       ],
     },
   ];

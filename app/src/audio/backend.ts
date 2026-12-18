@@ -93,6 +93,11 @@ export class WebAudioBackend implements AudioBackend {
   /** Décodage hors ligne : n'exige ni geste ni contexte démarré (donc pas d'avertissement d'autoplay). */
   private decoder: BaseAudioContext | undefined;
 
+  /** État du contexte (`suspended`, `running`…) ou `none` avant le premier geste : diagnostic. */
+  get state(): string {
+    return this.ctx?.state ?? 'none';
+  }
+
   static isSupported(): boolean {
     return typeof AudioContext !== 'undefined' && typeof OfflineAudioContext !== 'undefined';
   }

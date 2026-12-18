@@ -1,5 +1,5 @@
 import { loadAssets } from './assets';
-import { startAudio, unlockOnFirstGesture } from './audio';
+import { runAudioDebug, startAudio, unlockOnFirstGesture } from './audio';
 import { SCREEN_H, SCREEN_W } from './core/constants';
 import { Input } from './core/input';
 import { startLoop, startTimerLoop } from './core/loop';
@@ -35,6 +35,7 @@ async function main(): Promise<void> {
   migrateLegacySave(storage, isValidPosition, Date.now()); // ancienne sauvegarde unique de la v0 -> emplacement 1
   const audio = startAudio(storage);
   unlockOnFirstGesture(audio.manager);
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('audiodebug')) void runAudioDebug(audio);
   const game: GameContext = {
     stack,
     assets: await loadAssets(),
