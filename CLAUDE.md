@@ -24,5 +24,8 @@ Tout livrable de `factory/` porte un frontmatter `status:` parmi `draft` → `pr
 ## Pipeline
 `lore → story → scenes → rpg → level` (voir `docs/workflow.md`). Orchestrateur : `/factory <chapitre>`.
 
+## Retours de playtest
+`feedback/remarques.md` : remarques de l'humain (entrées `R000`, statut `à faire` → `traité`), captures associées dans `feedback/screens/`. À lire avant tout travail sur `app/`, `data/` ou les sprites ; ouvrir les captures citées, traiter les entrées `à faire`, renseigner « Réponse de l'agent ». Ne pas supprimer les entrées de l'humain.
+
 ## Définition de « fait »
 Un livrable est fini quand : gabarit `docs/templates/` respecté, canon cohérent, sources citées, données validées, `state.json` mis à jour, points ouverts listés pour l'humain.
