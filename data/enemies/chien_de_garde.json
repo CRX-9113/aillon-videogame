@@ -6,15 +6,15 @@
     "ch2"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 28,
+    "atk": 21,
+    "def": 3,
+    "agi": 15
   },
-  "behavior": "Accompagne les contrebandiers.",
+  "behavior": "Accompagne les contrebandiers ; agit en premier ; cible un héros déjà blessé.",
   "rewards": {
-    "exp": null,
-    "deniers": null,
+    "exp": 14,
+    "deniers": 0,
     "drops": []
   }
 }

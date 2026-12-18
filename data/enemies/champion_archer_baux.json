@@ -1,0 +1,22 @@
+{
+  "id": "champion_archer_baux",
+  "name": "Champion archer des Baux",
+  "tier": "mini_boss",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 210,
+    "atk": 50,
+    "def": 14,
+    "agi": 20
+  },
+  "behavior": "Alterne tir précis (×1,5, annoncé) et tir rapide (2 flèches) ; recule d'une ligne tous les 4 tours.",
+  "rewards": {
+    "exp": 150,
+    "deniers": 120,
+    "drops": [
+      "carquois_de_champion"
+    ]
+  }
+}

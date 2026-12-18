@@ -1,0 +1,10 @@
+{
+  "id": "lame_de_danseuse",
+  "name": "Lame de danseuse",
+  "owner": "anna_maria",
+  "kind": "attack",
+  "target": "enemy",
+  "mp_cost": 6,
+  "effect": "Deux coups rapides : dégâts = 2 × (Attaque × 0,8 − Défense) [invention].",
+  "learned_at": "ch3.s2"
+}

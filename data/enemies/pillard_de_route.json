@@ -1,0 +1,22 @@
+{
+  "id": "pillard_de_route",
+  "name": "Pillard de route",
+  "tier": "base",
+  "chapters": [
+    "ch3"
+  ],
+  "stats": {
+    "hp": 42,
+    "atk": 27,
+    "def": 8,
+    "agi": 10
+  },
+  "behavior": "Attaque simple ; 1 fois par combat, tente de dérober un objet (rendu s'il est vaincu avant de fuir).",
+  "rewards": {
+    "exp": 24,
+    "deniers": 30,
+    "drops": [
+      "potion_d_herbes"
+    ]
+  }
+}

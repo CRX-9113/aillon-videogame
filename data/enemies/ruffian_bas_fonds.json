@@ -6,15 +6,17 @@
     "ch2"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 30,
+    "atk": 19,
+    "def": 5,
+    "agi": 7
   },
-  "behavior": "Rackette les témoins ; attaque en groupe de trois.",
+  "behavior": "Par groupe de trois ; concentre ses coups sur un seul héros ; l'un des trois « vole » quelques deniers s'il touche (rendus à la victoire).",
   "rewards": {
-    "exp": null,
-    "deniers": null,
-    "drops": []
+    "exp": 12,
+    "deniers": 15,
+    "drops": [
+      "potion_d_herbes"
+    ]
   }
 }

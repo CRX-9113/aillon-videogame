@@ -1,0 +1,22 @@
+{
+  "id": "rostang_des_baux",
+  "name": "Rostang des Baux",
+  "tier": "boss",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 480,
+    "atk": 56,
+    "def": 24,
+    "agi": 16
+  },
+  "behavior": "Boss : fuite impossible. Frappe fort ; vise Guilhem puis Anna. À l'arrivée d'Anna (fin de phase 1), le duo est recommandé. Phase 1 (100-66 %) « Chevauchée » : charge (×1,5, annoncée), soutenu par 2 gardes des Baux ; Guilhem seul au début, Anna arrive en fin de phase. Phase 2 (66-33 %) « Duel au corps à corps » : défense ↓, coups enchaînés ×2 ; fenêtre d'Étourdi. Phase 3 (< 33 %) « Rage dans les flammes » : incendie minuté (compteur de tours visible), atk +20 %, Enflammé ; fin du compte à rebours = défaite.",
+  "rewards": {
+    "exp": 900,
+    "deniers": 500,
+    "drops": [
+      "gantelet_des_baux"
+    ]
+  }
+}

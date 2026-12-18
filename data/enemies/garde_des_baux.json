@@ -1,0 +1,20 @@
+{
+  "id": "garde_des_baux",
+  "name": "Garde des Baux",
+  "tier": "dungeon",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 72,
+    "atk": 36,
+    "def": 18,
+    "agi": 9
+  },
+  "behavior": "Attaque simple ; se met en garde (défense ×1,5) quand un allié tombe ; donne l'alerte (appel de renfort) s'il est seul, 1 fois.",
+  "rewards": {
+    "exp": 48,
+    "deniers": 55,
+    "drops": []
+  }
+}

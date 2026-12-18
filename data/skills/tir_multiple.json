@@ -1,0 +1,10 @@
+{
+  "id": "tir_multiple",
+  "name": "Tir multiple",
+  "owner": "robert_de_locksley",
+  "kind": "attack",
+  "target": "all_enemies",
+  "mp_cost": 9,
+  "effect": "Pluie de flèches : dégâts = Attaque × 0,8 − Défense sur chaque ennemi [invention].",
+  "learned_at": "ch3.s4"
+}

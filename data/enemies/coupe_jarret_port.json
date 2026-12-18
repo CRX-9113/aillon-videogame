@@ -6,15 +6,17 @@
     "ch1"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 20,
+    "atk": 14,
+    "def": 3,
+    "agi": 5
   },
-  "behavior": "Intimide le viguier ; ennemi tutoriel (attaque simple).",
+  "behavior": "Attaque simple sur une cible au hasard ; ne se défend jamais.",
   "rewards": {
-    "exp": null,
-    "deniers": null,
-    "drops": []
+    "exp": 6,
+    "deniers": 8,
+    "drops": [
+      "potion_d_herbes"
+    ]
   }
 }

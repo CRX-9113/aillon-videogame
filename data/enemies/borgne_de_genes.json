@@ -6,15 +6,17 @@
     "ch2"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 190,
+    "atk": 30,
+    "def": 12,
+    "agi": 9
   },
-  "behavior": "Chef des mercenaires, hache redoutable, fuit à la nage et lâche le Parchemin scellé.",
+  "behavior": "Escorté de 2 mercenaires ; cible en priorité le soigneur (Averroès).",
   "rewards": {
-    "exp": null,
-    "deniers": null,
-    "drops": []
+    "exp": 120,
+    "deniers": 150,
+    "drops": [
+      "parchemin_scelle"
+    ]
   }
 }

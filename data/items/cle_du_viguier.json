@@ -3,5 +3,5 @@
   "name": "Clé du viguier",
   "kind": "key",
   "price": null,
-  "effect": "Ouvre le cabinet verrouillé de l'Hôtel du Viguier (objet de sandbox)."
+  "effect": "Remise par Hugues en fin de ch1 (ch1.s6) : ouvre son cabinet à l'Hôtel du Viguier (2 potions d'herbes ; le registre des portes y reste non lisible, il sert en ch5.s5). Objet de trame, conservé en inventaire ; aucun usage en ch4."
 }

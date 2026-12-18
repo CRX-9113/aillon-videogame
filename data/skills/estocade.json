@@ -1,0 +1,10 @@
+{
+  "id": "estocade",
+  "name": "Estocade",
+  "owner": "guilhem_d_ussel",
+  "kind": "attack",
+  "target": "enemy",
+  "mp_cost": 5,
+  "effect": "Coup d'épée précis : dégâts = Attaque × 1,6 − Défense [invention].",
+  "learned_at": "ch2.s5"
+}

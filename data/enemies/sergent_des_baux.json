@@ -1,0 +1,22 @@
+{
+  "id": "sergent_des_baux",
+  "name": "Sergent des Baux",
+  "tier": "dungeon",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 120,
+    "atk": 44,
+    "def": 20,
+    "agi": 11
+  },
+  "behavior": "Tour 1 : cri (Courage, +atk) sur l'escouade ; appelle un garde supplémentaire sous 50 % PV (1 fois) ; cible Hugues ou le tank en priorité.",
+  "rewards": {
+    "exp": 90,
+    "deniers": 100,
+    "drops": [
+      "potion_d_herbes"
+    ]
+  }
+}

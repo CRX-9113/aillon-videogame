@@ -1,0 +1,20 @@
+{
+  "id": "archer_des_baux",
+  "name": "Archer des Baux",
+  "tier": "dungeon",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 54,
+    "atk": 40,
+    "def": 10,
+    "agi": 15
+  },
+  "behavior": "Tire depuis l'arrière-ligne ; vise le soigneur si Averroès est actif, sinon le plus faible en PV.",
+  "rewards": {
+    "exp": 52,
+    "deniers": 55,
+    "drops": []
+  }
+}

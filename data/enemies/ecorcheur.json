@@ -3,18 +3,20 @@
   "name": "Écorcheur",
   "tier": "base",
   "chapters": [
-    "ch4"
+    "ch3"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 50,
+    "atk": 29,
+    "def": 10,
+    "agi": 10
   },
-  "behavior": "Bande armée des routes de Provence.",
+  "behavior": "Attaque simple ; sous 25 % PV, 50 % de chances de fuir ; protège l'archer allié.",
   "rewards": {
-    "exp": null,
-    "deniers": null,
-    "drops": []
+    "exp": 30,
+    "deniers": 36,
+    "drops": [
+      "potion_d_herbes"
+    ]
   }
 }

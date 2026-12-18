@@ -1,0 +1,21 @@
+{
+  "id": "chien_enrage",
+  "name": "Chien enragé",
+  "tier": "base",
+  "chapters": [
+    "ch1",
+    "ch2"
+  ],
+  "stats": {
+    "hp": 18,
+    "atk": 15,
+    "def": 2,
+    "agi": 14
+  },
+  "behavior": "Agit en premier (agi élevée) ; vient par 1 à 2 ; cible le plus faible en PV.",
+  "rewards": {
+    "exp": 7,
+    "deniers": 0,
+    "drops": []
+  }
+}

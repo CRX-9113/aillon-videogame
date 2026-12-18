@@ -1,0 +1,10 @@
+{
+  "id": "analyse_d_averroes",
+  "name": "Analyse d'Averroès",
+  "owner": "averroes",
+  "kind": "utility",
+  "target": "enemy",
+  "mp_cost": 3,
+  "effect": "Révèle PV, faiblesses et résistances d'un ennemi (mech_analyse_averroes) ; hors combat, examine un indice [invention].",
+  "learned_at": "ch1.s4"
+}

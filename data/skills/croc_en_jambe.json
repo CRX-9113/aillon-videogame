@@ -1,0 +1,10 @@
+{
+  "id": "croc_en_jambe",
+  "name": "Croc-en-jambe",
+  "owner": "anna_maria",
+  "kind": "debuff",
+  "target": "enemy",
+  "mp_cost": 4,
+  "effect": "Dégâts = Attaque × 0,8 − Défense ; Étourdit la cible 1 tour (60 %) [invention].",
+  "learned_at": "ch2.s5"
+}

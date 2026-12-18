@@ -1,0 +1,10 @@
+{
+  "id": "ballade_apaisante",
+  "name": "Ballade apaisante",
+  "owner": "guilhem_d_ussel",
+  "kind": "heal",
+  "target": "party",
+  "mp_cost": 14,
+  "effect": "Rend 20 PV + 2 × Attaque de Guilhem à toute l'équipe [invention].",
+  "learned_at": "ch4.s3"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "feu_persan",
+  "name": "Feu persan",
+  "owner": "nedjm_arslan",
+  "kind": "attack",
+  "target": "all_enemies",
+  "mp_cost": 10,
+  "effect": "Zone (mech_feu_persan) : dégâts de Feu = Attaque × 2 − Défense sur chaque ennemi, Brûlure 30 % ; consomme 1 objet « feu persan » ; touche aussi les alliés si l'équipe est en ligne [invention].",
+  "learned_at": "ch3.s4"
+}

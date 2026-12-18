@@ -1,0 +1,10 @@
+{
+  "id": "provocation",
+  "name": "Provocation",
+  "owner": "hugues_de_fer",
+  "kind": "debuff",
+  "target": "all_enemies",
+  "mp_cost": 2,
+  "effect": "Les ennemis ciblent Hugues pendant 2 tours (inopérant sur les boss en phase finale) [invention].",
+  "learned_at": "ch2.s5"
+}

@@ -4,7 +4,7 @@
   "owner": "guilhem_d_ussel",
   "kind": "buff",
   "target": "party",
-  "mp_cost": null,
-  "effect": "Augmente l'attaque et le courage de toute l'équipe (PDF: attaque d'équipe augmente).",
+  "mp_cost": 6,
+  "effect": "Statut Courage : Attaque de toute l'équipe +25 % pendant 3 tours [invention].",
   "learned_at": "ch1.s3"
 }

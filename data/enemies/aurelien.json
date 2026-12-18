@@ -1,0 +1,22 @@
+{
+  "id": "aurelien",
+  "name": "Aurélien",
+  "tier": "boss",
+  "chapters": [
+    "ch5"
+  ],
+  "stats": {
+    "hp": 420,
+    "atk": 50,
+    "def": 22,
+    "agi": 12
+  },
+  "behavior": "Boss : fuite impossible, pas de défaite définitive (retour avant la scène). Légèrement plus facile que Rostang. Cible en priorité le soigneur. Phase 1 (100-50 %) : avec 2 hommes de main aguerris ; attaques au couteau à écharner. À 50 % PV, il rappelle ses hommes (cri, cloche d'alarme, brève cinématique). Phase 2 (< 50 %) : vagues d'hommes de main aguerris, puis Aurélien seul, vulnérable (déf −30 %, fenêtre d'Étourdi) ; à 0 PV il cède (aveux), sans mort au combat.",
+  "rewards": {
+    "exp": 800,
+    "deniers": 400,
+    "drops": [
+      "sceau_du_syndic"
+    ]
+  }
+}

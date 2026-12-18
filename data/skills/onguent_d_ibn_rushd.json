@@ -4,7 +4,7 @@
   "owner": "averroes",
   "kind": "heal",
   "target": "ally",
-  "mp_cost": null,
-  "effect": "Soigne un allié (PDF: Guilhem récupère 15 PV) ; base du soin par les plantes.",
+  "mp_cost": 5,
+  "effect": "Rend 15 PV + 2 × Attaque d'Averroès à un allié [invention] ; base du soin par les plantes.",
   "learned_at": "ch1.s3"
 }

@@ -6,15 +6,17 @@
     "ch2"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 44,
+    "atk": 21,
+    "def": 8,
+    "agi": 8
   },
-  "behavior": "Garde des entrepôts et des caves.",
+  "behavior": "Attaque simple ; accompagné de chiens de garde, appelle l'un d'eux s'il est seul (1 fois).",
   "rewards": {
-    "exp": null,
-    "deniers": null,
-    "drops": []
+    "exp": 18,
+    "deniers": 25,
+    "drops": [
+      "potion_d_herbes"
+    ]
   }
 }

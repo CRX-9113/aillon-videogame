@@ -6,15 +6,15 @@
     "ch2"
   ],
   "stats": {
-    "hp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 52,
+    "atk": 24,
+    "def": 12,
+    "agi": 6
   },
-  "behavior": "Escorte du Borgne de Gênes.",
+  "behavior": "Une fois sur trois, se met en garde (défense ×2 jusqu'à son prochain tour) ; escorte le Borgne.",
   "rewards": {
-    "exp": null,
-    "deniers": null,
+    "exp": 26,
+    "deniers": 35,
     "drops": []
   }
 }

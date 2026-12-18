@@ -1,0 +1,10 @@
+{
+  "id": "grand_onguent",
+  "name": "Grand onguent",
+  "owner": "averroes",
+  "kind": "heal",
+  "target": "party",
+  "mp_cost": 18,
+  "effect": "Rend 25 PV + 3 × Attaque d'Averroès à toute l'équipe [invention].",
+  "learned_at": "ch4.s2"
+}

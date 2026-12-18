@@ -1,0 +1,22 @@
+{
+  "id": "loup_garrigue",
+  "name": "Loup de garrigue",
+  "tier": "base",
+  "chapters": [
+    "ch3"
+  ],
+  "stats": {
+    "hp": 34,
+    "atk": 26,
+    "def": 5,
+    "agi": 18
+  },
+  "behavior": "Meute de 2 à 4 ; attaque rapide ; hurle (1 fois) pour appeler un loup supplémentaire.",
+  "rewards": {
+    "exp": 20,
+    "deniers": 0,
+    "drops": [
+      "peau_de_loup"
+    ]
+  }
+}

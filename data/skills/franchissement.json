@@ -1,0 +1,10 @@
+{
+  "id": "franchissement",
+  "name": "Franchissement",
+  "owner": "anna_maria",
+  "kind": "utility",
+  "target": "self",
+  "mp_cost": 0,
+  "effect": "Hors combat : franchit obstacles et actionne les leviers hors d'atteinte ; en combat, garantit la fuite d'Anna [invention].",
+  "learned_at": "ch2.s3"
+}

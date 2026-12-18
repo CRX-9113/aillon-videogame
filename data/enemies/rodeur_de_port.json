@@ -1,0 +1,22 @@
+{
+  "id": "rodeur_de_port",
+  "name": "Rôdeur de port",
+  "tier": "base",
+  "chapters": [
+    "ch1"
+  ],
+  "stats": {
+    "hp": 24,
+    "atk": 16,
+    "def": 4,
+    "agi": 9
+  },
+  "behavior": "Attaque simple ; sous 25 % PV, tente de fuir (peut être achevé avant).",
+  "rewards": {
+    "exp": 9,
+    "deniers": 12,
+    "drops": [
+      "potion_d_herbes"
+    ]
+  }
+}

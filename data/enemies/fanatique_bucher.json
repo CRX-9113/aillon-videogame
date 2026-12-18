@@ -1,0 +1,22 @@
+{
+  "id": "fanatique_bucher",
+  "name": "Fanatique du bûcher",
+  "tier": "base",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": 34,
+    "atk": 20,
+    "def": 4,
+    "agi": 6
+  },
+  "behavior": "Combat court, non létal en intention : à 0 PV il s'enfuit.",
+  "rewards": {
+    "exp": 15,
+    "deniers": 10,
+    "drops": [
+      "torche_de_resine"
+    ]
+  }
+}

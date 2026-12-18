@@ -1,0 +1,10 @@
+{
+  "id": "tir_precis",
+  "name": "Tir précis",
+  "owner": "robert_de_locksley",
+  "kind": "attack",
+  "target": "enemy",
+  "mp_cost": 4,
+  "effect": "Flèche visée : dégâts = Attaque × 1,5 − Défense, taux de coup critique x3 [invention].",
+  "learned_at": "ch2.s2"
+}

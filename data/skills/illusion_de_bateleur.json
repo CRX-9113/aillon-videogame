@@ -1,0 +1,10 @@
+{
+  "id": "illusion_de_bateleur",
+  "name": "Illusion de bateleur",
+  "owner": "nedjm_arslan",
+  "kind": "debuff",
+  "target": "all_enemies",
+  "mp_cost": 8,
+  "effect": "Fumée et lumières : Étourdit les ennemis 1 tour (50 %, 80 % contre foule exaltée) [invention].",
+  "learned_at": "ch2.s4"
+}

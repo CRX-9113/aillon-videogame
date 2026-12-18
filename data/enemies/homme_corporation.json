@@ -1,0 +1,22 @@
+{
+  "id": "homme_corporation",
+  "name": "Homme de main",
+  "tier": "dungeon",
+  "chapters": [
+    "ch2"
+  ],
+  "stats": {
+    "hp": 40,
+    "atk": 20,
+    "def": 7,
+    "agi": 8
+  },
+  "behavior": "Vagues de 2 à 3 ; attaque simple, passe en défense 1 tour sur 4.",
+  "rewards": {
+    "exp": 17,
+    "deniers": 20,
+    "drops": [
+      "potion_d_herbes"
+    ]
+  }
+}

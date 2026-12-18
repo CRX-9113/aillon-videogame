@@ -1,0 +1,10 @@
+{
+  "id": "fumee_persane",
+  "name": "Fumée persane",
+  "owner": "nedjm_arslan",
+  "kind": "utility",
+  "target": "party",
+  "mp_cost": 12,
+  "effect": "Rideau de fumée : fuite de l'équipe garantie (sauf boss) ou, hors combat, passage furtif devant les gardes [invention].",
+  "learned_at": "ch4.s7"
+}

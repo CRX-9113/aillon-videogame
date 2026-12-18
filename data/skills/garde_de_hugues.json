@@ -1,0 +1,10 @@
+{
+  "id": "garde_de_hugues",
+  "name": "Garde de Hugues",
+  "owner": "hugues_de_fer",
+  "kind": "buff",
+  "target": "ally",
+  "mp_cost": 3,
+  "effect": "Hugues se place devant un allié (mech_garde_hugues) : il encaisse les coups visant cet allié pendant 2 tours, avec Défense +50 % [invention].",
+  "learned_at": "ch1.s3"
+}

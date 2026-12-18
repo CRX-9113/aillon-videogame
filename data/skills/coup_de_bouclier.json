@@ -1,0 +1,10 @@
+{
+  "id": "coup_de_bouclier",
+  "name": "Coup de bouclier",
+  "owner": "hugues_de_fer",
+  "kind": "attack",
+  "target": "enemy",
+  "mp_cost": 4,
+  "effect": "Dégâts = Attaque × 1,2 − Défense ; 40 % d'Étourdir la cible [invention].",
+  "learned_at": "ch3.s4"
+}

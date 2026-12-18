@@ -4,7 +4,7 @@
   "owner": "bartolomeo",
   "kind": "steal",
   "target": "enemy",
-  "mp_cost": null,
-  "effect": "Dérobe un objet à un ennemi en combat.",
-  "learned_at": "ch2.s2"
+  "mp_cost": 3,
+  "effect": "Dérobe un objet à un ennemi (50 % de réussite, une fois par ennemi ; échec : l'ennemi est alerté) [invention].",
+  "learned_at": "ch2.s3"
 }

@@ -1,0 +1,10 @@
+{
+  "id": "diversion",
+  "name": "Diversion",
+  "owner": "bartolomeo",
+  "kind": "debuff",
+  "target": "all_enemies",
+  "mp_cost": 5,
+  "effect": "Grimaces et jongleries : Agilité des ennemis −30 % pendant 3 tours, esquive de l'équipe accrue [invention].",
+  "learned_at": "ch2.s5"
+}

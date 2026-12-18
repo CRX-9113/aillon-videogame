@@ -1,18 +1,21 @@
 {
   "id": "averroes",
-  "name": "Averroès (Ibn Rushd)",
+  "name": "Averroès",
   "class": "Médecin-Philosophe",
   "role": "healer",
   "joins": "ch1.s2",
   "stats": {
-    "hp": null,
-    "mp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 36,
+    "mp": 30,
+    "atk": 7,
+    "def": 5,
+    "agi": 8
   },
   "skills": [
-    "onguent_d_ibn_rushd"
+    "onguent_d_ibn_rushd",
+    "antidote_d_averroes",
+    "analyse_d_averroes",
+    "grand_onguent"
   ],
-  "notes": "Soins par les plantes, guérit le poison, analyse les indices."
+  "notes": "Soins par les plantes, guérit le poison, analyse les indices. Stats au niveau 1 [invention] ; croissance par niveau : PV +10, PM +5, Attaque +2, Défense +2, Agilité +1."
 }

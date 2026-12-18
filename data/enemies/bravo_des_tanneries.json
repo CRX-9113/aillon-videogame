@@ -1,0 +1,22 @@
+{
+  "id": "bravo_des_tanneries",
+  "name": "Bravo des Tanneries",
+  "tier": "dungeon",
+  "chapters": [
+    "ch5"
+  ],
+  "stats": {
+    "hp": 80,
+    "atk": 44,
+    "def": 16,
+    "agi": 18
+  },
+  "behavior": "Frappe puis esquive (agi élevée) ; cible les héros fragiles (archère, soigneur) ; coordonne une embuscade en début de combat (tour d'avance).",
+  "rewards": {
+    "exp": 75,
+    "deniers": 80,
+    "drops": [
+      "resine_inflammable"
+    ]
+  }
+}

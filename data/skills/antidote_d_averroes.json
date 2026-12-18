@@ -1,0 +1,10 @@
+{
+  "id": "antidote_d_averroes",
+  "name": "Antidote d'Averroès",
+  "owner": "averroes",
+  "kind": "cure",
+  "target": "ally",
+  "mp_cost": 4,
+  "effect": "Guérit Poison, Saignement et Brûlure d'un allié [invention].",
+  "learned_at": "ch2.s1"
+}

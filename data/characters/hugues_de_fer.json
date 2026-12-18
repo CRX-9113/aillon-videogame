@@ -5,12 +5,16 @@
   "role": "tank",
   "joins": "ch1.s2",
   "stats": {
-    "hp": null,
-    "mp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 60,
+    "mp": 6,
+    "atk": 10,
+    "def": 9,
+    "agi": 5
   },
-  "skills": [],
-  "notes": "Gros PV, protège les alliés, ouvre l'accès aux quartiers officiels."
+  "skills": [
+    "garde_de_hugues",
+    "provocation",
+    "coup_de_bouclier"
+  ],
+  "notes": "Gros PV, protège les alliés, ouvre l'accès aux quartiers officiels. Stats au niveau 1 [invention] ; croissance par niveau : PV +18, PM +1, Attaque +2, Défense +3, Agilité +1. Quitte l'équipe en fin de ch3.s7, absent de ch4.s2 à ch4.s9, réintègre en ch4.s10."
 }

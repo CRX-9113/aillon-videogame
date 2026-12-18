@@ -1,0 +1,22 @@
+{
+  "id": "sanglier_garrigue",
+  "name": "Sanglier de garrigue",
+  "tier": "dungeon",
+  "chapters": [
+    "ch3"
+  ],
+  "stats": {
+    "hp": 78,
+    "atk": 32,
+    "def": 10,
+    "agi": 8
+  },
+  "behavior": "Seul ; annonce sa charge (« Le sanglier baisse la tête ! ») puis frappe ×1,5 au tour suivant ; esquivable en se mettant en garde.",
+  "rewards": {
+    "exp": 34,
+    "deniers": 0,
+    "drops": [
+      "viande_de_sanglier"
+    ]
+  }
+}

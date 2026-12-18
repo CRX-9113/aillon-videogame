@@ -1,0 +1,22 @@
+{
+  "id": "ecorcheur_archer",
+  "name": "Écorcheur archer",
+  "tier": "base",
+  "chapters": [
+    "ch3"
+  ],
+  "stats": {
+    "hp": 36,
+    "atk": 31,
+    "def": 6,
+    "agi": 14
+  },
+  "behavior": "Tire depuis l'arrière-ligne, cible le héros le moins défendu ; en mêlée il recule d'abord (perd un tour).",
+  "rewards": {
+    "exp": 32,
+    "deniers": 36,
+    "drops": [
+      "fleche_empoisonnee"
+    ]
+  }
+}

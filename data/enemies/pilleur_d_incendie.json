@@ -1,0 +1,22 @@
+{
+  "id": "pilleur_d_incendie",
+  "name": "Pilleur d'incendie",
+  "tier": "dungeon",
+  "chapters": [
+    "ch4"
+  ],
+  "stats": {
+    "hp": 66,
+    "atk": 42,
+    "def": 12,
+    "agi": 14
+  },
+  "behavior": "Profite du chaos de l'incendie : lance une torche (enflammé) sur toute l'équipe tous les 3 tours ; priorité à l'élimination avant la fin du compte à rebours.",
+  "rewards": {
+    "exp": 62,
+    "deniers": 60,
+    "drops": [
+      "resine_inflammable"
+    ]
+  }
+}

@@ -3,14 +3,18 @@
   "name": "Anna Maria",
   "class": "Saltimbanque",
   "role": "rogue",
-  "joins": "ch2.s2",
+  "joins": "ch2.s3",
   "stats": {
-    "hp": null,
-    "mp": null,
-    "atk": null,
-    "def": null,
-    "agi": null
+    "hp": 34,
+    "mp": 12,
+    "atk": 9,
+    "def": 4,
+    "agi": 15
   },
-  "skills": [],
-  "notes": "Agile, franchit obstacles et leviers (énigme des caves). Duo avec Bartoloméo."
+  "skills": [
+    "franchissement",
+    "croc_en_jambe",
+    "lame_de_danseuse"
+  ],
+  "notes": "Agile, franchit obstacles et leviers (énigme des caves). Duo avec Bartolomeo. Stats au niveau 1 [invention] ; croissance par niveau : PV +9, PM +2, Attaque +3, Défense +1, Agilité +2. Duo de Guilhem contre Rostang (ch4.s9)."
 }
