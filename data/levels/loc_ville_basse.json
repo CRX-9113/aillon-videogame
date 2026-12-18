@@ -1,0 +1,105 @@
+{
+  "id": "loc_ville_basse",
+  "name": "Ville Basse, le marché",
+  "chapter": "ch2",
+  "kind": "hub",
+  "legend": {
+    "R": "ruelles_cour:toit_bord|solid",
+    "M": "ruelles_cour:mur_enduit|solid",
+    "W": "ruelles_cour:fenetre_volets|solid|text=Des volets ouverts sur la rue. Une femme y étend du linge.",
+    "A": "ruelles_cour:arche|stairs",
+    ".": "ruelles_cour:pave_clair",
+    ";": "ruelles_cour:pave_ombre",
+    ",": "ruelles_cour:terre_battue",
+    "E": "ruelles_cour:etal_bordeaux|solid|text=Des étals de tissus pourpres. Le marchand vante son drap.",
+    "O": "ruelles_cour:etal_ocre|solid|text=Des paniers d'olives et de figues sèches.",
+    "P": "ruelles_cour:pot_plantes|solid",
+    "L": "ruelles_cour:linge|solid|text=Du linge tendu d'un mur à l'autre. Il sèche au soleil.",
+    "X": "ruelles_cour:puits|solid|text=Le puits de la place. Un seau attend, à moitié plein.",
+    "V": "ruelles_cour:olivier|solid",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Place du marché",
+      "tiles": [
+        "RRRRRRRRRRRRRRRRRRRRRR",
+        "MWMMMMMWMMMMMMWMMMMMMM",
+        "MMAMMMMMMAMMMMMMAMMMMM",
+        "..;..L..,..V..P.,.....",
+        ".....E.....O....E.....",
+        "..,..........;.....X..",
+        "A..;..P.......,.....LA",
+        "...........E.....O....",
+        ".,.....;.....,........",
+        "..........X.....P.....",
+        "......@..,...........V",
+        "MMMMMMMMMMMMMMMMMMMMMM"
+      ],
+      "npcs": [
+        {
+          "id": "npc_marchande_olives",
+          "at": [7, 4],
+          "sprite": "marchande_olives",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Des olives de Provence, messire ! Et les consuls qui s'agitent, ça n'arrange pas les affaires."
+        },
+        {
+          "id": "npc_portefaix",
+          "at": [3, 8],
+          "sprite": "portefaix",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "On dit que le vicomte est parti en voyage. Drôle de voyage, sans ses gardes."
+        },
+        {
+          "id": "npc_gamin_place",
+          "at": [14, 9],
+          "sprite": "gamin_place",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Des Romains ? Ils jouent près de l'ancienne place. Ils ne restent jamais deux nuits au même endroit."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_armurerie_ville_basse",
+      "at": [2, 2],
+      "arrive": [5, 6],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_apothicaire_ville_basse",
+      "at": [9, 2],
+      "arrive": [5, 6],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_taverne_sanglier_borgne",
+      "at": [16, 2],
+      "arrive": [8, 8],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_place_saltimbanques",
+      "at": [0, 6],
+      "arrive": [16, 5],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_ville_basse_entrepots",
+      "at": [21, 6],
+      "arrive": [1, 6],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "flag_ch1_termine"
+    }
+  ]
+}

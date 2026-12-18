@@ -1,0 +1,82 @@
+{
+  "id": "loc_caves_contrebandiers_n1",
+  "name": "Caves des contrebandiers (niveau 1)",
+  "chapter": "ch2",
+  "kind": "dungeon",
+  "legend": {
+    "#": "ruelles_cour:mur_pierre_haut|solid",
+    "m": "ruelles_cour:mur_pierre_milieu|solid",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_humide_2",
+    ";": "ruelles_cour:pave_humide_3",
+    "f": "ruelles_cour:pave_flaque",
+    "w": "vieux_port:eau_b|solid|text=De l'eau noire et froide. Elle suinte des murs.",
+    "T": "ruelles_cour:tonneau|solid|text=Un tonneau de sel gris.",
+    "C": "vieux_port:caisse|solid|text=Des caisses de contrebande, ficelées.",
+    "G": "vieux_port:pile_caisses|solid|text=Des caisses de contrebande, empilées.",
+    "Y": "interieurs:chest|solid|chest",
+    "X": "ruelles_cour:mur_pierre_milieu|solid|text=Une grille de fer scellée dans la pierre.",
+    "U": "ruelles_cour:escalier_haut|stairs|text=L'escalier remonte vers l'entrepôt.",
+    "N": "ruelles_cour:escalier_bas|stairs|text=Un escalier qui descend, humide.",
+    "@": "spawn|ruelles_cour:pave_humide_1"
+  },
+  "floors": [
+    {
+      "name": "Galeries niveau 1",
+      "tiles": [
+        "################",
+        "#..U...#...T...#",
+        "#..@...ww....C.#",
+        "#.ff...#....Y..#",
+        "#...ff.....#...#",
+        "#..........X...#",
+        "#.........#....#",
+        "#..,......ff...#",
+        "#...C....G.....#",
+        "#.....#........#",
+        "#......#.....N.#",
+        "################"
+      ],
+      "npcs": [],
+      "chests": [
+        {
+          "at": [12, 3],
+          "item": "epee_longue"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "galeries_aleatoires",
+          "enemies": [
+            "contrebandier_genois",
+            "mercenaire_genois"
+          ],
+          "rate": 0.1
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_franchissement_anna",
+          "solution": "Raccourci optionnel : Anna passe la grille X depuis l'autre côté et l'ouvre.",
+          "requires": "anna_maria"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_entrepot_contrebandiers",
+      "at": [3, 1],
+      "arrive": [12, 7],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_caves_contrebandiers_n2",
+      "at": [13, 10],
+      "arrive": [3, 2],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

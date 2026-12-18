@@ -1,0 +1,86 @@
+{
+  "id": "loc_chateau_baux_lices",
+  "name": "Lices du château des Baux",
+  "chapter": "ch4",
+  "kind": "overworld",
+  "legend": {
+    "P": "ruelles_cour:mur_pierre_bas|solid|text=Une palissade de bois, pavoisée de bannières des Baux.",
+    ".": "ruelles_cour:terre_battue",
+    "h": "ruelles_cour:herbe_cour",
+    "K": "vieux_port:caisse|solid|text=Tribune de fortune : caisses et bancs pour le public.",
+    "T": "ruelles_cour:tonneau|solid|text=Une cible de paille, cerclée de cordes.",
+    "S": "ruelles_cour:arche|stairs|text=Retour vers la basse-cour.",
+    "@": "spawn|ruelles_cour:terre_battue"
+  },
+  "floors": [
+    {
+      "name": "Lices",
+      "tiles": [
+        "PPPPPPPPPPPPPPPPPPPPPPPP",
+        "P......KKKKKKKK........P",
+        "P......................P",
+        "P..T.........T.........P",
+        "P......................P",
+        "P......................P",
+        "P......................S",
+        "P......................P",
+        "P.h....................P",
+        "P......................P",
+        "P.........@............P",
+        "PPPPPPPPPPPPPPPPPPPPPPPP"
+      ],
+      "npcs": [
+        {
+          "id": "npc_champion_archer_baux",
+          "at": [17, 4],
+          "sprite": "npc_champion_archer_baux",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Un archer de médecin ? Voyons ça."
+        },
+        {
+          "id": "npc_hugues_des_baux",
+          "at": [11, 2],
+          "sprite": "npc_hugues_des_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Beau tir, étranger. Vous aurez ma faveur."
+        },
+        {
+          "id": "npc_heraut_baux",
+          "at": [20, 8],
+          "sprite": "npc_heraut_baux",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Le concours d'archerie du Sire commence ! Trois volées par archer."
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "duel_champion",
+          "enemies": ["champion_archer_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_archerie_concours",
+          "solution": "Mini-jeu de tir : trois volées (cibles fixes puis mobiles), passage en finale. Puis duel tour par tour contre le champion."
+        },
+        {
+          "id": "clue_faveur_hugues_baux",
+          "solution": "Victoire de Locksley : faveur du Sire (flag_faveur_baux). Retirée en ch4_s5."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [23, 6],
+      "arrive": [1, 7],
+      "facing": "left",
+      "kind": "stairs"
+    }
+  ]
+}

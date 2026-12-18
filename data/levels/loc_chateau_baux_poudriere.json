@@ -1,0 +1,67 @@
+{
+  "id": "loc_chateau_baux_poudriere",
+  "name": "Poudrière du château des Baux",
+  "chapter": "ch4",
+  "kind": "dungeon",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "b": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Un tonneau de poudre noire, bouché de cire.",
+    "D": "interieurs:floor_stone_a+interieurs:door|stairs|text=La porte vers les geôles. Elle a été ouverte de l'intérieur.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Poudrière",
+      "tiles": [
+        "TTTTTTTTTTTT",
+        "#..bb...bb.#",
+        "#.b.......b#",
+        "#....bb....#",
+        "#..@.....bb#",
+        "#.........b#",
+        "#..b.......#",
+        "#..........D",
+        "TTTTTTTTTTTT"
+      ],
+      "encounters": [
+        {
+          "zone": "vague_1",
+          "enemies": ["garde_des_baux", "garde_des_baux"],
+          "rate": null
+        },
+        {
+          "zone": "vague_2",
+          "enemies": ["garde_des_baux", "garde_des_baux"],
+          "rate": null
+        },
+        {
+          "zone": "vague_3",
+          "enemies": ["garde_des_baux", "garde_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_incendie_minuteur",
+          "solution": "Doser la poudre noire tonneau par tonneau, puis choisir la longueur de la mèche. Minuteur indulgent, essais illimités. Vagues de gardes pendant l'énigme.",
+          "requires": "poudre_noire, meche_lente"
+        },
+        {
+          "id": "clue_secret_nedjm_poudre",
+          "solution": "Nedjm explique son dosage. Résolu en ch4_s7."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_geoles",
+      "at": [11, 7],
+      "arrive": [14, 6],
+      "facing": "right",
+      "kind": "stairs"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "loc_carte_monde_provence",
+  "name": "Routes de Provence (carte du monde)",
+  "chapter": "ch3",
+  "kind": "overworld",
+  "legend": {
+    "m": "carte_monde:mer_a|solid",
+    "M": "carte_monde:montagne|solid",
+    "R": "carte_monde:chateau_rocher|solid|text=Le rocher des Baux. Le château se devine au sommet.",
+    "f": "carte_monde:foret_pins|solid",
+    "P": "carte_monde:route_v|stairs|text=Un sentier monte vers le rocher des Baux.",
+    "A": "carte_monde:route_croisement|stairs|text=L'auberge de grand chemin. Une enseigne grince au vent.",
+    "T": "carte_monde:tour_guet|stairs|text=Derrière les pins, une palissade et des fumées : un camp d'écorcheurs.",
+    "X": "carte_monde:village|stairs|text=Le village-étape. La cloche de la chapelle sonne.",
+    "V": "carte_monde:marseille|stairs|text=Les remparts de Marseille.",
+    "C": "carte_monde:plaine+interieurs:chest|solid|chest|text=Un coffre caché dans les herbes.",
+    "c": "carte_monde:collines",
+    "g": "carte_monde:garrigue",
+    "p": "carte_monde:plage",
+    ".": "carte_monde:plaine",
+    "h": "carte_monde:route_h",
+    "v": "carte_monde:route_v",
+    "x": "carte_monde:route_ne",
+    "y": "carte_monde:route_no",
+    "z": "carte_monde:route_se",
+    "k": "carte_monde:route_so",
+    "@": "spawn|carte_monde:route_v"
+  },
+  "floors": [
+    {
+      "name": "Routes de Provence",
+      "tiles": [
+        "mmmmMMMMmmmmmmmmmmcccccccccccmmm",
+        "mmMMMMmmmmmmmmmmmmccccRcccccmmmm",
+        "mmmmmmmmmmmmmmmmmcccccPcccccmmmm",
+        "mmccccfffffffffcccccccvcccccmmmm",
+        "mmccccfffffffffcccccccvcccccmmmm",
+        "mmccccfffffffffcccccccvcccccmmmm",
+        "mmccccfffffffffcccccccvcccccmmmm",
+        "mmggggfffffffffgggggggvgggggmmmm",
+        "mmggggffffTffffgggggggvgggggmmmm",
+        "mmggggffffvffffgggggggvgggggmmmm",
+        "mmggggffffvffffgggggggvgggggmmmm",
+        "mmgggg....v...........v.....mmmm",
+        "mmggggggggAhhhhhhhhhhhX.....mmmm",
+        "mmgzhhhhhhy..................mmm",
+        "mmpvgggggg................C.mmmm",
+        "mmp@gggggg...C..............mmmm",
+        "mmpVgggggg..................mmmm",
+        "mmpppppppp..................mmmm",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+      ],
+      "npcs": [
+        {
+          "id": "npc_colporteur_route",
+          "at": [15, 11],
+          "sprite": "colporteur_route",
+          "facing": "down",
+          "dialogue": "Des vivres, des cordes, des nouvelles ! Les écorcheurs rôdent vers le nord."
+        }
+      ],
+      "chests": [
+        {"at": [13, 15], "item": "potion_d_herbes"},
+        {"at": [26, 14], "item": "dague_de_marche"}
+      ],
+      "encounters": [
+        {"zone": "garrigue_sud", "enemies": ["loup_garrigue", "loup_garrigue"], "rate": 0.08},
+        {"zone": "garrigue_nord", "enemies": ["sanglier_garrigue"], "rate": 0.08},
+        {"zone": "plaine_centrale", "enemies": ["loup_garrigue", "sanglier_garrigue"], "rate": 0.08},
+        {"zone": "bois_de_pins", "enemies": ["loup_garrigue", "loup_garrigue"], "rate": 0.08},
+        {"zone": "route_du_camp", "enemies": ["ecorcheur", "ecorcheur"], "rate": 0.08}
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_porte_marseille",
+      "at": [3, 16],
+      "arrive": [7, 1],
+      "facing": "down",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_auberge_grand_chemin",
+      "at": [10, 12],
+      "arrive": [7, 9],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "ch3_s2 : zone de l'auberge ouverte (seuil de progression ou de niveau à fixer)"
+    },
+    {
+      "to": "loc_camp_ecorcheurs",
+      "at": [10, 8],
+      "arrive": [10, 13],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_auberge_rumeurs (ch3_s3 terminée)"
+    },
+    {
+      "to": "loc_village_etape",
+      "at": [22, 12],
+      "arrive": [10, 11],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_palissade_detruite (ch3_s4 ; ch3_s5 facultatif)"
+    },
+    {
+      "to": "loc_pied_des_baux",
+      "at": [22, 2],
+      "arrive": [8, 10],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_deguisements_obtenus et flag_guide_parti (ch3_s6)"
+    }
+  ]
+}

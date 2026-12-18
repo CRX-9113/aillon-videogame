@@ -1,0 +1,71 @@
+{
+  "id": "loc_auberge_grand_chemin",
+  "name": "Auberge de grand chemin",
+  "chapter": "ch3",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "d": "interieurs:floor_stone_a+interieurs:desk|solid|text=Le comptoir de l'aubergiste. Odeur de soupe et de feu de bois.",
+    "F": "interieurs:floor_stone_a+interieurs:fireplace|solid|text=Le feu crépite. La salle est chaude.",
+    "B": "interieurs:floor_wood+interieurs:bed_head|solid|text=Un lit de voyageur, garni de paille fraîche.",
+    "b": "interieurs:floor_wood+interieurs:bed_foot|solid",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une table de chêne, encore chargée de gobelets.",
+    "R": "interieurs:floor_stone_a+interieurs:table|solid|text=La grande table. Le groupe s'y installe pour parler.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "o": "interieurs:floor_wood+interieurs:barrel|solid|text=Un tonnelet de vin aigre.",
+    "S": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=La porte de la cour, vers la route.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Salle commune",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "#..dd..F.#.BB..#",
+        "#........#.bb..#",
+        "#........#.....#",
+        "#.c.t.c........#",
+        "#..............#",
+        "#.c.t.c.....o..#",
+        "#.......R......#",
+        "#.......c......#",
+        "#......@.......#",
+        "TTTTTTTSTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_aubergiste_grand_chemin",
+          "at": [3, 2],
+          "sprite": "aubergiste_grand_chemin",
+          "facing": "up",
+          "dialogue": "Repos complet pour quelques deniers. Et si vous voulez des nouvelles, la route en charrie."
+        },
+        {
+          "id": "npc_voyageur_rumeurs",
+          "at": [12, 5],
+          "sprite": "voyageur_rumeurs",
+          "facing": "left",
+          "dialogue": "Le sire des Baux se meurt, dit-on. On cherche un médecin jusqu'aux cours voisines."
+        },
+        {
+          "id": "npc_guide_provence",
+          "at": [5, 9],
+          "sprite": "guide_provence",
+          "facing": "up",
+          "dialogue": "Je m'occupe des mules. Mangez, reposez-vous, la route est longue."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_carte_monde_provence",
+      "at": [7, 10],
+      "arrive": [10, 13],
+      "facing": "up",
+      "kind": "stairs"
+    }
+  ]
+}

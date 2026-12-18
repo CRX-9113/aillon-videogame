@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: approved
 chapter: ch1
 level: loc_quais_vieux_port, loc_hotel_viguier, loc_ruelle_embuscade, loc_maison_rdv_vicomte, loc_rue_tanneurs
 ---

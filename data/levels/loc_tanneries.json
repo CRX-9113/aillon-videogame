@@ -1,0 +1,119 @@
+{
+  "id": "loc_tanneries",
+  "name": "Les Tanneries",
+  "chapter": "ch2",
+  "kind": "dungeon",
+  "legend": {
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "B": "ruelles_cour:mur_pierre_milieu|solid",
+    "o": "interieurs:floor_stone_a",
+    "m": "interieurs:floor_stone_b",
+    "b": "interieurs:floor_wood",
+    "G": "ruelles_cour:porte_ouverte|stairs|text=Le seuil de l'atelier familial. Des peaux sèchent près de la porte.",
+    "D": "interieurs:floor_stone_a+interieurs:door|solid|door|key=cle_atelier_madeleine|text=Une porte verrouillée. De l'autre côté, une odeur d'alun.",
+    "R": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Des étoffes pliées par couleurs, du rouge au brun.",
+    "K": "interieurs:floor_stone_b+interieurs:barrel|solid|text=Un tonneau d'alun. Le couvercle est mal fermé.",
+    "X": "interieurs:floor_stone_b+interieurs:chest|solid|chest",
+    "Y": "interieurs:floor_wood+interieurs:chest|solid|chest",
+    "t": "interieurs:floor_wood+interieurs:desk|solid|text=Le bureau du syndic. Des registres ouverts, abandonnés en hâte.",
+    "c": "interieurs:floor_wood+interieurs:chair|solid",
+    "T": "ruelles_cour:terre_battue+ruelles_cour:tonneau|solid|text=Une cuve de tanneur, pleine d'un liquide sombre.",
+    "L": "ruelles_cour:pave_humide_1+ruelles_cour:linge|solid|text=Des peaux tendues sur des cordes, à sécher.",
+    "Q": "ruelles_cour:pave_humide_1+ruelles_cour:puits|solid|text=Un puits. L'eau a un goût de fer.",
+    "s": "ruelles_cour:pave_humide_1+ruelles_cour:sang_seche|text=Une tache brune, déjà sèche, sur les pavés.",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_humide_2",
+    ";": "ruelles_cour:pave_humide_3",
+    "p": "ruelles_cour:pave_clair",
+    "f": "ruelles_cour:pave_flaque",
+    "e": "ruelles_cour:terre_battue",
+    "S": "ruelles_cour:arche|stairs",
+    "@": "spawn|ruelles_cour:pave_humide_1"
+  },
+  "floors": [
+    {
+      "name": "Cour, atelier, magasin et bureau",
+      "tiles": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "AoRoooooBmRmmmKmBbbtbbbbbA",
+        "AoooooooBmmmmmmmBbcbbbbbbA",
+        "AoooooooDmmXmmmmBbbbbbYbbA",
+        "AoooooooBmmmKmmmBbbbbbbbbA",
+        "AoooooooBmmmmmmmBbbbbbbbbA",
+        "AAAGAAAAAAAAAAAAAAAAGAAAAA",
+        "A.,.;.TT.,.;e...p,.;.,..TA",
+        "A..e.,.L..;.f..,..p.,.;..A",
+        "A,..p..T.,..;.,e..f.;..p,A",
+        "Ap.,.;..,.e.,..;.,..p.f..A",
+        "S.,.p;..,.e..;..Tf.,.p,..A",
+        "A.,..;.Q..,..p.;.,.e..s.,A",
+        "A..;.,.p..,..f;e.,..T.,..A",
+        "AAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "npcs": [
+        {
+          "id": "npc_aurelien",
+          "at": [13, 10],
+          "sprite": "aurelien",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Messire viguier. Guilhem d'Ussel. Vous venez chez moi à pareille heure ?"
+        },
+        {
+          "id": "npc_constance",
+          "at": [4, 12],
+          "sprite": "constance",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "Tu l'as laissée entrer dans leur piège. Cela suffit."
+        }
+      ],
+      "chests": [
+        {
+          "at": [11, 3],
+          "item": "registre_corporation"
+        },
+        {
+          "at": [22, 3],
+          "item": "lettre_promesse_siege"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "cour_vague_1",
+          "enemies": ["homme_corporation", "homme_corporation"],
+          "rate": null
+        },
+        {
+          "zone": "cour_vague_2",
+          "enemies": ["homme_corporation", "homme_corporation_aguerri"],
+          "rate": null
+        },
+        {
+          "zone": "cour_vague_3_a_calibrer",
+          "enemies": ["homme_corporation", "homme_corporation"],
+          "rate": null
+        },
+        {
+          "zone": "arene_boss_phase_1",
+          "enemies": ["aurelien", "homme_corporation", "homme_corporation"],
+          "rate": null
+        },
+        {
+          "zone": "arene_boss_phase_2",
+          "enemies": ["homme_corporation_aguerri", "homme_corporation_aguerri", "aurelien"],
+          "rate": null
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_rue_tanneurs_ch5",
+      "at": [0, 11],
+      "arrive": [1, 5],
+      "facing": "right",
+      "kind": "stairs"
+    }
+  ]
+}

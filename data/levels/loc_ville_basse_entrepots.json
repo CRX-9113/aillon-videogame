@@ -1,0 +1,88 @@
+{
+  "id": "loc_ville_basse_entrepots",
+  "name": "Entrepôts de la Ville Basse",
+  "chapter": "ch2",
+  "kind": "overworld",
+  "legend": {
+    "F": "vieux_port:facade|solid|text=Le mur d'un entrepôt. Des marques génoises peintes en rouge.",
+    "W": "ruelles_cour:fenetre_volets|solid|text=Des volets clos. Quelqu'un les a fermés en hâte.",
+    "D": "vieux_port:porte|stairs|text=Une porte de bois. Des marques génoises au-dessus.",
+    ".": "vieux_port:pave_a",
+    ",": "vieux_port:pave_b",
+    "q": "vieux_port:quai_plein",
+    "e": "vieux_port:eau_a|solid|text=L'eau du bassin, sombre et calme.",
+    "h": "vieux_port:ponton_h|text=Un ponton de bois qui plie sous le pas.",
+    "C": "vieux_port:caisse|solid|text=Des caisses marquées d'une croix génoise.",
+    "G": "vieux_port:pile_caisses|solid|text=Des caisses empilées, bâchées.",
+    "b": "vieux_port:bollard|solid",
+    "T": "vieux_port:tonneau|solid|text=Un tonneau de goudron.",
+    "L": "vieux_port:filet|solid|text=Des filets de pêche qui sèchent.",
+    ";": "vieux_port:pave_b",
+    "A": "ruelles_cour:arche|stairs"
+  },
+  "floors": [
+    {
+      "name": "Entrepôts",
+      "tiles": [
+        "FFFFFFFFFFFFFFFFFFFFFF",
+        "FWFFFWFFFFFFWFFFFWFFFF",
+        "FFFFDFFFFFFFFFFFFFFFFF",
+        "..,..C..,...G..L..qqqq",
+        ".;...T....;....bh.....",
+        ".,....,.....h......G..",
+        "A.,........;....b...L.",
+        "..,.....T..........GG.",
+        "..,...CC.....q.qqqq..A",
+        "eeeeeeeeeeeqqqqqeeeeee",
+        "eeeeeeeeeeeeeeeeeeeeee",
+        "eeeeeeeeeeeeeeeeeeeeee"
+      ],
+      "npcs": [
+        {
+          "id": "npc_ecuyer_felon",
+          "at": [8, 4],
+          "sprite": "ecuyer_felon",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Je... j'ai besoin d'argent, messires ! Je dois aux gars du port !"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "entrepots_acculee",
+          "enemies": [
+            "ruffian_bas_fonds",
+            "ruffian_bas_fonds",
+            "ruffian_bas_fonds"
+          ],
+          "rate": null
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [0, 6],
+      "arrive": [20, 5],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_rue_tanneurs",
+      "at": [21, 8],
+      "arrive": [1, 5],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "après le combat de ch2_s2"
+    },
+    {
+      "to": "loc_entrepot_contrebandiers",
+      "at": [4, 2],
+      "arrive": [8, 8],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_annexe_caves_debloquee (avertissement : zone facultative, OUI / NON)"
+    }
+  ]
+}

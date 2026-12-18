@@ -1,0 +1,98 @@
+{
+  "id": "loc_chateau_baux_donjon",
+  "name": "Donjon du château des Baux",
+  "chapter": "ch4",
+  "kind": "dungeon",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "C": "interieurs:floor_stone_a+interieurs:chest|solid|chest|text=Le coffre de Rostang.",
+    "G": "interieurs:window|solid|text=Une grille de fer, cadenassée.",
+    "S": "interieurs:floor_stone_a+interieurs:door|stairs|door|key=cle_donjon|text=Une porte renforcée. Elle exige la clé du donjon.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Donjon",
+      "tiles": [
+        "TTTTTTTTTTTTTT",
+        "T............T",
+        "T...........CT",
+        "T............T",
+        "T............T",
+        "T............T",
+        "######.#######",
+        "S@...........T",
+        "##G###########",
+        "#.....########",
+        "#.....########",
+        "#.....########",
+        "#.....########",
+        "##############"
+      ],
+      "npcs": [
+        {
+          "id": "npc_roncelin",
+          "at": [3, 10],
+          "sprite": "npc_roncelin",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Pitié ! Ne me tuez pas ! ... Guilhem ? Vous êtes venu."
+        },
+        {
+          "id": "npc_rostang_des_baux",
+          "at": [6, 2],
+          "sprite": "npc_rostang_des_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "L'homme à la vielle. Je t'attendais."
+        }
+      ],
+      "chests": [
+        {
+          "at": [12, 2],
+          "item": "quittance_scellee"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "soutien_phase_1",
+          "enemies": ["garde_des_baux", "garde_des_baux"],
+          "rate": null
+        },
+        {
+          "zone": "salle_haute_boss",
+          "enemies": ["rostang_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "cellule_roncelin",
+          "solution": "Ouvrir la grille cadenassée avec cle_donjon. Roncelin, libéré, donne un récit partiel (ch4_s8).",
+          "requires": "cle_donjon"
+        },
+        {
+          "id": "clue_temoignage_rostang",
+          "solution": "Confrontation : Guilhem reconnaît l'homme du raid. Témoignage confirmé (ch4_s9). Mention rituelle de Madeleine, hors-champ."
+        },
+        {
+          "id": "clue_sceau_corporation",
+          "solution": "Examiner le coffre : quittance scellée au couteau à écharner sur peau tendue. Introduit en ch4_s9.",
+          "requires": "quittance_scellee"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_etages",
+      "at": [0, 7],
+      "arrive": [20, 7],
+      "facing": "left",
+      "kind": "stairs",
+      "condition": "porte renforcée : cle_donjon"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "loc_chateau_baux_remparts",
+  "name": "Remparts du château des Baux",
+  "chapter": "ch4",
+  "kind": "dungeon",
+  "legend": {
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "B": "ruelles_cour:mur_pierre_milieu|solid",
+    "C": "ruelles_cour:mur_pierre_bas|solid|text=Le parapet extérieur.",
+    "W": "ruelles_cour:fenetre_volets|solid|text=Une fenêtre de la tour. Une silhouette s'y tient, immobile.",
+    ".": "ruelles_cour:pave_clair",
+    ",": "ruelles_cour:pave_humide_2",
+    "f": "ruelles_cour:pave_flaque",
+    "E": "ruelles_cour:escalier_haut|solid|text=Un escalier qui monte vers la tour. Il faut le barrer.",
+    "S": "ruelles_cour:arche|stairs|text=Un escalier vers la basse-cour.",
+    "P": "ruelles_cour:porte_fermee|stairs|text=La poterne du rempart, ouverte par Anna.",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Chemin de ronde",
+      "tiles": [
+        "AAAAAAAAAAAAAAAAAAAAAAAA",
+        "BBBBBBBBBBBBBBBBBBBWBBBB",
+        "S@,........,.........,..",
+        "..........f.............",
+        ".....E.......,..........",
+        "...,......,.........,..P",
+        "...........f.......,....",
+        "..,.........,.......f...",
+        "BBBBBBBBBBBBBBBBBBBBBBBB",
+        "CCCCCCCCCCCCCCCCCCCCCCCC"
+      ],
+      "npcs": [
+        {
+          "id": "npc_baralle",
+          "at": [19, 2],
+          "sprite": "npc_baralle",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Aperçue de loin. Hors dialogue."
+        },
+        {
+          "id": "npc_roncelin_escorte",
+          "at": [3, 4],
+          "sprite": "npc_roncelin",
+          "facing": "right",
+          "behavior": "escorte",
+          "dialogue": "Ne me laissez pas ici !"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "fuite_remparts",
+          "enemies": ["garde_des_baux", "archer_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "barrage_escalier",
+          "solution": "Nedjm utilise feu_persan pour barrer l'escalier E et couper la poursuite.",
+          "requires": "feu_persan"
+        },
+        {
+          "id": "clue_plan_infiltration",
+          "solution": "Résolu à la poterne : « Le plan a tenu. À peu près. » (ch4_s10)"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [0, 2],
+      "arrive": [2, 2],
+      "facing": "right",
+      "kind": "stairs"
+    },
+    {
+      "to": "hors_chateau_ch5",
+      "at": [23, 5],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "poterne ; fin de ch4 (sv_ch4_fin). Destination à définir avec ch5."
+    }
+  ]
+}

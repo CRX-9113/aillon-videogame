@@ -1,0 +1,73 @@
+{
+  "id": "loc_place_saltimbanques",
+  "name": "Place des saltimbanques",
+  "chapter": "ch2",
+  "kind": "overworld",
+  "legend": {
+    "M": "ruelles_cour:mur_enduit|solid",
+    "W": "ruelles_cour:fenetre_volets|solid|text=Des volets ouverts. Un enfant regarde le spectacle.",
+    "V": "vieux_port:facade|solid|text=Le flanc peint du chariot de la troupe.",
+    "U": "ruelles_cour:fenetre_ouverte|solid|text=La lucarne du chariot, assez étroite pour une silhouette menue.",
+    "Q": "ruelles_cour:porte_fermee|solid|text=La porte du chariot, verrouillée de l'intérieur.",
+    ".": "ruelles_cour:pave_clair",
+    ";": "ruelles_cour:pave_ombre",
+    ",": "ruelles_cour:terre_battue",
+    "E": "ruelles_cour:etal_bordeaux|solid|text=Des tréteaux et une étoffe pourpre. Des tambourins sont posés dessus.",
+    "O": "ruelles_cour:etal_ocre|solid|text=Des tambourins et des cerceaux de bois.",
+    "P": "ruelles_cour:pot_plantes|solid",
+    "Z": "vieux_port:filet|solid|text=Une corde tendue entre deux poteaux, basse. La danseuse s'y tient.",
+    "A": "ruelles_cour:arche|stairs",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Place",
+      "tiles": [
+        "MMMMMMMMMMMMMMMMMM",
+        "MWMMMMMWMMMMWMMMMM",
+        "MMMMMMMMMMMVUVVMMM",
+        "MMMMMMMMMMMVVQVMMM",
+        "M.,..E..;.O...P..M",
+        "M..Z..,....;..,..A",
+        "M.....E..O....P..M",
+        "M..,..;..@,..,...M",
+        "M....,...;.......M",
+        "MMMMMMMMMMMMMMMMMM"
+      ],
+      "npcs": [],
+      "encounters": [
+        {
+          "zone": "encerclement_place",
+          "enemies": [
+            "ruffian_bas_fonds",
+            "ruffian_bas_fonds",
+            "ruffian_bas_fonds"
+          ],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_vol_a_la_tire",
+          "solution": "Tutoriel : voler la bourse du ruffian porteur, à portée, guidé par Bartoloméo.",
+          "requires": "bartolomeo"
+        },
+        {
+          "id": "mech_franchissement_anna",
+          "solution": "Anna se glisse par la lucarne U du chariot, ouvre la porte Q de l'intérieur et rend leur coffre à Bartoloméo.",
+          "requires": "anna_maria"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [17, 5],
+      "arrive": [1, 6],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "flag_locksley_recrute (entrée de ch2_s3)"
+    }
+  ]
+}

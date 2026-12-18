@@ -1,0 +1,63 @@
+{
+  "id": "loc_pied_des_baux",
+  "name": "Pied des Baux",
+  "chapter": "ch3",
+  "kind": "overworld",
+  "legend": {
+    "M": "carte_monde:montagne|solid",
+    "G": "carte_monde:chateau_rocher|solid|text=Le rocher des Baux. Le château domine la vallée.",
+    "c": "carte_monde:collines",
+    "v": "carte_monde:route_v",
+    "h": "carte_monde:route_h",
+    "x": "carte_monde:route_ne",
+    "y": "carte_monde:route_no",
+    "z": "carte_monde:route_se",
+    "k": "carte_monde:route_so",
+    "S": "carte_monde:route_v|stairs|text=Le sentier descend vers la route de Provence. Le retour est encore possible.",
+    "@": "spawn|carte_monde:route_v"
+  },
+  "floors": [
+    {
+      "name": "Lacet vers le rocher",
+      "tiles": [
+        "MMMMMMMGMMMMMMMM",
+        "MMMMMMMvMMMMMMMM",
+        "cccccccvcccccccc",
+        "cccccccxhhhhkccc",
+        "ccccccccccccvccc",
+        "ccccccccccccvccc",
+        "ccczhhhhhhhhyccc",
+        "cccvcccccccccccc",
+        "cccvcccccccccccc",
+        "cccxhhhhkccccccc",
+        "cccccccc@ccccccc",
+        "ccccccccSccccccc"
+      ],
+      "npcs": [
+        {
+          "id": "hugues_de_fer",
+          "at": [9, 2],
+          "sprite": "hugues_de_fer",
+          "facing": "down",
+          "dialogue": "Mon visage est connu d'ici aux Baux. Je vous suivrai de loin."
+        },
+        {
+          "id": "npc_villageois_etape",
+          "at": [4, 8],
+          "sprite": "villageois_etape",
+          "facing": "right",
+          "dialogue": "Le château est solide, et les geôles sont sous la grande salle, dit-on."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_carte_monde_provence",
+      "at": [8, 11],
+      "arrive": [22, 3],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "loc_chateau_baux_grande_salle",
+  "name": "Grande salle du château des Baux",
+  "chapter": "ch4",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "e": "interieurs:floor_wood|text=L'estrade du spectacle. Les planches sonnent sous les pas.",
+    "W": "interieurs:window|solid|text=Une fenêtre haute. Le vent d'ouest entre par la fente.",
+    "K": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Vaisselle et pichets de la cuisine.",
+    "E": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=Un escalier de service, derrière les cuisines. Il descend vers les étages.",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une longue table couverte de plats froids.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "P": "interieurs:floor_stone_a+interieurs:pew|solid|text=Un banc de convives.",
+    "C": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Un tonneau de vin.",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    "=": "interieurs:rug_center",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "S": "interieurs:floor_stone_a+interieurs:door|stairs|text=La porte de la grande salle, côté basse-cour.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Grande salle",
+      "tiles": [
+        "TTTTTTTTTTTTTTTTTTTT",
+        "#W.....eeeeee..#KKK#",
+        "#......eeeeee..#...#",
+        "#......eeeeee..#..E#",
+        "#.tc...tc...tc.....#",
+        "#......^^^^^^......#",
+        "S......<====>......#",
+        "#......vvvvvv......#",
+        "#..C.........C.....#",
+        "#.........@........#",
+        "#..P.........P.....#",
+        "TTTTTTTTTTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_baralle",
+          "at": [10, 4],
+          "sprite": "npc_baralle",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Une dernière chanson, messire ? Je veux bien l'entendre."
+        },
+        {
+          "id": "npc_serviteur_baux_bavard",
+          "at": [17, 2],
+          "sprite": "npc_serviteur_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Les geôles ? Juste sous nos pieds. Ne descendez pas."
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_spectacle",
+          "solution": "Mini-jeu de rythme et choix de réplique (trois numéros). Réussite = flag_spectacle_reussi (bonus : indulgence des gardes en ch4_s6). Échec : rejouer le morceau."
+        },
+        {
+          "id": "clue_plan_chateau_rumeurs",
+          "solution": "Interroger le serviteur bavard : les geôles sont sous la salle. Résolu en ch4_s3."
+        },
+        {
+          "id": "clue_plan_geoles",
+          "solution": "Repérer l'escalier de service derrière les cuisines (E). Plan des geôles mémorisé."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [0, 6],
+      "arrive": [22, 7],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_etages",
+      "at": [18, 3],
+      "arrive": [18, 1],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "escalier de service ; descente vers les étages (ch4_s6)"
+    }
+  ]
+}

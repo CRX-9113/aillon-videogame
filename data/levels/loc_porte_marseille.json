@@ -1,0 +1,63 @@
+{
+  "id": "loc_porte_marseille",
+  "name": "Porte de Marseille",
+  "chapter": "ch3",
+  "kind": "overworld",
+  "legend": {
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "B": "ruelles_cour:mur_pierre_milieu|solid",
+    "W": "ruelles_cour:mur_enduit|solid|text=Les maisons de la porte. Des voix d'hommes d'armes derrière les volets.",
+    "T": "ruelles_cour:pave_clair+carte_monde:tour_guet|solid|text=Une tour de guet. Un garde y surveille la route.",
+    "S": "ruelles_cour:arche|stairs|text=La porte de Marseille, ouverte. La route de Provence s'étend au-delà.",
+    "C": "ruelles_cour:pave_clair+interieurs:chest|solid|chest|text=Une charrette bâchée : vivres, cordes, une fiole d'herbes.",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_clair",
+    ";": "ruelles_cour:pave_humide_3",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Porte",
+      "tiles": [
+        "AAAAAAASAAAAAAAA",
+        "BBBBBBB.BBBBBBBB",
+        ".,.;.,..,.;.,..,",
+        "W,.T.,..C..;.,.W",
+        "W.,..;..,...,..W",
+        "W.,...,..,..;.,W",
+        "W;.,..,.;.,..,.W",
+        "W..,.;...,..,..W",
+        "W.,...@..;.,...W",
+        "AAAAAAAAAAAAAAAA"
+      ],
+      "npcs": [
+        {
+          "id": "npc_garde_porte",
+          "at": [4, 2],
+          "sprite": "garde_porte",
+          "facing": "down",
+          "dialogue": "Le sire des Baux ? Ses hommes ne passent plus sans laissez-passer. Bonne route, messires."
+        },
+        {
+          "id": "npc_guide_provence",
+          "at": [9, 6],
+          "sprite": "guide_provence",
+          "facing": "up",
+          "dialogue": "Bien le bonjour, la troupe ! Je connais chaque ornière d'ici aux Baux."
+        }
+      ],
+      "chests": [
+        {"at": [8, 3], "item": "potion_d_herbes"}
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_carte_monde_provence",
+      "at": [7, 0],
+      "arrive": [3, 15],
+      "facing": "up",
+      "kind": "stairs"
+    }
+  ]
+}

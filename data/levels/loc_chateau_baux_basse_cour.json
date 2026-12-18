@@ -1,0 +1,145 @@
+{
+  "id": "loc_chateau_baux_basse_cour",
+  "name": "Basse-cour du château des Baux",
+  "chapter": "ch4",
+  "kind": "hub",
+  "legend": {
+    "A": "ruelles_cour:mur_pierre_haut|solid",
+    "B": "ruelles_cour:mur_pierre_milieu|solid",
+    "C": "ruelles_cour:mur_pierre_bas|solid",
+    "G": "ruelles_cour:porte_fermee|solid|text=La herse de l'entrée est levée. Des sentinelles surveillent la porte.",
+    ".": "ruelles_cour:pave_clair",
+    ",": "ruelles_cour:terre_cailloux",
+    "h": "ruelles_cour:herbe_cour",
+    "Q": "ruelles_cour:puits|solid|text=Le puits de la basse-cour. L'eau est fraîche.",
+    "L": "ruelles_cour:linge|solid|text=Des draps de lessive sèchent au vent.",
+    "T": "ruelles_cour:tonneau|solid|text=Des tonneaux de vin, cerclés de fer.",
+    "V": "ruelles_cour:pot_plantes|solid",
+    "N": "ruelles_cour:olivier|solid|text=Un olivier tordu par le mistral.",
+    "K": "vieux_port:caisse|solid|text=Des caisses d'avoine pour les écuries.",
+    "S": "ruelles_cour:porte_ouverte|stairs|text=Une porte ouverte. Elle mène au logis du Sire.",
+    "E": "ruelles_cour:escalier_haut|stairs|text=Un escalier de pierre qui monte vers les étages du logis.",
+    "R": "ruelles_cour:escalier_bas|stairs|text=Un escalier étroit qui monte vers le chemin de ronde.",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Basse-cour",
+      "tiles": [
+        "AAAAAAAAAAAAAAAAAAAAAAAA",
+        "BBBBSBBBBBBBBBBBBBBEBBBB",
+        "BR.....................B",
+        "B.h..L......VV....h....B",
+        "B.,....Q..........,....B",
+        "B.h....,.........T.....B",
+        "B......................B",
+        "S......,....h..........S",
+        "B.....L........,.......B",
+        "B..K.......h.....N.....B",
+        "B.h........,...........B",
+        "B......T....@....,.....S",
+        "B.N....h.........K.....B",
+        "CCCCCCCCCCCGGCCCCCCCCCCC"
+      ],
+      "npcs": [
+        {
+          "id": "npc_intendant_baux",
+          "at": [4, 3],
+          "sprite": "npc_intendant_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Un médecin ? Le Ciel vous envoie. Le Sire souffre. Suivez-moi."
+        },
+        {
+          "id": "npc_serviteur_baux",
+          "at": [17, 8],
+          "sprite": "npc_serviteur_baux",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Le Sire a promis un prix à l'archer. Tout le monde en parle."
+        },
+        {
+          "id": "npc_serviteur_baux_2",
+          "at": [6, 10],
+          "sprite": "npc_serviteur_baux",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Le spectacle commence ce soir, dans la grande salle. Et le concours aux lices, demain."
+        },
+        {
+          "id": "npc_garde_insigne",
+          "at": [13, 6],
+          "sprite": "npc_garde_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Halte. Passez votre chemin, je n'ai pas d'ordre pour les saltimbanques."
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "fuite_basse_cour",
+          "enemies": ["garde_des_baux", "garde_des_baux"],
+          "rate": null
+        },
+        {
+          "zone": "fuite_basse_cour_renfort",
+          "enemies": ["archer_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "clue_insigne_baux_ecorcheur",
+          "solution": "Examiner le garde : l'insigne cousu est identique à item_insigne_des_baux. Résolu en ch4_s1."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_appartements",
+      "at": [4, 1],
+      "arrive": [4, 9],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_grande_salle",
+      "at": [23, 7],
+      "arrive": [1, 6],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_lices",
+      "at": [0, 7],
+      "arrive": [22, 6],
+      "facing": "right",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_salle_armes",
+      "at": [23, 11],
+      "arrive": [1, 5],
+      "facing": "left",
+      "kind": "stairs",
+      "condition": "porte de service (ch4_s1 : accès libre)"
+    },
+    {
+      "to": "loc_chateau_baux_etages",
+      "at": [19, 1],
+      "arrive": [10, 12],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "flag_hugues_fer_capture (ch4_s6 : ouvert après la capture)"
+    },
+    {
+      "to": "loc_chateau_baux_remparts",
+      "at": [1, 2],
+      "arrive": [1, 2],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "ch4_s10 : la fuite passe par les remparts"
+    }
+  ]
+}

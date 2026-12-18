@@ -1,0 +1,96 @@
+{
+  "id": "loc_chateau_baux_appartements",
+  "name": "Appartements du Sire",
+  "chapter": "ch4",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    ",": "interieurs:floor_stone_b",
+    "K": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Des flacons et des fioles alignés. Averroès en reconnaît plusieurs.",
+    "W": "interieurs:window|solid|text=Les rideaux sont tirés. On devine les toits de la ville.",
+    "F": "interieurs:floor_stone_a+interieurs:fireplace|solid|text=Braises basses. L'odeur de cire flotte dans la chambre.",
+    "B": "interieurs:floor_wood+interieurs:bed_head|solid|text=Le lit du Sire. Hugues des Baux y repose, pâle et silencieux.",
+    "b": "interieurs:floor_wood+interieurs:bed_foot|solid|text=Des couvertures de laine, trop épaisses pour la saison.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une tisane refroidie dans un gobelet d'étain.",
+    "C": "interieurs:floor_stone_a+interieurs:chest|solid|text=Le coffre à remèdes du Sire. Seul Averroès sait le lire.",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    "=": "interieurs:rug_center",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "S": "interieurs:floor_stone_a+interieurs:door|stairs|text=La porte du logis, côté basse-cour.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Chambre du Sire",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "#K.W..F...W..KK#",
+        "#..,.....,.B...#",
+        "#..c.......b...#",
+        "#.,.....t......#",
+        "#....^^^^^.....#",
+        "#....<===>.....#",
+        "#....vvvvv.....#",
+        "#.........,..C.#",
+        "#......@.......#",
+        "TTTTSTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_hugues_des_baux",
+          "at": [10, 2],
+          "sprite": "npc_hugues_des_baux",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "Je ne veux que guérir. Le reste attendra."
+        },
+        {
+          "id": "npc_baralle",
+          "at": [6, 4],
+          "sprite": "npc_baralle",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Marseille nous appartient. Mon époux le sait."
+        },
+        {
+          "id": "npc_serviteur_baux_chambre",
+          "at": [13, 6],
+          "sprite": "npc_serviteur_baux",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Le Sire dort mal. Il faut le faire boire et le laisser reposer."
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "clue_hugues_baux_malade",
+          "solution": "Consultation à choix (sommeil, fièvre, appétit). Diagnostic d'Averroès : mal de langueur (proposé, à valider).",
+          "requires": "averroes"
+        },
+        {
+          "id": "clue_fiole_somnifere",
+          "solution": "Examiner le coffre à remèdes : jusquiame mêlée d'opium, le même mélange que item_fiole_somnifere.",
+          "requires": "averroes"
+        },
+        {
+          "id": "clue_revendication_baralle",
+          "solution": "Dialogue avec npc_baralle : la vicomté revient aux Baux."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [4, 10],
+      "arrive": [4, 2],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

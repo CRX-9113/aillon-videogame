@@ -1,0 +1,84 @@
+{
+  "id": "loc_chateau_baux_geoles",
+  "name": "Geôles du château des Baux",
+  "chapter": "ch4",
+  "kind": "dungeon",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "c": "interieurs:floor_stone_b|text=Une cellule. Le sol est humide.",
+    "G": "interieurs:window|solid|text=Une grille de fer. Derrière, une cellule.",
+    "b": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Des tonneaux de vivres, à demi vides.",
+    "S": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=Un escalier qui remonte vers les étages.",
+    "D": "interieurs:floor_stone_a+interieurs:door|stairs|text=Une porte de bois renforcée. Elle mène à la poudrière.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Geôles",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "#cc#cc#cc#.....S",
+        "#GG#GG#GG#.....#",
+        "#..............#",
+        "#..b.....b.....#",
+        "#.....@........#",
+        "#..............D",
+        "TTTTTTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_bartolomeo",
+          "at": [4, 1],
+          "sprite": "bartolomeo",
+          "facing": "down",
+          "behavior": "captive",
+          "dialogue": "Ne t'inquiète pas pour moi, garçon."
+        },
+        {
+          "id": "hugues_de_fer",
+          "at": [7, 1],
+          "sprite": "hugues_de_fer",
+          "facing": "down",
+          "behavior": "captive",
+          "dialogue": "Roncelin est dans le donjon. Il y a une clé."
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "gardien_geoles",
+          "enemies": ["garde_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "clue_cellule_roncelin",
+          "solution": "Parler à Hugues de Fer à travers la grille : Roncelin est au donjon, sous bonne garde. Introduit en ch4_s6."
+        },
+        {
+          "id": "liberation_geoles",
+          "solution": "Scripté en ch4_s7 : après l'explosion, les cellules s'ouvrent. Anna et Averroès libèrent Hugues de Fer et Bartoloméo."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_etages",
+      "at": [15, 1],
+      "arrive": [1, 11],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_poudriere",
+      "at": [15, 6],
+      "arrive": [10, 7],
+      "facing": "left",
+      "kind": "stairs",
+      "condition": "passage étroit ; ouvert de l'intérieur par Anna (ch4_s7)"
+    }
+  ]
+}

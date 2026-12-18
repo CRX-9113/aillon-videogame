@@ -1,0 +1,74 @@
+{
+  "id": "loc_entrepot_contrebandiers",
+  "name": "Entrepôt aux caves",
+  "chapter": "ch2",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Par la fenêtre, on devine les quais.",
+    ".": "interieurs:floor_wood",
+    ",": "interieurs:floor_stone_b",
+    "C": "vieux_port:caisse|solid|text=Caisses marquées d'une croix génoise, ouvertes et vides.",
+    "G": "vieux_port:pile_caisses|solid|text=Des caisses empilées jusqu'aux poutres.",
+    "v": "vieux_port:eau_profonde|solid|text=Un trou béant. L'eau noire est loin en contrebas.",
+    "p": "vieux_port:ponton_h|text=Une poutre étroite au-dessus du vide.",
+    "L": "vieux_port:bollard|solid|text=Un levier rouillé, fiché dans le mur. Hors de portée.",
+    "D": "interieurs:door|solid|door|key=cle_contremaitre|text=Une trappe verrouillée. Un cadenas rouillé.",
+    "S": "interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_wood"
+  },
+  "floors": [
+    {
+      "name": "Entrepôt",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "#CC....G.....C.#",
+        "#..G...........#",
+        "#..............#",
+        "#...vvvvvvvv...#",
+        "#.ppppppppppp.L#",
+        "#...vvvvvvvv...#",
+        "#......C.......#",
+        "#.......@..,D..#",
+        "TTTTTTTTSTTTTTTT"
+      ],
+      "npcs": [],
+      "chests": [],
+      "encounters": [
+        {
+          "zone": "porteur_de_cle",
+          "enemies": [
+            "contrebandier_genois",
+            "contrebandier_genois"
+          ],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_enigme_levier",
+          "solution": "Clé : prendre la clé du contremaître sur un contrebandier (combat) et ouvrir la trappe D. Levier : Anna traverse la poutre p et actionne le levier L ; la trappe s'ouvre sans clé.",
+          "requires": "anna_maria"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse_entrepots",
+      "at": [8, 9],
+      "arrive": [4, 3],
+      "facing": "down",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_caves_contrebandiers_n1",
+      "at": [12, 8],
+      "arrive": [3, 2],
+      "facing": "down",
+      "kind": "stairs",
+      "condition": "flag_annexe_entrepot_ouvert (trappe D ouverte par la clé ou le levier)"
+    }
+  ]
+}

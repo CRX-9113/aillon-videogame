@@ -1,0 +1,93 @@
+{
+  "id": "loc_chateau_baux_salle_armes",
+  "name": "Salle d'armes du château des Baux",
+  "chapter": "ch4",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "K": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Râteliers d'armes : haches, bois de lances, boucliers.",
+    "B": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Des bois de lances en vrac.",
+    "F": "interieurs:floor_stone_a+interieurs:fireplace|solid|text=Une forge de campagne. Le feu est encore vif.",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une table de garde, couverte de dés et de gobelets.",
+    "c": "interieurs:floor_stone_a+interieurs:chair|solid",
+    "S": "interieurs:floor_stone_a+interieurs:door|stairs|text=Une porte de service, qui donne sur la basse-cour.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Salle d'armes",
+      "tiles": [
+        "TTTTTTTTTTTTTT",
+        "#KKK.....KKKK#",
+        "#............#",
+        "#..tt....tt..#",
+        "#..cc....cc..#",
+        "S............#",
+        "#.B.....F....#",
+        "#..........B.#",
+        "#.....@......#",
+        "TTTTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_hugues_des_baux",
+          "at": [6, 2],
+          "sprite": "npc_hugues_des_baux",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Vous avez volé la vicomté à ma dame."
+        },
+        {
+          "id": "npc_baralle",
+          "at": [6, 6],
+          "sprite": "npc_baralle",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Emmenez-le."
+        },
+        {
+          "id": "hugues_de_fer",
+          "at": [2, 5],
+          "sprite": "hugues_de_fer",
+          "facing": "right",
+          "behavior": "scripted",
+          "dialogue": "Je n'ai volé rien. Le vicomte a été pris."
+        },
+        {
+          "id": "npc_garde_baux_salle",
+          "at": [9, 7],
+          "sprite": "npc_garde_baux",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Seigneur ! Cet homme... c'est le chevalier de Marseille !"
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "cin_ch4_capture_hugues",
+          "solution": "Cinématique scriptée, sans choix : commandes verrouillées. Hugues de Fer est emmené aux geôles ; sauvegarde sv_ch4_apres_capture."
+        },
+        {
+          "id": "clue_accusation_vicomte",
+          "solution": "Accusation de Hugues des Baux. Introduit en ch4_s5, résolu en ch4_s8."
+        },
+        {
+          "id": "clue_baux_prevenus",
+          "solution": "Facultatif : « Les Baux savaient que nous venions ». Cause laissée ouverte jusqu'au ch5."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [0, 5],
+      "arrive": [22, 11],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "porte de service ; utilisée par A en fin de ch4_s5"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "loc_armurerie_ville_basse",
+  "name": "Armurerie de la Ville Basse",
+  "chapter": "ch2",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Par la fenêtre, le bruit des marteaux.",
+    ".": "interieurs:floor_stone_a",
+    ",": "interieurs:floor_stone_b",
+    "K": "interieurs:shelf|solid|text=Lames, cottes de mailles et gantelets rangés par taille.",
+    "d": "interieurs:desk|solid|text=Le comptoir de l'armurier. Une balance et un registre de prix.",
+    "S": "interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Boutique",
+      "tiles": [
+        "TTTTTTTTTTTT",
+        "#K..W..W..K#",
+        "#..dddd....#",
+        "#.,......,.#",
+        "#..........#",
+        "#.K......K.#",
+        "#....@.....#",
+        "TTTTTSTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_armurier",
+          "at": [8, 2],
+          "sprite": "armurier",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Un chevalier sans bonne lame, c'est un troubadour sans voix ! Regarde donc."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [5, 7],
+      "arrive": [2, 3],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

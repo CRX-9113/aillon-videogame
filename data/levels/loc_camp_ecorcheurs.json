@@ -1,0 +1,73 @@
+{
+  "id": "loc_camp_ecorcheurs",
+  "name": "Camp d'écorcheurs",
+  "chapter": "ch3",
+  "kind": "dungeon",
+  "legend": {
+    "f": "carte_monde:foret_pins|solid",
+    "g": "carte_monde:garrigue",
+    ".": "ruelles_cour:terre_battue",
+    ",": "ruelles_cour:terre_cailloux",
+    "s": "ruelles_cour:terre_battue+ruelles_cour:sang_seche",
+    "P": "ruelles_cour:mur_pierre_milieu|solid|text=Une palissade de pieux liés de cordes. Aucune brèche.",
+    "D": "ruelles_cour:mur_pierre_milieu|solid|door|key=poudre_noire|text=La palissade barre le passage. Une porte de pieux, cadenassée de l'intérieur.",
+    "W": "ruelles_cour:mur_pierre_haut|solid|text=Un enclos de pieux. Des cris s'élèvent de l'intérieur.",
+    "E": "ruelles_cour:etal_ocre|solid|text=Une tente de commandement. Des registres de solde traînent sur la table.",
+    "C": "ruelles_cour:terre_battue+interieurs:chest|solid|chest|text=Un coffre cerclé de fer, sous la tente.",
+    "K": "ruelles_cour:terre_battue+interieurs:chest|solid|chest|text=Une bourse de cuir, lourde, attachée au coffre.",
+    "S": "carte_monde:garrigue+ruelles_cour:arche|stairs|text=Le bivouac, la sortie du camp.",
+    "@": "spawn|carte_monde:garrigue"
+  },
+  "floors": [
+    {
+      "name": "Camp",
+      "tiles": [
+        "fffffffffffffWWWWWWf",
+        "ff......EEC..W....Wf",
+        "ff......EEK..W....Wf",
+        "ff...........WW.WWWf",
+        "ff..,.s..,.,..,.,.ff",
+        "ff.,..,..s.,...,.,ff",
+        "ff..s..,..,.,..,..ff",
+        "ff,.,..s.,...,.,..ff",
+        "ffPPPPPPPDPPPPPPPPff",
+        "ffgggfggggggggfgggff",
+        "ffggggggggggggggggff",
+        "ffggggfgggggfgggggff",
+        "ffggggggggggggggggff",
+        "ffgggggggg@gggggggff",
+        "ffggggfffgggggggggff",
+        "ffggggggggSgggggggff"
+      ],
+      "npcs": [
+        {
+          "id": "npc_guide_provence",
+          "at": [11, 14],
+          "sprite": "guide_provence",
+          "facing": "up",
+          "dialogue": "Moi, je ne me bats pas. Je garde les chevaux."
+        }
+      ],
+      "chests": [
+        {"at": [10, 1], "item": "insigne_des_baux"},
+        {"at": [10, 2], "item": "bourse_deniers_neufs"}
+      ],
+      "encounters": [
+        {"zone": "guetteurs_palissade", "enemies": ["ecorcheur_archer", "ecorcheur_archer"], "rate": null},
+        {"zone": "cour_vague_1", "enemies": ["ecorcheur", "ecorcheur", "ecorcheur_archer"], "rate": null},
+        {"zone": "cour_vague_2", "enemies": ["ecorcheur", "ecorcheur_archer"], "rate": null},
+        {"zone": "cour_vague_3", "enemies": ["ecorcheur", "ecorcheur_archer"], "rate": null},
+        {"zone": "enclos_chef", "enemies": ["chef_ecorcheurs", "ecorcheur", "ecorcheur"], "rate": null}
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_carte_monde_provence",
+      "at": [10, 15],
+      "arrive": [10, 9],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "loc_taverne_sanglier_borgne",
+  "name": "Le Sanglier Borgne",
+  "chapter": "ch2",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Les rires et les chopes passent à travers le carreau.",
+    ".": "interieurs:floor_wood",
+    "K": "interieurs:shelf|solid|text=Des bouteilles et des pichets alignés.",
+    "F": "interieurs:fireplace|solid|text=Le feu crépite. Il fait bon dans la taverne.",
+    "d": "interieurs:desk|solid|text=Le comptoir du tavernier. Un registre de chambres est ouvert.",
+    "t": "interieurs:table|solid|text=Gobelets et pichets. Une partie de dés s'achève.",
+    "c": "interieurs:chair|solid",
+    "b": "interieurs:barrel|solid|text=Un fût de vin, fraîchement ouvert.",
+    "S": "interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_wood"
+  },
+  "floors": [
+    {
+      "name": "Salle commune",
+      "tiles": [
+        "TTTTTTTTTTTTTTTT",
+        "#KK.W...F...KKK#",
+        "#..............#",
+        "#.dddddddd.....#",
+        "#..............#",
+        "#.tt..c..tt...c#",
+        "#..c..t..c.....#",
+        "#...bb.........#",
+        "#.......@......#",
+        "TTTTTTTSTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_tavernier_sanglier",
+          "at": [6, 2],
+          "sprite": "tavernier_sanglier",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "Une chambre, un bon feu et un lit sans punaises (ou presque) : 10 deniers."
+        },
+        {
+          "id": "npc_habitue_taverne",
+          "at": [2, 6],
+          "sprite": "habitue_taverne",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "Un bateleur du bout du monde crache du feu sur la place. Le clergé fronce le nez."
+        },
+        {
+          "id": "npc_habitue_taverne_2",
+          "at": [12, 7],
+          "sprite": "habitue_taverne",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Deux Romains, un homme, une femme. Ils ne restent jamais deux nuits au même endroit."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [7, 9],
+      "arrive": [16, 3],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

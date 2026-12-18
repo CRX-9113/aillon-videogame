@@ -1,0 +1,52 @@
+{
+  "id": "loc_apothicaire_ville_basse",
+  "name": "Apothicaire de la Ville Basse",
+  "chapter": "ch2",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    "W": "interieurs:window|solid|text=Des bocaux de verre brillent au soleil.",
+    ".": "interieurs:floor_stone_a",
+    ",": "interieurs:floor_stone_b",
+    "K": "interieurs:shelf|solid|text=Bocaux de simples, étiquetés en latin.",
+    "d": "interieurs:desk|solid|text=Le comptoir de l'apothicaire. Mortier, balance et fioles.",
+    "b": "interieurs:barrel|solid|text=Des jarres de simples desséchés.",
+    "S": "interieurs:stairs|stairs",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Apothicairerie",
+      "tiles": [
+        "TTTTTTTTTTTT",
+        "#KK.W..W.KK#",
+        "#..dddd....#",
+        "#.,......,.#",
+        "#b........b#",
+        "#.........b#",
+        "#.....@....#",
+        "TTTTTSTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_apothicaire",
+          "at": [8, 2],
+          "sprite": "apothicaire",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Ce simple est desséché. Je m'en méfierais, mais l'antidote, lui, est honnête."
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [5, 7],
+      "arrive": [9, 3],
+      "facing": "down",
+      "kind": "stairs"
+    }
+  ]
+}

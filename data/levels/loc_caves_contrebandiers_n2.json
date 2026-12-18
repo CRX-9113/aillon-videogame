@@ -1,0 +1,74 @@
+{
+  "id": "loc_caves_contrebandiers_n2",
+  "name": "Caves des contrebandiers (niveau 2)",
+  "chapter": "ch2",
+  "kind": "dungeon",
+  "legend": {
+    "#": "ruelles_cour:mur_pierre_haut|solid",
+    "m": "ruelles_cour:mur_pierre_milieu|solid",
+    ".": "ruelles_cour:pave_humide_1",
+    ",": "ruelles_cour:pave_humide_2",
+    "f": "ruelles_cour:pave_flaque",
+    "w": "vieux_port:eau_b|solid|text=L'eau de la galerie inondée. Elle monte jusqu'aux genoux.",
+    "C": "vieux_port:caisse|solid|text=Des caisses de contrebande, ficelées.",
+    "G": "vieux_port:pile_caisses|solid|text=Des caisses de contrebande, empilées.",
+    "Y": "interieurs:chest|solid|chest",
+    "U": "ruelles_cour:escalier_haut|stairs|text=L'escalier remonte vers le niveau 1.",
+    "A": "ruelles_cour:arche|stairs|text=Un tunnel éclairé mène au quai souterrain.",
+    "@": "spawn|ruelles_cour:pave_humide_1"
+  },
+  "floors": [
+    {
+      "name": "Galeries inondées niveau 2",
+      "tiles": [
+        "################",
+        "#..U.....w...#.#",
+        "#...ww...w.....#",
+        "#.ff...#.wwww..#",
+        "#.wwwww....#...#",
+        "#..............#",
+        "#.........#...A#",
+        "#..,......ww...#",
+        "#..C....G......#",
+        "#.....#........#",
+        "#..Y...#.......#",
+        "################"
+      ],
+      "npcs": [],
+      "chests": [
+        {
+          "at": [3, 10],
+          "item": "arc_renforce"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "galeries_inondees",
+          "enemies": [
+            "chien_de_garde",
+            "mercenaire_genois"
+          ],
+          "rate": 0.1
+        }
+      ],
+      "puzzles": []
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_caves_contrebandiers_n1",
+      "at": [3, 1],
+      "arrive": [13, 9],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_quai_souterrain",
+      "at": [14, 6],
+      "arrive": [1, 5],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "avertissement : Un puissant adversaire vous attend. Continuer ? (OUI / NON)"
+    }
+  ]
+}

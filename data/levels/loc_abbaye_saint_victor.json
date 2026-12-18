@@ -1,0 +1,91 @@
+{
+  "id": "loc_abbaye_saint_victor",
+  "name": "Abbaye Saint-Victor",
+  "chapter": "ch5",
+  "kind": "interior",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "A": "interieurs:wall_face|solid",
+    "r": "interieurs:arcade|solid|text=Une arcade de pierre, sombre et fraîche.",
+    "o": "interieurs:floor_abbey",
+    "O": "interieurs:floor_stone_b",
+    "p": "interieurs:floor_abbey+interieurs:cloister_pillar|solid|text=Un pilier massif. La pierre est froide sous la main.",
+    "L": "interieurs:floor_abbey+interieurs:altar|solid|text=L'autel de Saint-Victor. Une odeur d'encens flotte encore.",
+    "l": "interieurs:floor_abbey+interieurs:candelabra|solid|text=Les cierges brûlent pour le vicomte Roncelin.",
+    "P": "interieurs:floor_abbey+interieurs:pew|solid|text=Un banc poli par des siècles de prières.",
+    "n": "interieurs:floor_abbey+interieurs:fountain|solid|text=L'eau de la fontaine est claire et fraîche.",
+    "^": "interieurs:rug_top",
+    "<": "interieurs:rug_left",
+    ">": "interieurs:rug_right",
+    "v": "interieurs:rug_bottom",
+    "C": "interieurs:floor_abbey+interieurs:chest|solid|chest",
+    "S": "interieurs:floor_abbey+interieurs:stairs|stairs",
+    "@": "spawn|interieurs:rug_left"
+  },
+  "floors": [
+    {
+      "name": "Nef",
+      "tiles": [
+        "TTTTTTTTTTTTTTTTTTTTTTTT",
+        "AAArAAArAAArrAAArAAArAAA",
+        "AooooooooooooooooooooooA",
+        "AooooooooloLoolooooooCoA",
+        "AooopoooooooooooooopoooA",
+        "AooooOoooooooooooooooooA",
+        "AooooooooooooooooOoooooA",
+        "Aooopoooooo^^oooooopoooA",
+        "Aoooooooooo<>ooooooooooA",
+        "AoooooooPPP<>PPPooooOooA",
+        "Aooopoooooo<>oooooopoooA",
+        "AoooooooPPP<>PPPoooooooA",
+        "Aoooooooooo<>oooooOooooA",
+        "AooopoOoooo<>oooooopnooA",
+        "Aoooooooooo@>ooooooooooA",
+        "AoooooooOoo<>ooooooooooA",
+        "AoooooooooovvooooooooooA",
+        "TTTTTTTTTTTSTTTTTTTTTTTT"
+      ],
+      "npcs": [
+        {
+          "id": "npc_roncelin",
+          "at": [9, 6],
+          "sprite": "roncelin",
+          "facing": "right",
+          "behavior": "static",
+          "dialogue": "Rostang m'a pris. Oui. Mais ils savaient tout. L'heure. La porte. Les gardes... partis."
+        },
+        {
+          "id": "npc_prieur_saint_victor",
+          "at": [14, 2],
+          "sprite": "prieur",
+          "facing": "down",
+          "behavior": "static",
+          "dialogue": "La salle capitulaire est à votre disposition. Que Dieu vous garde."
+        },
+        {
+          "id": "npc_constance",
+          "at": [19, 12],
+          "sprite": "constance",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Alors ceux qui l'ont aidé répondront."
+        }
+      ],
+      "chests": [
+        {
+          "at": [21, 3],
+          "item": "potion_d_herbes"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_ville_basse",
+      "at": [11, 17],
+      "arrive": [1, 9],
+      "facing": "right",
+      "kind": "stairs"
+    }
+  ]
+}

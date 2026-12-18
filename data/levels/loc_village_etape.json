@@ -1,0 +1,76 @@
+{
+  "id": "loc_village_etape",
+  "name": "Village-étape",
+  "chapter": "ch3",
+  "kind": "hub",
+  "legend": {
+    "o": "ruelles_cour:olivier|solid",
+    "F": "ruelles_cour:toit_faite|solid",
+    "T": "ruelles_cour:toit_milieu|solid",
+    "C": "ruelles_cour:mur_pierre_haut|solid|text=La chapelle du village. Le silence y est doux.",
+    "D": "ruelles_cour:porte_fermee|solid|text=Une porte close.",
+    "#": "ruelles_cour:mur_enduit|solid",
+    "W": "ruelles_cour:fenetre_volets|solid|text=Des volets clos. Une femme chante derrière.",
+    ".": "ruelles_cour:pave_clair",
+    ",": "ruelles_cour:terre_battue",
+    "g": "ruelles_cour:herbe_cour",
+    "K": "ruelles_cour:etal_ocre|solid|text=Des tissus, des grelots, du velours. Le costumier vend tout.",
+    "p": "ruelles_cour:puits|solid|text=Le puits de la place. L'eau est fraîche.",
+    "b": "ruelles_cour:pave_clair|text=Un banc de pierre sous l'olivier. Un bon endroit pour se reposer.",
+    "S": "ruelles_cour:arche|stairs|text=La sortie du village, vers la route de Provence.",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Place du village",
+      "tiles": [
+        "oFFFFFF.....TTTTTToo",
+        "oCWCCCC.....#W##W#oo",
+        "oCCCCCC.....#W##W#oo",
+        "oCCDCCC.....#W#D#Woo",
+        "o..gg..,..,..,gg...o",
+        "o.,...KK......,..,.o",
+        "o..,......p........o",
+        "o..g..,....,..g..,.o",
+        "o..o...,....,....,.o",
+        "o..,b...,....,..g..o",
+        "o...,......,.,.....o",
+        "o.........@........o",
+        "o..,.....,......,..o",
+        "ooooooooooSooooooooo"
+      ],
+      "npcs": [
+        {
+          "id": "npc_costumier_etape",
+          "at": [6, 4],
+          "sprite": "costumier_etape",
+          "facing": "down",
+          "dialogue": "Médecin, saltimbanques, ménestrel ? J'ai tout, du velours au grelot."
+        },
+        {
+          "id": "npc_villageois_etape",
+          "at": [13, 8],
+          "sprite": "villageois_etape",
+          "facing": "left",
+          "dialogue": "Le château ? Haut, froid et bien gardé. Les gens qui se rendent aux Baux ne s'en vantent guère."
+        },
+        {
+          "id": "npc_guide_provence",
+          "at": [8, 10],
+          "sprite": "guide_provence",
+          "facing": "down",
+          "dialogue": "Ma tâche s'arrête ici. Je rentre à Marseille. Bon vent à la troupe !"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_carte_monde_provence",
+      "at": [10, 13],
+      "arrive": [22, 13],
+      "facing": "up",
+      "kind": "stairs"
+    }
+  ]
+}

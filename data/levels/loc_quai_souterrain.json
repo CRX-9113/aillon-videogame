@@ -1,0 +1,54 @@
+{
+  "id": "loc_quai_souterrain",
+  "name": "Quai souterrain",
+  "chapter": "ch2",
+  "kind": "dungeon",
+  "legend": {
+    "#": "ruelles_cour:mur_pierre_haut|solid",
+    "e": "vieux_port:eau_profonde|solid|text=L'eau profonde et noire du quai souterrain.",
+    "b": "vieux_port:barque_g|solid|text=Une barque amarrée, à moitié pourrie.",
+    "C": "vieux_port:caisse|solid|text=Des caisses de contrebande, prêtes au départ.",
+    ".": "vieux_port:pave_a",
+    "A": "ruelles_cour:arche|stairs|text=Le tunnel par lequel vous êtes venus.",
+    "@": "spawn|vieux_port:pave_a"
+  },
+  "floors": [
+    {
+      "name": "Quai",
+      "tiles": [
+        "################",
+        "#..............#",
+        "#..C.....ee....#",
+        "#..b...eeeeeb..#",
+        "#.....eeeeeee..#",
+        "A.....eeeeeee..#",
+        "#....eeeeeee...#",
+        "#..eeeeeeeeeee.#",
+        "#.@............#",
+        "################"
+      ],
+      "npcs": [],
+      "encounters": [
+        {
+          "zone": "arene_borgne",
+          "enemies": [
+            "borgne_de_genes",
+            "mercenaire_genois",
+            "mercenaire_genois"
+          ],
+          "rate": null
+        }
+      ],
+      "puzzles": []
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_caves_contrebandiers_n2",
+      "at": [0, 5],
+      "arrive": [13, 6],
+      "facing": "left",
+      "kind": "stairs"
+    }
+  ]
+}

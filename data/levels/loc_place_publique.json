@@ -1,0 +1,83 @@
+{
+  "id": "loc_place_publique",
+  "name": "Place publique du bûcher",
+  "chapter": "ch2",
+  "kind": "overworld",
+  "legend": {
+    "k": "ruelles_cour:mur_pierre_haut|solid",
+    "c": "interieurs:column|solid|text=Une colonne de l'église, grise et froide.",
+    "Q": "ruelles_cour:porte_fermee|solid|text=La porte de l'église est close. La cloche sonne sans fin.",
+    "G": "vieux_port:pile_caisses|solid|text=Des fagots empilés autour d'un poteau. Rien n'est allumé.",
+    "O": "ruelles_cour:etal_ocre|solid|text=Un étal de pain et de fromage. Le marchand a fui.",
+    "E": "ruelles_cour:etal_bordeaux|solid|text=Un étal de tissus, abandonné sous les cris.",
+    ".": "ruelles_cour:pave_clair",
+    ",": "ruelles_cour:terre_battue",
+    ";": "ruelles_cour:pave_ombre",
+    "A": "ruelles_cour:arche|stairs",
+    "@": "spawn|ruelles_cour:pave_clair"
+  },
+  "floors": [
+    {
+      "name": "Place",
+      "tiles": [
+        "kkkkkkkkkkkkkkkkkkkk",
+        "kcckkkkkQkkkkkkkckkk",
+        "kkkkkkkkkkkkkkkkkkkk",
+        "k..........E.....O.k",
+        "k..,.........G.....k",
+        "k....;......,......k",
+        "k..;..........E....k",
+        "k........@.........k",
+        "k..,.........;.....A",
+        "k.........,........k",
+        "kkkkkkkkkkkkkkkkkkkk"
+      ],
+      "npcs": [
+        {
+          "id": "npc_clerc_accusateur",
+          "at": [14, 3],
+          "sprite": "clerc_accusateur",
+          "facing": "left",
+          "behavior": "static",
+          "dialogue": "Il a fait venir le feu sans bois ni silex ! Sorcellerie ! Qu'il brûle !"
+        },
+        {
+          "id": "nedjm_arslan",
+          "at": [12, 4],
+          "sprite": "nedjm_arslan",
+          "facing": "right",
+          "behavior": "bound_scripted",
+          "dialogue": "Je ne suis qu'un artiste, mes amis. Le feu m'obéit parce que je le connais, pas parce que je le sers."
+        },
+        {
+          "id": "npc_habitue_taverne",
+          "at": [16, 7],
+          "sprite": "habitue_taverne",
+          "facing": "left",
+          "behavior": "arrive_scripted",
+          "dialogue": "Hé, si vous cherchez de l'action : on dit que des Génois descendent dans les caves d'un entrepôt, la nuit."
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "bucher_place",
+          "enemies": [
+            "fanatique_bucher",
+            "fanatique_bucher"
+          ],
+          "rate": null
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_rue_tanneurs",
+      "at": [19, 8],
+      "arrive": [18, 5],
+      "facing": "left",
+      "kind": "stairs",
+      "condition": "flag_nedjm_recrute (ch2_s4)"
+    }
+  ]
+}

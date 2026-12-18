@@ -1,0 +1,111 @@
+{
+  "id": "loc_chateau_baux_etages",
+  "name": "Étages du château des Baux",
+  "chapter": "ch4",
+  "kind": "dungeon",
+  "legend": {
+    "T": "interieurs:wall_top|solid",
+    "#": "interieurs:wall_face|solid",
+    ".": "interieurs:floor_stone_a",
+    "b": "interieurs:floor_stone_a+interieurs:barrel|solid|text=Un tonneau, assez large pour s'y dissimuler.",
+    "t": "interieurs:floor_stone_a+interieurs:table|solid|text=Une table de garde, couverte de gobelets.",
+    "Y": "interieurs:floor_stone_a+interieurs:chest|solid|chest|text=Un coffre de garde, fermé à clé.",
+    "S": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=Un escalier de service, qui remonte vers la grande salle.",
+    "X": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=L'escalier de la cour, qui descend vers la basse-cour.",
+    "D": "interieurs:floor_stone_a+interieurs:stairs|stairs|text=Un escalier étroit qui descend vers les geôles.",
+    "P": "interieurs:floor_wood+interieurs:door|stairs|text=Un pont de bois mène à la porte renforcée du donjon.",
+    "@": "spawn|interieurs:floor_stone_a"
+  },
+  "floors": [
+    {
+      "name": "Étages",
+      "tiles": [
+        "TTTTTTTTTTTTTTTTTTSTTT",
+        "#.....#.....#........#",
+        "#.b...#.....#.Y......#",
+        "#.....#..bb.#........#",
+        "#.....#.....#........#",
+        "#.....#.....#...t....#",
+        "######.#####.........#",
+        "#....................P",
+        "#.....#.......#......#",
+        "#.....#.......#......#",
+        "#.....#.......#......#",
+        "#.....#..@....#......#",
+        "#D....#.......#......#",
+        "##########X###########"
+      ],
+      "npcs": [
+        {
+          "id": "npc_serviteur_baux_etages",
+          "at": [8, 9],
+          "sprite": "npc_serviteur_baux",
+          "facing": "up",
+          "behavior": "static",
+          "dialogue": "Le Sire a promis un prix à l'archer. Tout le monde en parle."
+        }
+      ],
+      "chests": [
+        {
+          "at": [14, 2],
+          "item": "cle_donjon"
+        }
+      ],
+      "encounters": [
+        {
+          "zone": "patrouilles_etages",
+          "enemies": ["garde_des_baux", "archer_des_baux"],
+          "rate": null
+        },
+        {
+          "zone": "corps_de_garde",
+          "enemies": ["sergent_des_baux"],
+          "rate": null
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "mech_infiltration_solo",
+          "solution": "Guilhem seul, tenue de ménestrel. Éviter les cônes de vue des patrouilles, se cacher derrière les tonneaux. Bluff plus facile si flag_spectacle_reussi. Repli possible vers la grande salle."
+        },
+        {
+          "id": "cle_donjon_obtenue",
+          "solution": "Vaincre le sergent (élite) ou le voler discrètement : le coffre du corps de garde contient item cle_donjon. À arbitrer.",
+          "requires": "cle_donjon"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "loc_chateau_baux_grande_salle",
+      "at": [18, 0],
+      "arrive": [18, 2],
+      "facing": "down",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_basse_cour",
+      "at": [10, 13],
+      "arrive": [19, 2],
+      "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_chateau_baux_geoles",
+      "at": [1, 12],
+      "arrive": [14, 1],
+      "facing": "up",
+      "kind": "stairs",
+      "condition": "descente vers les geôles (ch4_s6)"
+    },
+    {
+      "to": "loc_chateau_baux_donjon",
+      "at": [21, 7],
+      "arrive": [1, 7],
+      "facing": "right",
+      "kind": "stairs",
+      "condition": "pont de bois ; la porte du donjon exige cle_donjon (ch4_s8)"
+    }
+  ]
+}
