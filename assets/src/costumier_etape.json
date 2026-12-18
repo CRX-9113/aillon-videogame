@@ -1,0 +1,43 @@
+{
+ "id": "costumier_etape",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#3a2a2a", "p": "#7a3f8a", "P": "#552a63", "y": "#e0b83f", "Y": "#a8862a", "e": "#f4efe0", "r": "#c2603a", "t": "#362e42", "f": "#3a2a2a"},
+ "frames": [
+  [
+   "..........e.....",
+   "....oooooo.ee...",
+   "...opppppppoe...",
+   "....oPPPPPPo....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooyyyyyyoo...",
+   "..oppppyyppppo..",
+   "..ossppyyppsso..",
+   ".osSSppyyppSSso.",
+   "..orrrrYYrrrro..",
+   "..oyyyyyyyyyPo..",
+   "...opppppppPo...",
+   "...oYYYYYYYYo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "..........e.....",
+   "....oooooo.ee...",
+   "...opppppppoe...",
+   "....oPPPPPPo....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooyyyyyyoo...",
+   "..oppppyyppppo..",
+   "..ossppyyppsso..",
+   ".osSSppyyppSSso.",
+   "..orrrrYYrrrro..",
+   "..oyyyyyyyyyPo..",
+   "...opppppppPo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

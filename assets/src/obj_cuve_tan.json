@@ -1,0 +1,25 @@
+{
+ "id": "obj_cuve_tan",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "i": "#a8743f", "j": "#8a5a33", "l": "#5e3b20", "g": "#8d96a3", "u": "#7a6a38", "v": "#4f4423"},
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   "...oooooooooo...",
+   "..ouuuuuuuuuuo..",
+   ".ouuvuuuuuuvuuo.",
+   ".ouuuuuuuuuuuuo.",
+   "..ouuuuuuuuuuo..",
+   ".oijjjjjjjjjjlo.",
+   ".oijgggggggjjlo.",
+   ".oijjjjjjjjjjlo.",
+   ".oijjjjjjjjjjlo.",
+   ".oijgggggggjjlo.",
+   ".oijjjjjjjjjjlo.",
+   "..oooooooooooo..",
+   "................"
+  ]
+ ]
+}

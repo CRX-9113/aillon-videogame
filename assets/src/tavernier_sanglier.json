@@ -1,0 +1,43 @@
+{
+ "id": "tavernier_sanglier",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#6b4a2e", "c": "#efe6d0", "a": "#8c2f39", "A": "#5e1f28", "t": "#4a3d33", "f": "#3a2a2a"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "....ohhhhhho....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaccaaSSso.",
+   "..oaaaccccaaao..",
+   "..oaaaccccaaAo..",
+   "...oaaccccaao...",
+   "...otttttttto...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "....ohhhhhho....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaccaaSSso.",
+   "..oaaaccccaaao..",
+   "..oaaaccccaaAo..",
+   "...oaaccccaao...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

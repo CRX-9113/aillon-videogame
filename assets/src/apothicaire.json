@@ -1,0 +1,43 @@
+{
+ "id": "apothicaire",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#bcc3cc", "c": "#efe6d0", "a": "#4f7a4a", "A": "#355a35", "b": "#8a5a33", "f": "#3a2a2a"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....occccccco...",
+   "....osksskso....",
+   "....osSsSsso....",
+   "....ohhhhhho....",
+   "...ooaaaaaaoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaao..",
+   "..oaaaabbbaaAo..",
+   "...oaaabbbaAo...",
+   "...oAAAAAAAAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....occccccco...",
+   "....osksskso....",
+   "....osSsSsso....",
+   "....ohhhhhho....",
+   "...ooaaaaaaoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaao..",
+   "..oaaaabbbaaAo..",
+   "...oaaabbbaAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

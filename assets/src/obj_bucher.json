@@ -1,0 +1,25 @@
+{
+ "id": "obj_bucher",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "i": "#a8743f", "j": "#8a5a33", "l": "#5e3b20"},
+ "frames": [
+  [
+   "................",
+   ".......oo.......",
+   "......ojjo......",
+   "......ojjo......",
+   "......oiio......",
+   ".....ooiioo.....",
+   "....oiijjiio....",
+   "...oijlijlijo...",
+   "..oijiljijliio..",
+   ".oijliijljiijlo.",
+   ".ojijljijiljijo.",
+   "oijliijliijlijio",
+   "oliljijlijijlilo",
+   "ojijliijjliijijo",
+   ".oooooooooooooo.",
+   "................"
+  ]
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "garde_porte",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "n": "#bcc3cc", "g": "#8d96a3", "a": "#2f4a6b", "A": "#1f3350", "c": "#b99a55", "t": "#362e42", "f": "#3a2a2a", "l": "#8a5a33"},
+ "frames": [
+  [
+   "...............n",
+   ".....oooooo....l",
+   "....onnnnggo...l",
+   "....ongggggo...l",
+   "....osksskso...l",
+   "....osSsSsso...l",
+   "...ooggggggoo..l",
+   "..ogaaaaaaaago.l",
+   "..ossaaccaasso.l",
+   ".osSSaaccaaSSsol",
+   "..oaaaaAAaaaaoo.",
+   "..oaaaaaaaaaAo..",
+   "...oaaaaaaaAo...",
+   "...ottttttto....",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "...............n",
+   ".....oooooo....l",
+   "....onnnnggo...l",
+   "....ongggggo...l",
+   "....osksskso...l",
+   "....osSsSsso...l",
+   "...ooggggggoo..l",
+   "..ogaaaaaaaago.l",
+   "..ossaaccaasso.l",
+   ".osSSaaccaaSSsol",
+   "..oaaaaAAaaaaoo.",
+   "..oaaaaaaaaaAo..",
+   "...oaaaaaaaAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

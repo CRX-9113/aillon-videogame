@@ -1,0 +1,43 @@
+{
+ "id": "armurier",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#3a2a2a", "c": "#bcc3cc", "a": "#6b4a2e", "A": "#4a331f", "t": "#4a3d33", "f": "#3a2a2a", "g": "#8d96a3", "l": "#5e3b20"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....osssssso....",
+   "....osksskso....",
+   "....ohhhhhho....",
+   "....oShhhhSo....",
+   "...ooccccccoo...",
+   "..occaaaaaacco..",
+   "..ossaaaaaasso.g",
+   ".osSSaaaaaaSSsog",
+   "..oaaaaAAaaaao.l",
+   "..oaaaaaaaaaAo.l",
+   "...oaaaaaaaAo...",
+   "...otttttttto...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....osssssso....",
+   "....osksskso....",
+   "....ohhhhhho....",
+   "....oShhhhSo....",
+   "...ooccccccoo...",
+   "..occaaaaaacco..",
+   "..ossaaaaaasso.g",
+   ".osSSaaaaaaSSsog",
+   "..oaaaaAAaaaao.l",
+   "..oaaaaaaaaaAo.l",
+   "...oaaaaaaaAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

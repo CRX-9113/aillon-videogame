@@ -1,0 +1,25 @@
+{
+ "id": "obj_tente",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "b": "#8c2f39", "B": "#5e1f28", "c": "#efe6d0", "y": "#e0b83f", "k": "#1a1520"},
+ "frames": [
+  [
+   ".......oyyy.....",
+   ".......o........",
+   "......occo......",
+   ".....obccbo.....",
+   "....obbccbbo....",
+   "...obbbccbbbo...",
+   "..obbbbccbbbbo..",
+   ".obbbbbccbbbbbo.",
+   "obbbbbbccbbbbbbo",
+   "obbbbbbccbbbbbbo",
+   "obbbbbkkkkbbbbbo",
+   "obbbbbkkkkbbbbbo",
+   "obbbbbkkkkbbbbbo",
+   "oBBBBBkkkkBBBBBo",
+   "oBBBBBkkkkBBBBBo",
+   "oooooooooooooooo"
+  ]
+ ]
+}

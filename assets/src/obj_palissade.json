@@ -1,0 +1,25 @@
+{
+ "id": "obj_palissade",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "i": "#a8743f", "j": "#8a5a33", "l": "#5e3b20"},
+ "frames": [
+  [
+   ".oo..oo..oo..oo.",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "jjjjjjjjjjjjjjjj",
+   "llllllllllllllll",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "jjjjjjjjjjjjjjjj",
+   "llllllllllllllll",
+   "oijooijooijooijo",
+   "oijooijooijooijo",
+   "oooooooooooooooo"
+  ]
+ ]
+}

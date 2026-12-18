@@ -1,0 +1,43 @@
+{
+ "id": "portefaix",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#4a3322", "c": "#d8c9a3", "C": "#a8997a", "a": "#8a5a33", "A": "#5e3b20", "t": "#4a3d33", "f": "#3a2a2a"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho.oo.",
+   "....osksskso.occ",
+   "....osSsSsso.occ",
+   "....oSSSSSSooccC",
+   "...oossssssoocC.",
+   "..osaaaaaaaaso..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaao..",
+   "..oaaaaaaaaaAo..",
+   "...oaaaaaaaAo...",
+   "...otttttttto...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho.oo.",
+   "....osksskso.occ",
+   "....osSsSsso.occ",
+   "....oSSSSSSooccC",
+   "...oossssssoocC.",
+   "..osaaaaaaaaso..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaao..",
+   "..oaaaaaaaaaAo..",
+   "...oaaaaaaaAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

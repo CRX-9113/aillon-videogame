@@ -1,0 +1,43 @@
+{
+ "id": "marchande_olives",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#3a2a2a", "c": "#efe6d0", "C": "#cfc3a8", "a": "#b99a55", "A": "#8a7236", "g": "#5b6b2e", "G": "#3d4a1f", "b": "#8a5a33", "f": "#3a2a2a"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....occccccco...",
+   "....ocskskCco...",
+   "....osSsSsso....",
+   "....ohssssho....",
+   "...oocccccCoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..obbbbbbbbbbo..",
+   "..obgGgGgGgGbo..",
+   "...obgGgGgGbo...",
+   "...oAAAAAAAAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....occccccco...",
+   "....ocskskCco...",
+   "....osSsSsso....",
+   "....ohssssho....",
+   "...oocccccCoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..obbbbbbbbbbo..",
+   "..obgGgGgGgGbo..",
+   "...obgGgGgGbo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

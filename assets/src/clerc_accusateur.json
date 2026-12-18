@@ -1,0 +1,43 @@
+{
+ "id": "clerc_accusateur",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#4a3322", "a": "#3a3347", "A": "#26212f", "c": "#efe6d0", "C": "#cfc3a8", "r": "#8c2f39", "f": "#1a1520"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....ohhssho.....",
+   "....ohsssso.....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..oaaaaarraaaao.",
+   ".osaaaaaaaaaasco",
+   "..oaaaaAAaaaaoCc",
+   "..oaaaaaaaaaAocC",
+   "...oaaaaaaaAo...",
+   "...oAAAAAAAAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....ohhssho.....",
+   "....ohsssso.....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..oaaaaarraaaao.",
+   ".osaaaaaaaaaasco",
+   "..oaaaaAAaaaaoCc",
+   "..oaaaaaaaaaAocC",
+   "...oaaaaaaaAo...",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

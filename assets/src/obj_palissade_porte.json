@@ -1,0 +1,25 @@
+{
+ "id": "obj_palissade_porte",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "i": "#a8743f", "j": "#8a5a33", "l": "#5e3b20", "g": "#8d96a3"},
+ "frames": [
+  [
+   ".oo..........oo.",
+   "oijo........oijo",
+   "oijo........oijo",
+   "oijooooooooooijo",
+   "oijooljjjjlooijo",
+   "oijooggggggooijo",
+   "oijooljjjjlooijo",
+   "oijooljjjjlooijo",
+   "oijooggggggooijo",
+   "oijooljjjjlooijo",
+   "oijooljjjjlooijo",
+   "oijooggggggooijo",
+   "oijooljjjjlooijo",
+   "oijooljjjjlooijo",
+   "oijooljjjjlooijo",
+   "oooooooooooooooo"
+  ]
+ ]
+}

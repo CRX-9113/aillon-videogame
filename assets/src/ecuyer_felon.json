@@ -1,0 +1,43 @@
+{
+ "id": "ecuyer_felon",
+ "kind": "sprite",
+ "palette": {"o": "#2a1f2d", "s": "#d9a57a", "S": "#b17c58", "k": "#1a1520", "h": "#1f1a24", "a": "#8c2f39", "A": "#5e1f28", "c": "#b99a55", "t": "#362e42", "f": "#3a2a2a", "n": "#bcc3cc", "l": "#5e3b20"},
+ "frames": [
+  [
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho....",
+   "....ohhhhhho....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaaoo.",
+   "..oaaccccccaAln.",
+   "...oaaaaaaaAolnn",
+   "...otttttttto.n.",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ],
+  [
+   "................",
+   "................",
+   ".....oooooo.....",
+   "....ohhhhhho....",
+   "....ohhhhhho....",
+   "....osksskso....",
+   "....osSsSsso....",
+   "...ooccccccoo...",
+   "..oaaaaaaaaaao..",
+   "..ossaaaaaasso..",
+   ".osSSaaaaaaSSso.",
+   "..oaaaaAAaaaaoo.",
+   "..oaaccccccaAln.",
+   "...oaaaaaaaAolnn",
+   "...offo..offo...",
+   "...oooo..oooo..."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "obj_peaux_tendues",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "j": "#8a5a33", "h": "#d8b89a", "H": "#b8906c", "D": "#8a6a4a"},
+ "frames": [
+  [
+   "................",
+   "................",
+   ".oooooooooooooo.",
+   ".ojjjjjjjjjjjjo.",
+   ".ojhhhhhhhhhhjo.",
+   ".ojhHhhhhhhhHjo.",
+   ".ojhhhhhHhhhhjo.",
+   ".ojhhhhhhhhhhjo.",
+   ".ojhHhhhhhhhHjo.",
+   ".ojhhhhhhhhhhjo.",
+   ".ojhhhHhhhhhhjo.",
+   ".ojDhhhhhhhhDjo.",
+   ".ojjDDDDDDDDjjo.",
+   ".oj..........jo.",
+   ".oj..........jo.",
+   ".oo..........oo."
+  ]
+ ]
+}

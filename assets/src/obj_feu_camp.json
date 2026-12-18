@@ -1,0 +1,43 @@
+{
+ "id": "obj_feu_camp",
+ "kind": "tile",
+ "palette": {"o": "#2a1f2d", "i": "#a8743f", "j": "#8a5a33", "l": "#5e3b20", "m": "#c2603a", "y": "#e0b83f", "e": "#f4efe0"},
+ "frames": [
+  [
+   "................",
+   "................",
+   "................",
+   ".......m........",
+   "......mm....m...",
+   "......mym..mm...",
+   ".....mmyymmym...",
+   "....mmyyyyyymm..",
+   "....myyeeeeyym..",
+   "...mmyyeeeeyymm.",
+   "...myyeeeeeeyym.",
+   "..ommyyyyyymmo..",
+   ".ojjjjjjjjjjjjo.",
+   "oijlilijjilijlio",
+   ".oooooooooooooo.",
+   "................"
+  ],
+  [
+   "................",
+   "................",
+   ".........m......",
+   "......mm..mm....",
+   "......mym.mym...",
+   ".....mmyymmym...",
+   "....mmyyyyymm...",
+   "....mmyyyyyym...",
+   "....myyeeeeyym..",
+   "...mmyyeeeeyymm.",
+   "...myyeeeeeeyym.",
+   "..ommyyyyyymmo..",
+   ".ojjjjjjjjjjjjo.",
+   "oijlilijjilijlio",
+   ".oooooooooooooo.",
+   "................"
+  ]
+ ]
+}
