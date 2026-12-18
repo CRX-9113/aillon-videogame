@@ -10,7 +10,7 @@ source: factory/story/general/variant-A.md (épilogue) ; docs/bible/chapitres.md
 Contrat pour `scene-designer` epilogue. Ids : `factory/story/general/registry.md`. Vue d'ensemble : `factory/story/general/overview.md`.
 
 ## Résumé narratif
-Marseille respire. Le lendemain de la pendaison d'Aurélien, la bande se retrouve sur les quais puis à la taverne *Le Sanglier Borgne*. Guilhem chante à la vielle, Constance et Hugues disent leurs adieux, chacun annonce ce qu'il va faire. Guilhem et Locksley partent pour Toulouse [roman, à vérifier] ; un clin d'œil annonce la suite, *Paris, 1199* [roman]. Le « retour triomphal » du dossier d'origine est abandonné (décision du 2026-12-15).
+Marseille respire. Le lendemain de la pendaison d'Aurélien, la bande se retrouve sur les quais puis à la taverne *Le Sanglier Borgne*. Guilhem chante à la vielle, Constance et Hugues disent leurs adieux, chacun annonce ce qu'il va faire. Guilhem part pour Toulouse avec Bartoloméo, son écuyer [Toulouse : roman, à vérifier] ; Locksley part avec Anna Maria vers l'Angleterre [décision du 2026-12-15]. Un clin d'œil annonce la suite, *Paris, 1199* [roman]. Le « retour triomphal » du dossier d'origine est abandonné (décision du 2026-12-15).
 
 ## Objectif joueur
 Conclure : dernières conversations libres, chant final, adieux, départ. Aucune difficulté.
@@ -26,7 +26,7 @@ Conclure : dernières conversations libres, chant final, adieux, départ. Aucune
 | Drapeaux | `flag_ch5_termine`, `flag_aurelien_pendu`, `flag_choix_conscience_vu` |
 
 ## État de sortie
-Fin de partie. Drapeaux posés : `flag_chant_epilogue_joue`, `flag_adieux_faits`, `flag_depart_toulouse`, `flag_jeu_termine`. Sauvegarde `sv_epilogue_fin`. Les compagnons : Guilhem et Locksley partent ; les autres restent à Marseille (ou repartent), selon les propositions ci-dessous.
+Fin de partie. Drapeaux posés : `flag_chant_epilogue_joue`, `flag_adieux_faits`, `flag_depart_toulouse`, `flag_jeu_termine`. Sauvegarde `sv_epilogue_fin`. Les compagnons : Guilhem (avec Bartoloméo) et Locksley (avec Anna Maria) partent ; les autres restent à Marseille, selon les propositions ci-dessous.
 
 ## Cartes et lieux utilisés
 `loc_quais_vieux_port` (epilogue_s1, epilogue_s6), `loc_ville_basse`, `loc_taverne_sanglier_borgne` (epilogue_s2 à epilogue_s5).
@@ -39,17 +39,18 @@ Fin de partie. Drapeaux posés : `flag_chant_epilogue_joue`, `flag_adieux_faits`
 | `epilogue_s3` | Le Chant du Troubadour | Guilhem chante à la vielle (`cin_epilogue_chant` ; option : petit mini-jeu de rythme, sans échec) | `loc_taverne_sanglier_borgne` | — | cinématique / mini-jeu facultatif | Sept |
 | `epilogue_s4` | Les adieux de Constance et de Hugues | Constance remercie, évoque Madeleine sans détail ; Hugues, viguier, reste à son poste | `loc_taverne_sanglier_borgne` | `npc_constance` | dialogue | Sept |
 | `epilogue_s5` | Chacun sa route | Devenir de chaque compagnon (propositions ci-dessous) ; allusion non conclusive aux saltimbanques ; `flag_adieux_faits` | `loc_taverne_sanglier_borgne` | — | dialogue | Sept |
-| `epilogue_s6` | Vers Toulouse | Guilhem et Locksley quittent Marseille ; `cin_epilogue_depart` ; clin d'œil à *Paris, 1199* ; fin | `loc_quais_vieux_port` | `npc_badaud_quais` | cinématique | Guilhem et Locksley (les autres en ◐) |
+| `epilogue_s6` | Vers Toulouse | Guilhem, Locksley, Bartoloméo et Anna quittent Marseille ; `cin_epilogue_depart` ; clin d'œil à *Paris, 1199* ; fin | `loc_quais_vieux_port` | `npc_badaud_quais` | cinématique | Guilhem, Locksley, Bartoloméo, Anna (les autres en ◐) |
 
-## Devenir des compagnons : propositions [adaptation], à valider (le roman n'en dit rien de sûr)
+## Devenir des compagnons : départs tranchés (`decisions.md`, 2026-12-15) ; reste [adaptation], à valider
 | Compagnon | Proposition |
 |---|---|
-| `guilhem_d_ussel` | Part pour Toulouse rendre compte au comte [roman, à vérifier]. |
-| `robert_de_locksley` | Part avec Guilhem [roman, à vérifier]. |
+| `guilhem_d_ussel` | Part pour Toulouse rendre compte au comte, accompagné de Bartoloméo [roman, à vérifier]. |
+| `robert_de_locksley` | Part avec Guilhem jusqu'à Toulouse [roman, à vérifier], puis vers l'Angleterre avec Anna Maria [décision 2026-12-15]. |
+| `bartolomeo` | Devient l'écuyer de Guilhem [décision 2026-12-15]. |
+| `anna_maria` | Part avec Locksley vers l'Angleterre [décision 2026-12-15]. Une lettre cachetée relance le doute sans conclure (`clue_mission_saltimbanques` reste ouvert). |
 | `hugues_de_fer` | Reste viguier ; il sait désormais combien sa place est fragile. |
 | `averroes` | Reste à Marseille auprès de Hugues, puis reprend sa route (à définir). |
 | `nedjm_arslan` | Reste un temps à Marseille, ses « tours » désormais respectés (à définir). |
-| `bartolomeo`, `anna_maria` | Repartent pour Rome ; un détail ambigu (lettre cachetée) relance le doute sans conclure (`clue_mission_saltimbanques` reste ouvert). |
 | `npc_constance` | Reprend l'atelier de sa famille ; les métiers attendent encore leur place à la commune (écho discret du mobile d'Aurélien, sans le justifier). |
 | `npc_roncelin` | Garde son siège de vicomte ; [histoire] : il l'occupera jusqu'en 1209 (à vérifier). |
 
@@ -78,7 +79,8 @@ Aucune. Les annexes de ch2 ne sont plus accessibles.
 `cin_epilogue_chant` (epilogue_s3), `cin_epilogue_depart` (epilogue_s6). Sauvegarde : `sv_epilogue_fin`.
 
 ## Étiquettes de source
-- [roman, à vérifier] : Guilhem et Locksley partent pour Toulouse ; suite *Paris, 1199*.
+- [roman, à vérifier] : Guilhem part pour Toulouse ; suite *Paris, 1199*.
+- [décision 2026-12-15] : Bartoloméo écuyer de Guilhem ; Locksley et Anna Maria partent vers l'Angleterre.
 - [adaptation] : taverne, chant, adieux, devenir des compagnons.
 - [histoire, à vérifier] : Roncelin vicomte jusqu'en 1209.
 - [invention] : aucune notable.
@@ -97,4 +99,5 @@ Aucune. Les annexes de ch2 ne sont plus accessibles.
 ## Points ouverts
 - Devenir de chaque compagnon (propositions ci-dessus) : à valider.
 - Option de mini-jeu de rythme pour le chant.
-- Sous réserve de confirmation : qui a tué Madeleine (Rostang selon la décision n°5 ; point en cours de clarification auprès de l'utilisateur).
+- Itinéraire exact de Locksley et Anna Maria (Toulouse puis Angleterre ?) : à régler par l'utilisateur.
+- Madeleine : Rostang l'a tuée (décision confirmée le 2026-12-15) ; rien à trancher ici.

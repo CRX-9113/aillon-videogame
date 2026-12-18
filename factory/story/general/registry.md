@@ -155,7 +155,7 @@ Statut : **existant** = fichier `data/enemies/<id sans préfixe>.json` ; **à cr
 | `enemy_mercenaire_genois` | Mercenaire génois | donjon | ch2_s8, ch2_s9 | existant | Annexe. |
 | `enemy_contrebandier_genois` | Contrebandier génois | donjon | ch2_s7, ch2_s8 | existant | Annexe. |
 | `enemy_chien_de_garde` | Chien de garde | donjon | ch2_s8 | existant | Annexe. |
-| `enemy_commanditaire_final` | Commanditaire final | boss | **aucun** | existant, **OBSOLÈTE** | N'existe plus dans la trame (remplacé par `enemy_aurelien`). Ne pas utiliser ; à supprimer ou renommer par `rpg-systems`. |
+| `enemy_commanditaire_final` | Commanditaire final | boss | **aucun** | existant, **supprimé** (fichier absent) | N'existe plus dans la trame ni dans `data/enemies/` (remplacé par `enemy_aurelien`). Ne pas utiliser ni recréer. |
 
 Non-combattants (pas d'`enemy_`) : Hugues des Baux, Baralle, Roncelin, Constance, les délégués.
 
@@ -422,7 +422,7 @@ Booléens. « Posé » = scène qui le met à vrai ; « Lu » = scènes qui en d
 | `data/characters/hugues_de_fer.json` | `joins` | `ch1.s2` | `ch1_s2` (format de scène `chN_sK`) |
 | `data/skills/vol_a_la_tire.json` | `learned_at` | `ch2.s2` | `ch2_s3` |
 | `data/enemies/ecorcheur.json` | `chapters` | `ch4` | `ch3` |
-| `data/enemies/commanditaire_final.json` | tout | boss ch5 « commanditaire » | **obsolète** (voir §4) |
+| `data/enemies/aurelien.json` | `tout` | boss ch5 (remplace `commanditaire_final.json`, supprimé) | **existant** (voir §4) |
 | `data/enemies/borgne_de_genes.json` | `behavior`, `chapters` | « lâche le Parchemin scellé » | facultatif, annexe ch2 ; comportement à réécrire |
 | `data/items/parchemin_scelle.json` | `effect` | « pointe vers la Ville Haute » | caduc ; réemploi annexe (voir §5) |
 | `data/items/cle_du_viguier.json` | `effect` | « objet de sandbox » | objet de trame (ch1_s6, ch5_s5) |
