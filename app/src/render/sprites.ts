@@ -35,3 +35,26 @@ export function drawTile(ctx: CanvasRenderingContext2D, sheet: HTMLImageElement,
   const sy = Math.floor(index / SHEET_COLUMNS) * TILE;
   ctx.drawImage(sheet, sx, sy, TILE, TILE, x, y, TILE, TILE);
 }
+
+/** Planche « HD » (`assets/sprites-hd/`) : 3 colonnes (marche A, immobile, marche B) × 4 lignes (bas, gauche, droite, haut) de 24×32 px. */
+export const HD_FRAME_W = 24;
+export const HD_FRAME_H = 32;
+const HD_ROW: Readonly<Record<Direction, number>> = { down: 0, left: 1, right: 2, up: 3 };
+
+export function hdFrameCell(facing: Direction, walking: boolean, walkFrame: 0 | 1): { col: number; row: number } {
+  return { col: walking ? (walkFrame === 0 ? 0 : 2) : 1, row: HD_ROW[facing] };
+}
+
+/** Dessine un personnage HD : centré sur la case, pieds sur son bord bas (la tête dépasse sur la case du dessus). */
+export function drawHdSprite(
+  ctx: CanvasRenderingContext2D,
+  sheet: HTMLImageElement,
+  facing: Direction,
+  walking: boolean,
+  walkFrame: 0 | 1,
+  x: number,
+  y: number,
+): void {
+  const { col, row } = hdFrameCell(facing, walking, walkFrame);
+  ctx.drawImage(sheet, col * HD_FRAME_W, row * HD_FRAME_H, HD_FRAME_W, HD_FRAME_H, x - (HD_FRAME_W - TILE) / 2, y + TILE - HD_FRAME_H, HD_FRAME_W, HD_FRAME_H);
+}

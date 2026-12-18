@@ -3,7 +3,7 @@ import { SCREEN_H, SCREEN_W, TILE } from '../core/constants';
 import { cameraOffset } from '../world/camera';
 import { pixelPosition, type Walker } from '../world/movement';
 import type { World } from '../world/world';
-import { drawSprite, drawTile, spriteFrame } from './sprites';
+import { drawHdSprite, drawSprite, drawTile, spriteFrame } from './sprites';
 
 const HERO_SPRITE = 'guilhem_d_ussel';
 
@@ -31,12 +31,14 @@ export function drawWorld(ctx: CanvasRenderingContext2D, assets: Assets, world: 
   }
 
   const actors = [
-    ...world.npcs.map((n) => ({ sprite: n.sprite, frame: spriteFrame(n.facing, 0), x: n.x * TILE, y: n.y * TILE })),
-    { sprite: leader, frame: spriteFrame(hero.facing, hero.moving ? hero.walkFrame : 0), x: px, y: py },
+    ...world.npcs.map((n) => ({ sprite: n.sprite, facing: n.facing, walking: false, walkFrame: 0 as const, x: n.x * TILE, y: n.y * TILE })),
+    { sprite: leader, facing: hero.facing, walking: hero.moving, walkFrame: hero.walkFrame, x: px, y: py },
   ].sort((a, b) => a.y - b.y);
   for (const actor of actors) {
+    const hd = assets.hdSprites?.[actor.sprite];
     const sheet = assets.sprites[actor.sprite];
-    if (sheet) drawSprite(ctx, sheet, actor.frame, actor.x, actor.y);
+    if (hd) drawHdSprite(ctx, hd, actor.facing, actor.walking, actor.walkFrame, actor.x, actor.y);
+    else if (sheet) drawSprite(ctx, sheet, spriteFrame(actor.facing, actor.walking ? actor.walkFrame : 0), actor.x, actor.y);
     else drawPlaceholder(ctx, actor.sprite, actor.x, actor.y);
   }
   ctx.restore();

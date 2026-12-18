@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { battleUrls } from '../src/assets';
 import { BACKGROUND_IDS, DEFAULT_BACKGROUND, backgroundFor } from '../src/render/battle-backdrop';
-import { spriteFrame, usableFrame } from '../src/render/sprites';
+import { hdFrameCell, spriteFrame, usableFrame } from '../src/render/sprites';
 
 const pngSize = (path: string) => {
   const b = readFileSync(path);
@@ -46,5 +46,12 @@ describe('fonds et sprites de combat', () => {
     const urls = battleUrls({ coupe_jarret_port_battle: 'a', coupe_jarret_port_battle_v2: 'b', loup_garrigue_battle: 'c', guilhem_d_ussel: 'd' });
     expect(urls).toEqual({ coupe_jarret_port: 'b', loup_garrigue: 'c' });
     expect(battleUrls({ x_battle_v2: 'b', x_battle: 'a' })).toEqual({ x: 'b' });
+  });
+
+  it('planche HD : immobile = colonne centrale, marche = colonnes extérieures, une ligne par direction', () => {
+    expect(hdFrameCell('down', false, 1)).toEqual({ col: 1, row: 0 });
+    expect(hdFrameCell('left', true, 0)).toEqual({ col: 0, row: 1 });
+    expect(hdFrameCell('right', true, 1)).toEqual({ col: 2, row: 2 });
+    expect(hdFrameCell('up', false, 0)).toEqual({ col: 1, row: 3 });
   });
 });
