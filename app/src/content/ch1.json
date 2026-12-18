@@ -35,10 +35,13 @@
   },
   "scripts": {
     "ouverture": [
+      { "op": "music", "track": "bgm_ch1_guilhem" },
       { "op": "card", "text": "An de grâce 1198.\nDepuis la première croisade, Marseille s'est formidablement enrichie.\nMais l'or attire les convoitises." },
       { "op": "card", "text": "Le comte de Toulouse envoie Guilhem d'Ussel, chevalier troubadour, tâter le pouls de la cité." },
+      { "op": "music", "track": "bgm_ch1_cavalcade" },
       { "op": "card", "text": "Cette nuit-là, au loin, des cavaliers filent dans les ruelles.\nUne silhouette pend en travers d'une selle.\nUn visage passe, éclairé par une torche.\nRien ne dit qui il est." },
       { "op": "set", "flag": "flag_cavalcade_vue" },
+      { "op": "music", "track": "bgm_ch1_quais" },
       { "op": "fade", "to": "clear" },
       { "op": "say", "speaker": "Guilhem", "text": "Ah, Marseille... L'odeur du sel, du poisson et des intrigues. Voyons un peu ce qui se raconte sur les quais." },
       { "op": "system", "text": "Déplace-toi avec les flèches, ZQSD ou WASD.\nAgis avec les gens et les objets avec Entrée, Espace ou E." }
@@ -54,12 +57,15 @@
       { "op": "say", "text": "Un garde du port te fait signe. Ecoute-le d'abord." }
     ],
     "rencontre_viguier": [
+      { "op": "music", "track": "bgm_ch1_hugues" },
       { "op": "say", "speaker": "Hugues", "text": "Te revoir à Marseille est un miracle, vieil ami ! Sans toi, je serais encore en train de pourrir dans une geôle de Damas." },
       { "op": "say", "speaker": "Averroès", "text": "La providence guide nos pas, Hugues. Mais dis-moi... l'air de ta cité semble bien lourd aujourd'hui." },
       { "op": "say", "speaker": "Hugues", "text": "Tiens donc ! Guilhem d'Ussel ! Qu'est-ce qui amène un chevalier troubadour dans mon bureau ?" },
       { "op": "say", "speaker": "Guilhem", "text": "Une chanson à vendre et une lame à louer, messire viguier. Mais à voir ta mine, tu as moins besoin de musique que d'un bon remède." },
+      { "op": "music", "track": "bgm_ch1_averroes" },
       { "op": "say", "speaker": "Averroès", "text": "Pour les remèdes, je m'en charge. Je suis Ibn Rushd, que les vôtres nomment Averroès." },
       { "op": "sfx", "event": "bump" },
+      { "op": "music", "track": "bgm_ch1_urgence" },
       { "op": "say", "speaker": "Garde", "text": "Messire Hugues ! Catastrophe ! La maison de plaisir du vicomte a été attaquée cette nuit ! Des morts... et Roncelin a disparu ! Les consuls s'agitent déjà en ville !" },
       { "op": "say", "speaker": "Hugues", "text": "Si les consuls ou le pape apprennent que je ne maîtrise plus la ville, Marseille va basculer dans le chaos !" },
       { "op": "choice", "prompt": "Guilhem ! Veux-tu m'aider à retrouver le vicomte ?", "options": [
@@ -68,6 +74,7 @@
           { "op": "say", "speaker": "Hugues", "text": "Je paie en deniers, en vin et en reconnaissance éternelle." }
         ] }
       ] },
+      { "op": "music", "track": "bgm_ch1_interieur" },
       { "op": "say", "speaker": "Guilhem", "text": "Marché conclu, viguier. Une enquête, un complot et de beaux deniers à la clé... de quoi écrire ma plus belle chanson." },
       { "op": "say", "speaker": "Averroès", "text": "Permettez que je vous accompagne. Mes yeux de médecin pourraient voir ce que vos épées ignorent." },
       { "op": "join", "id": "hugues_de_fer" },
@@ -164,6 +171,7 @@
       ] }
     ],
     "annonce_constance": [
+      { "op": "music", "track": "bgm_ch1_constance" },
       { "op": "say", "speaker": "Hugues", "text": "Constance. Je viens moi-même. J'ai une triste nouvelle sur ta sœur." },
       { "op": "say", "speaker": "Constance", "text": "Madeleine ? Non... Dis-moi que ce n'est pas vrai." },
       { "op": "say", "speaker": "Hugues", "text": "Elle est morte cette nuit. Je suis désolé." },
@@ -189,6 +197,7 @@
       { "op": "run", "script": "nuit_viguier" }
     ],
     "nuit_viguier": [
+      { "op": "music", "track": "bgm_ch1_serment" },
       { "op": "say", "speaker": "Docker", "text": "J'ai vu trois hommes en capes sombres qui portaient un corps vers la Ville Basse ! Et des écorcheurs rôdent près des remparts..." },
       { "op": "clue", "id": "piste_ville_basse" },
       { "op": "say", "speaker": "Hugues", "text": "Peu de gens savaient où le vicomte passait ses nuits. Et la porte dérobée n'a pas été forcée. Réfléchissez à cela." },
@@ -202,6 +211,7 @@
       { "op": "say", "speaker": "Hugues", "text": "Cette clé ouvre mon cabinet. Sers-toi, il y a de quoi te soigner." },
       { "op": "set", "flag": "flag_ville_basse_ouverte" },
       { "op": "say", "speaker": "Guilhem", "text": "Pour Madeleine. Pour Constance. Pour Marseille." },
+      { "op": "jingle", "track": "bgm_ch1_jingle_fin" },
       { "op": "card", "text": "Chapitre 1 : L'Ombre sur le Port\nTermine" },
       { "op": "save", "id": "sv_ch1_serment", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Un point sûr se trouve ici, à l'hôtel du viguier." },
       { "op": "set", "flag": "flag_ch1_termine" },

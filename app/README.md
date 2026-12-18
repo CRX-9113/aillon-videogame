@@ -129,6 +129,14 @@ et les WAV. Vite les importe (`import.meta.glob`, manifeste en `?raw`, WAV en `?
   Le chargement affiche `[audio] 23/23 sons prêts (31 fichiers décodés)` (aussi en production).
 - **Exécutable Electron** : la CSP de `desktop/src/main.js` (`connect-src 'self' data: blob:`, MIME `audio/wav`, `supportFetchAPI`) autorise `fetch` + `decodeAudioData` des WAV (voir « Limites »).
 
+## Musique
+
+Les 65 WAV de `assets/audio/music/` sont chargés **à la demande** (URLs via `import.meta.glob ?url` dans `src/audio/music-files.ts`, décodage au premier usage, émis comme assets par Vite). `src/audio/music.ts` (`MusicPlayer`) : un seul thème en boucle, fondu enchaîné 0,6 s, un thème déjà en cours n'est pas relancé ; jingles one-shot (sans `then` la musique est mise en sourdine puis reprend ; avec `then` elle est coupée puis le thème demandé démarre). Volume musique 0,5 sous le volume maître ; le menu « Son » (mute/volume) s'applique ; sortie indisponible = silence, aucune exception.
+
+- Script : `{"op":"music","track":"bgm_ch1_quais"}` / `{"op":"music","stop":true}` ; `{"op":"jingle","track":"bgm_ch1_jingle_fin"}` ; `music` optionnel sur `battle`. Les ids de piste sont validés par `validateBook` (`facts.tracks`).
+- `src/content/music.json` : thème par carte (`chN/carte`, sinon `carte`), thème de combat (ennemi > carte > chapitre), jingles de victoire / sauvegarde / recrutement. Une commande `music` dure jusqu'au prochain changement de carte ; après un combat gagné : jingle de victoire puis reprise du thème de la carte.
+- Choix des thèmes d'après `docs/audio/music.md` ; rien n'a été écouté en jeu.
+
 ## Sauvegarde
 
 Manuelle uniquement, **aucune autosauvegarde**. 3 emplacements `localStorage` (`marseille1198.save.v2.slot1..3`, JSON
@@ -167,12 +175,12 @@ Limites ch2 : équipement sans effet sur les stats, compétences nouvelles (tir 
 
 - Stats de Guilhem : **placeholders** dans `src/state/game-state.ts` (les stats du JSON sont `null`, rôle de l'agent rpg-systems) ; effet de la potion (15 PV) dans `src/world/interactions.ts`.
 - Combat : une seule rencontre de démonstration, pas de rencontres aléatoires, pas d'équipement, boss à phases ni composition d'équipe dans un menu ; la composition de la démo est fixée par l'URL.
-- Hors v0 : rencontres aléatoires, sorts, boutiques, équipement, niveaux, musique, manette, PNJ qui marchent, vitesse de texte réglable.
+- Hors v0 : rencontres aléatoires, sorts, boutiques, équipement, niveaux, manette, PNJ qui marchent, vitesse de texte réglable.
 - Police : pas de capitales accentuées (É, À…). Seule la feuille `interieurs` est chargée ; un seul étage (`floors[0]`) par carte.
 - Sauvegardes liées au navigateur et à l'adresse du site (pas d'export, pas de synchronisation) ; tests de persistance faits en Chrome headless, pas sur clavier réel.
 - Un emplacement illisible n'est pas réparé : il faut l'écraser.
 - Les stats de départ (PV 12/30…) sont des placeholders et s'affichent telles quelles dans les emplacements.
-- Son : rien n'a été écouté par les développeurs de l'app ; l'équilibre des volumes, le rythme des pas et la hauteur des variantes sont à valider à l'oreille. Le premier appui de touche sert à débloquer l'audio (son éventuel de cet appui perdu). Pas de musique, pas de curseur de volume fin (3 positions).
+- Son : rien n'a été écouté par les développeurs de l'app ; l'équilibre des volumes, le rythme des pas et la hauteur des variantes sont à valider à l'oreille. Le premier appui de touche sert à débloquer l'audio (son éventuel de cet appui perdu). Pas de musique d'écran-titre, pas de curseur de volume fin (3 positions).
 - Assets manquants : coffre ouvert, porte ouverte (intérieur), escalier montant/descendant distincts, panneau, coins de tapis, PNJ génériques.
 
 ## Chapitre 4 (château des Baux)

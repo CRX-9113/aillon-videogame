@@ -10,6 +10,8 @@ export interface WorldFacts {
   characters: ReadonlySet<string>;
   /** Faux si la police ne sait pas dessiner ce caractère. */
   canDraw(char: string): boolean;
+  /** Ids des pistes de musique existantes ; absent = les ids de piste ne sont pas vérifiés. */
+  tracks?: ReadonlySet<string>;
 }
 
 const IMPLICIT_FLAG = /^(done_|npc_on_|npc_off_|env_)/;
@@ -23,6 +25,10 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
 
   const text = (where: string, value: string) => {
     for (const ch of new Set(value)) if (ch !== '\n' && !facts.canDraw(ch)) err(where, `caractère « ${ch} » absent de la police`);
+  };
+  const track = (where: string, id: string | undefined) => {
+    if (typeof id !== 'string' || id === '') return err(where, 'piste de musique manquante');
+    if (facts.tracks && !facts.tracks.has(id)) err(where, `piste de musique inconnue « ${id} »`);
   };
   const cond = (where: string, c: Condition | undefined) => {
     for (const a of atoms(c)) {
@@ -95,12 +101,21 @@ export function validateBook(book: ChapterBook, facts: WorldFacts): string[] {
         case 'battle':
           if (c.enemies.length === 0) err(at, 'aucun ennemi');
           for (const e of c.enemies) facts.enemies.has(e) || err(at, `ennemi inconnu « ${e} »`);
+          if (c.music !== undefined) track(at, c.music);
           text(at, c.intro);
           if (c.noFleeMessage) text(at, c.noFleeMessage);
           if (c.retryMessage) text(at, c.retryMessage);
           commands(`${at}/victoire`, c.onVictory ?? []);
           commands(`${at}/fuite`, c.onFlee ?? []);
           commands(`${at}/phase`, c.onPhase ?? []);
+          break;
+        case 'music':
+          if (c.stop === true) {
+            if (c.track !== undefined) err(at, '`music` : `track` et `stop` sont exclusifs');
+          } else track(at, c.track);
+          break;
+        case 'jingle':
+          track(at, c.track);
           break;
         case 'team':
           for (const id of c.ids ?? []) id === 'guilhem_d_ussel' || facts.characters.has(id) || err(at, `personnage inconnu « ${id} »`);

@@ -1,6 +1,8 @@
 import { NullBackend, WebAudioBackend, type AudioBackend } from './backend';
-import { describeReport, loadSfx, type LoadReport } from './loader';
+import { browserFetcher, describeReport, loadSfx, type LoadReport } from './loader';
 import { AudioManager } from './manager';
+import { createMusicLoader } from './music';
+import { MUSIC_URLS } from './music-files';
 import type { SettingsStorage } from './settings';
 import { bundledSfxSource } from './sfx-files';
 import { SOUND_IDS, type SoundId } from './sound-ids';
@@ -18,7 +20,7 @@ export interface AudioSystem {
  */
 export function startAudio(storage?: SettingsStorage): AudioSystem {
   const backend: AudioBackend = WebAudioBackend.isSupported() ? new WebAudioBackend() : new NullBackend();
-  const manager = new AudioManager(backend, { storage });
+  const manager = new AudioManager(backend, { storage, musicLoader: createMusicLoader(backend, MUSIC_URLS, browserFetcher) });
   const ready = loadSfx(manager, backend, bundledSfxSource())
     .then((report) => {
       console.info(`[audio] ${describeReport(report)}`);

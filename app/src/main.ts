@@ -43,7 +43,10 @@ async function main(): Promise<void> {
     storage,
     now: Date.now,
     openGame: (state, checkpoints) => stack.replace(new GameScene(game, state, [], Math.random, checkpoints)),
-    openTitle: () => stack.replace(new TitleScene(game)),
+    openTitle: () => {
+      audio.manager.stopMusic();
+      stack.replace(new TitleScene(game));
+    },
   };
 
   // `?autostart=chN` lance le chapitre N (état d'entrée du livre) ; `?autostart=hotel|abbaye` saute l'accueil (captures d'écran de test) ;

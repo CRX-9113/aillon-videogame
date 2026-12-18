@@ -1,6 +1,7 @@
 import { SOUND_LEVEL_LABELS } from '../audio/settings';
 import type { SfxEvent } from '../audio/events';
 import type { AudioManager } from '../audio/manager';
+import { MUSIC_PLAN } from '../audio/music-plan';
 import type { Input } from '../core/input';
 import { getClue, getItem, getLevel, isValidPosition } from '../content';
 import { ACTIVE_COMPANIONS } from '../core/progression';
@@ -329,6 +330,7 @@ export class PauseMenu {
       return undefined;
     }
     this.sfx('saveOk');
+    this.deps.audio.playJingle(MUSIC_PLAN.jingles.save);
     this.deps.markSaved();
     return { kind: 'say', text: MENU_MESSAGES.saved };
   }

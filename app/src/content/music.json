@@ -1,0 +1,83 @@
+{
+  "maps": {
+    "sandbox_hotel": "bgm_ch1_interieur",
+    "sandbox_abbaye": "bgm_ch5_saint_victor",
+
+    "ch1/loc_quais_vieux_port": "bgm_ch1_quais",
+    "ch1/loc_hotel_viguier": "bgm_ch1_interieur",
+    "ch1/loc_ruelle_embuscade": "bgm_ch1_cavalcade",
+    "ch1/loc_maison_rdv_vicomte": "bgm_ch1_tueries",
+    "ch1/loc_rue_tanneurs": "bgm_ch1_constance",
+
+    "ch2/loc_ville_basse": "bgm_ch2_ville_basse",
+    "ch2/loc_armurerie_ville_basse": "bgm_ch2_ville_basse",
+    "ch2/loc_apothicaire_ville_basse": "bgm_ch2_ville_basse",
+    "ch2/loc_taverne_sanglier_borgne": "bgm_ch2_taverne",
+    "ch2/loc_ville_basse_entrepots": "bgm_ch2_entrepot",
+    "ch2/loc_rue_tanneurs": "bgm_ch2_tanneries",
+    "ch2/loc_place_saltimbanques": "bgm_ch2_saltimbanques",
+    "ch2/loc_place_publique": "bgm_ch2_bucher",
+    "ch2/loc_tanneries": "bgm_ch2_tanneries",
+    "ch2/loc_entrepot_contrebandiers": "bgm_ch2_entrepot",
+    "ch2/loc_caves_contrebandiers_n1": "bgm_ch2_caves",
+    "ch2/loc_caves_contrebandiers_n2": "bgm_ch2_caves",
+    "ch2/loc_quai_souterrain": "bgm_ch2_caves",
+    "ch2/loc_hotel_viguier": "bgm_ch2_conseil",
+
+    "ch3/loc_porte_marseille": "bgm_ch3_depart",
+    "ch3/loc_carte_monde_provence": "bgm_ch3_routes",
+    "ch3/loc_auberge_grand_chemin": "bgm_ch3_auberge",
+    "ch3/loc_camp_ecorcheurs": "bgm_ch3_ecorcheurs",
+    "ch3/loc_village_etape": "bgm_ch3_village",
+    "ch3/loc_pied_des_baux": "bgm_ch3_rocher_baux",
+
+    "ch4/loc_chateau_baux_basse_cour": "bgm_ch4_baux",
+    "ch4/loc_chateau_baux_appartements": "bgm_ch4_sire",
+    "ch4/loc_chateau_baux_grande_salle": "bgm_ch4_tarentelle",
+    "ch4/loc_chateau_baux_lices": "bgm_ch4_concours",
+    "ch4/loc_chateau_baux_salle_armes": "bgm_ch4_capture",
+    "ch4/loc_chateau_baux_etages": "bgm_ch4_infiltration",
+    "ch4/loc_chateau_baux_geoles": "bgm_ch4_infiltration",
+    "ch4/loc_chateau_baux_poudriere": "bgm_ch4_incendie_100",
+    "ch4/loc_chateau_baux_donjon": "bgm_ch4_cellule",
+    "ch4/loc_chateau_baux_remparts": "bgm_ch4_fuite",
+
+    "ch5/loc_hotel_viguier_ch5": "bgm_ch5_retour",
+    "ch5/loc_abbaye_saint_victor": "bgm_ch5_saint_victor",
+    "ch5/loc_ville_basse": "bgm_ch5_ville_basse",
+    "ch5/loc_taverne_sanglier_borgne": "bgm_ch5_ville_basse",
+    "ch5/loc_apothicaire_ville_basse": "bgm_ch5_ville_basse",
+    "ch5/loc_rue_tanneurs_ch5": "bgm_ch5_cuves",
+    "ch5/loc_tanneries_ch5": "bgm_ch5_cuves",
+    "ch5/loc_quais_vieux_port": "bgm_ch5_cloche",
+
+    "epilogue/loc_quais_vieux_port": "bgm_epilogue_aube",
+    "epilogue/loc_taverne_sanglier_borgne": "bgm_epilogue_fete"
+  },
+  "battle": {
+    "enemies": {
+      "rostang_des_baux": "bgm_ch4_rostang",
+      "aurelien": "bgm_ch5_cuir_et_fer_1",
+      "chef_ecorcheurs": "bgm_ch3_maitre_route",
+      "borgne_de_genes": "bgm_ch2_mini_boss"
+    },
+    "maps": {
+      "loc_camp_ecorcheurs": "bgm_ch3_combat_ecorcheurs",
+      "loc_chateau_baux_geoles": "bgm_ch4_incendie_150",
+      "loc_chateau_baux_poudriere": "bgm_ch4_incendie_150"
+    },
+    "chapters": {
+      "ch1": "bgm_ch1_combat",
+      "ch2": "bgm_ch1_combat",
+      "ch3": "bgm_ch3_combat_route",
+      "ch4": "bgm_ch4_concours_duel",
+      "ch5": "bgm_ch1_combat"
+    },
+    "default": "bgm_ch1_combat"
+  },
+  "jingles": {
+    "victory": "bgm_ch1_jingle_victoire",
+    "save": "bgm_ch2_jingle_sauvegarde",
+    "recruit": "bgm_ch1_jingle_recrutement"
+  }
+}

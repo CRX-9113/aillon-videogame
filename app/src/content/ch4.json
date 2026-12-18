@@ -220,6 +220,7 @@
       { "op": "give", "item": "potion_d_herbes", "qty": 2 }
     ],
     "s7_dosage": [
+      { "op": "music", "track": "bgm_ch2_nedjm" },
       { "op": "say", "speaker": "Nedjm", "text": "Trois tonneaux et une meche. Reglons le melange ensemble." },
       { "op": "minigame", "game": "dosage", "onWin": [
         { "op": "set", "flag": "flag_dosage_resolu" },
@@ -259,6 +260,7 @@
       { "op": "say", "speaker": "Anna", "text": "Pas avant d'avoir allume la meche. Sinon, tout cela n'aura servi a rien." }
     ],
     "s7_incendie": [
+      { "op": "music", "track": "bgm_ch4_incendie_100" },
       { "op": "timerStop" },
       { "op": "card", "text": "Une explosion sourde ebranle les murs.\nLa fumee envahit les geoles.\nLes gardes courent vers la poudriere." },
       { "op": "set", "flag": "flag_incendie_declenche" },
@@ -374,8 +376,8 @@
       { "op": "say", "speaker": "Guilhem", "text": "Aux remparts. Ne vous arretez pas." }
     ],
     "s10_combat1": [
-      { "op": "battle", "enemies": ["garde_des_baux", "garde_des_baux"], "intro": "Des gardes barrent la cour !", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "drops": true },
-      { "op": "battle", "enemies": ["garde_des_baux", "archer_des_baux"], "intro": "Un archer vous vise depuis les remparts !", "canFlee": false, "noFleeMessage": "Impossible de fuir !" },
+      { "op": "battle", "enemies": ["garde_des_baux", "garde_des_baux"], "intro": "Des gardes barrent la cour !", "music": "bgm_ch4_fuite", "canFlee": false, "noFleeMessage": "Impossible de fuir !", "drops": true },
+      { "op": "battle", "enemies": ["garde_des_baux", "archer_des_baux"], "intro": "Un archer vous vise depuis les remparts !", "music": "bgm_ch4_fuite", "canFlee": false, "noFleeMessage": "Impossible de fuir !" },
       { "op": "say", "speaker": "Hugues de Fer", "text": "La cour est a nous. Aux remparts !" }
     ],
     "s10_remparts": [

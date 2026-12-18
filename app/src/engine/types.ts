@@ -62,6 +62,8 @@ export type Command =
        * `retry` recommence le combat, équipe remise comme avant ; `continue` poursuit le script.
        */
       onDefeat?: 'checkpoint' | 'retry' | 'continue';
+      /** Thème du combat (id de piste) ; sinon boss/carte/chapitre, voir `audio/music-plan.ts`. */
+      music?: string;
       retryMessage?: string;
       onFlee?: readonly Command[];
       /** Boss en phases : PV de départ du premier ennemi (fraction ; ignorés si une phase précédente a laissé ses PV, qui se reportent), rage (× Attaque), fin de phase (PV sous `below`, ou après `turns` tours). */
@@ -88,6 +90,10 @@ export type Command =
   | { op: 'save'; id: string; prompt: string; declined?: string }
   | { op: 'sfx'; event: 'itemGet' | 'saveOk' | 'error' | 'menuConfirm' | 'bump' | 'stairs' }
   | { op: 'night'; on: boolean }
+  /** Musique de fond : `track` (id d'une piste de `assets/audio/music/`, ex. `bgm_ch1_quais`) ou `stop: true`. Reste jusqu'au prochain changement de carte. */
+  | { op: 'music'; track?: string; stop?: boolean }
+  /** Jingle one-shot : la musique baisse pendant sa lecture puis reprend. */
+  | { op: 'jingle'; track: string }
   | { op: 'showNpc'; id: string; at?: readonly [number, number]; facing?: Direction }
   | { op: 'hideNpc'; id: string }
   | { op: 'moveNpc'; id: string; to: readonly [number, number]; facing?: Direction }

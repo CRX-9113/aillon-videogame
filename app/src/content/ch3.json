@@ -103,6 +103,7 @@
           { "op": "if", "when": "gold:10", "then": [
             { "op": "gold", "amount": -10 },
             { "op": "fade", "to": "black" },
+            { "op": "jingle", "track": "bgm_ch3_jingle_repos" },
             { "op": "heal" },
             { "op": "night", "on": false },
             { "op": "wait", "ticks": 30 },
@@ -143,6 +144,7 @@
       ] }
     ],
     "palissade": [
+      { "op": "music", "track": "bgm_ch2_nedjm" },
       { "op": "if", "when": "!flag_poudre_revelee", "then": [
         { "op": "say", "text": "La porte de pieux est cadenassée de l'intérieur. Impossible de la forcer à l'épée." },
         { "op": "say", "speaker": "Locksley", "text": "Il y a bien un moyen : de la poudre. Nedjm, tu en sais quelque chose, non ?" },
@@ -163,6 +165,7 @@
       ] }
     ],
     "camp_vague_1": [
+      { "op": "music", "track": "bgm_ch3_ecorcheurs" },
       { "op": "say", "speaker": "Locksley", "text": "Ils sortent des tentes !" },
       { "op": "battle", "enemies": ["ecorcheur", "ecorcheur", "ecorcheur_archer"], "intro": "Des écorcheurs se ruent sur la troupe !", "drops": true, "canFlee": false }
     ],
@@ -279,6 +282,7 @@
       { "op": "system", "text": "Hugues quitte l'équipe. Un marchand ambulant s'est installé sur le sentier." }
     ],
     "hugues_retrait": [
+      { "op": "music", "track": "bgm_ch1_hugues" },
       { "op": "say", "speaker": "Hugues", "text": "Mon visage est connu d'ici aux Baux. Je vous suivrai de loin." }
     ],
     "marchand_ambulant": [
@@ -286,6 +290,7 @@
       { "op": "run", "script": "boutique" }
     ],
     "fin_chapitre": [
+      { "op": "jingle", "track": "bgm_ch3_jingle_fin" },
       { "op": "choice", "prompt": "Continuer vers le château des Baux ?", "options": [
         { "label": "Oui", "do": [
           { "op": "card", "text": "Le portail des Baux s'ouvre devant les voyageurs.\nChapitre 3 : Les Chemins de Provence\nTermine" },

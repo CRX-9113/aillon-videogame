@@ -80,6 +80,7 @@
       { "op": "say", "speaker": "Roncelin", "text": "Mon valet. Hugues. Un consul. Le prieur... Le syndic des tanneurs, il protégeait la famille de Madeleine. D'autres." },
       { "op": "say", "speaker": "Hugues", "text": "Moi aussi, donc. Note-le, Guilhem." },
       { "op": "system", "text": "Le Carnet note les suspects :\nle valet, un consul, le prieur,\nle syndic des tanneurs, Hugues." },
+      { "op": "music", "track": "bgm_ch1_constance" },
       { "op": "say", "speaker": "Constance", "text": "Et lui ? Rostang ?" },
       {
         "op": "choice",
@@ -267,6 +268,7 @@
       { "op": "system", "text": "Il manque encore des preuves : les Tanneries et le cabinet du viguier." }
     ],
     "s5_recoup": [
+      { "op": "music", "track": "bgm_ch5_carnet" },
       { "op": "say", "speaker": "Guilhem", "text": "Il faut étaler le Carnet. Argent, guide, tan, sceau, registre, porte, lettre. Relions-les." },
       {
         "op": "choice",
@@ -303,6 +305,7 @@
       { "op": "run", "script": "s5_decision" }
     ],
     "s5_decision": [
+      { "op": "music", "track": "bgm_ch5_aurelien" },
       { "op": "save", "id": "sv_ch5_avant_tanneries", "prompt": "Sauvegarder dans le Carnet d'enquête ?" },
       { "op": "system", "text": "La suite est une confrontation.\nPrépare ton équipe." },
       {
@@ -330,6 +333,7 @@
       }
     ],
     "s6_confrontation": [
+      { "op": "music", "track": "bgm_ch5_aurelien" },
       { "op": "say", "speaker": "Aurélien", "text": "Messire viguier. Guilhem d'Ussel. Vous venez chez moi à pareille heure ? Expliquons-nous entre gens raisonnables." },
       { "op": "say", "speaker": "Guilhem", "text": "Pour une quittance, un registre, une lettre, un guide. Choisis lesquels lesquels je montre." },
       { "op": "system", "text": "Présente les preuves, dans l'ordre de ton choix." },
@@ -444,6 +448,7 @@
       {
         "op": "battle",
         "enemies": ["aurelien", "homme_corporation_aguerri", "homme_corporation_aguerri"],
+        "music": "bgm_ch5_cuir_et_fer_2",
         "intro": "Seconde phase : les hommes de la corporation reviennent en vague !",
         "canFlee": false,
         "noFleeMessage": "Aurélien ne laissera personne partir !",

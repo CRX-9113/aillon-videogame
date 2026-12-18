@@ -17,6 +17,7 @@ import { drawWindow } from '../ui/window';
 import { LINE_HEIGHT } from '../ui/font-data';
 import { cameraOffset } from '../world/camera';
 import { interactionEvent, materialOfLayers } from '../audio/events';
+import { MUSIC_PLAN, battleTheme, mapTheme } from '../audio/music-plan';
 import { tileName } from '../world/tilesets';
 import { countItem } from '../state/game-state';
 import { contextLabel, interact, resolveContext } from '../world/interactions';
@@ -63,6 +64,8 @@ export class GameScene implements Scene {
   /** Vrai tant que les scripts d'arrivée sur la carte n'ont pas été joués. */
   private pendingEnter = true;
   private safeSteps = SAFE_STEPS;
+  /** Musique de la scène (thème de la carte ou commande `music`) : reprise après un combat ; `undefined` = silence. */
+  private sceneTheme: string | undefined;
   /** Compte à rebours en cours (en mémoire seulement) : ticks restants, au plus un à la fois. */
   private timer: { left: number; label: string; onExpire: readonly Command[] } | undefined;
 
@@ -223,7 +226,19 @@ export class GameScene implements Scene {
     this.ambushDone = true;
     this.syncState();
     const battle = createAmbush(this.state, this.companions);
-    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, (result) => this.afterBattle(result), AMBUSH_INTRO));
+    const endMusic = this.startBattleMusic(battle.enemies.map((e) => e.id));
+    this.ctx.stack.push(
+      new BattleScene(
+        this.ctx,
+        battle,
+        this.state,
+        (result) => {
+          endMusic(result.outcome);
+          this.afterBattle(result);
+        },
+        AMBUSH_INTRO,
+      ),
+    );
   }
 
   /** Rencontre aléatoire : fuite possible, butin d'objets ; une défaite remet l'équipe sur pied sans autre pénalité. */
@@ -231,8 +246,10 @@ export class GameScene implements Scene {
     this.safeSteps = SAFE_STEPS;
     this.syncState();
     const battle = createScriptedBattle(this.state, enemies, { canFlee: true, drops: true });
+    const endMusic = this.startBattleMusic(enemies);
     const onEnd = (r: BattleResult) => {
       this.safeSteps = SAFE_STEPS;
+      endMusic(r.outcome);
       if (r.outcome !== 'defeat') return;
       for (const m of [this.state.hero, ...this.state.companions]) {
         m.hp = m.maxHp;
@@ -280,6 +297,8 @@ export class GameScene implements Scene {
   private loadMap(mapId: string): World {
     const world = new World(getLevel(mapId), this.state);
     this.safeSteps = SAFE_STEPS;
+    const theme = mapTheme(this.state.chapter, mapId);
+    if (theme) this.setSceneTheme(theme);
     const { book } = this;
     if (book) {
       for (const n of book.addedNpcs(mapId)) {
@@ -289,6 +308,27 @@ export class GameScene implements Scene {
       world.blocker = (x, y) => book.guardAt(this.state.mapId, x, y) !== undefined;
     }
     return world;
+  }
+
+  private setSceneTheme(theme: string | undefined): void {
+    this.sceneTheme = theme;
+    if (theme) this.ctx.audio.playMusic(theme);
+    else this.ctx.audio.stopMusic();
+  }
+
+  /**
+   * Lance le thème d'un combat et renvoie le rappel de fin : jingle de victoire puis thème de la scène ; reprise du thème de la scène
+   * après une fuite ou une défaite ; rien entre deux phases d'un boss (le combat suivant choisit son thème) ni quand la défaite relance le combat.
+   */
+  private startBattleMusic(enemies: readonly string[], explicit?: string, retries = false): (outcome: BattleResult['outcome']) => void {
+    const { audio } = this.ctx;
+    audio.playMusic(battleTheme({ chapter: this.state.chapter, mapId: this.state.mapId, enemies, ...(explicit ? { explicit } : {}) }));
+    return (outcome) => {
+      if (outcome === 'phase' || (outcome === 'defeat' && retries)) return;
+      if (outcome === 'victory') audio.playJingle(MUSIC_PLAN.jingles.victory, { then: this.sceneTheme ?? null });
+      else if (this.sceneTheme) audio.playMusic(this.sceneTheme);
+      else audio.stopMusic();
+    };
   }
 
   private refreshNpcs(): void {
@@ -372,6 +412,7 @@ export class GameScene implements Scene {
         this.pendingEnter = true;
         this.sceneStart = takeCheckpoint(this.state);
       },
+      music: (e) => this.setSceneTheme(e.track),
       minigame: (e, done) => this.ctx.stack.push(new MinigameScene(this.ctx, e.game, done)),
       timer: (e) => {
         this.timer = { left: Math.round(e.seconds * 60), label: e.label, onExpire: e.onExpire };
@@ -408,7 +449,9 @@ export class GameScene implements Scene {
       ...(e.phase ? { phase: e.phase } : {}),
     });
     const options = { partyRewards: true, ...(e.noFleeMessage ? { noFleeMessage: e.noFleeMessage } : {}) };
+    const endMusic = this.startBattleMusic(e.enemies, e.music, e.onDefeat === 'retry');
     const onEnd = (r: BattleResult) => {
+      endMusic(r.outcome);
       if (r.outcome === 'defeat' && e.onDefeat === 'checkpoint') this.returnToCheckpoint();
       else done(r.outcome === 'victory' ? 'victory' : r.outcome === 'defeat' ? 'defeat' : r.outcome === 'phase' ? 'phase' : 'flee', r.bossHp);
     };

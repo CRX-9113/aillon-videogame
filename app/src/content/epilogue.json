@@ -76,6 +76,7 @@
     "e2_bartolomeo": [{ "op": "say", "speaker": "Bartoloméo", "text": "Chut, Anna, ne compte pas les bourses ici." }],
     "e2_anna": [{ "op": "say", "speaker": "Anna Maria", "text": "Je regardais seulement." }],
     "e3_chant": [
+      { "op": "music", "track": "bgm_epilogue_chant" },
       { "op": "say", "speaker": "Guilhem", "text": "Une dernière, pour ceux qui ne sont plus là." },
       { "op": "system", "text": "La salle se tait.\nGuilhem joue du Chant du Troubadour." },
       {
@@ -96,6 +97,7 @@
           { "label": "Non" }
         ]
       },
+      { "op": "music", "track": "bgm_epilogue_refrain" },
       { "op": "say", "speaker": "Chant", "text": "Sur le port, le vent s'est tu. Le vicomte est revenu. Une rose est tombée, que personne n'a oubliée." },
       { "op": "say", "speaker": "Chant", "text": "Chacun son clin d'œil : la clé de Hugues, les onguents d'Averroès, la poudre de Nedjm..." },
       { "op": "say", "speaker": "La salle", "text": "Marseille, garde-nous, l'aube après la nuit si dure !" },
@@ -106,6 +108,7 @@
       { "op": "run", "script": "e4_constance" }
     ],
     "e4_constance": [
+      { "op": "music", "track": "bgm_epilogue_recueillement" },
       { "op": "say", "speaker": "Constance", "text": "Merci." },
       { "op": "say", "speaker": "Constance", "text": "Je ne vous ai pas tout dit de ma sœur. Je n'en dirai pas plus. Elle aurait voulu que je vous remercie." },
       { "op": "say", "speaker": "Constance", "text": "Je rouvre l'atelier. Les métiers de Marseille attendent encore leur place... mais on tient bon." },
@@ -122,6 +125,7 @@
       { "op": "say", "speaker": "Guilhem", "text": "Elle chantera mieux, avec ça." },
       { "op": "say", "speaker": "Hugues", "text": "Je garde ma place. Je sais maintenant combien elle est fragile." },
       { "op": "say", "speaker": "Hugues", "text": "Si tu repasses, la clé du cabinet est toujours à ta disposition." },
+      { "op": "music", "track": "bgm_epilogue_adieux" },
       { "op": "system", "text": "Un compagnon lève sa chope. La soirée s'achève.\nAdieux : parle à chacun (0/7)." }
     ],
     "e5_compte": [
@@ -282,6 +286,7 @@
       { "op": "leave", "id": "nedjm_arslan" },
       { "op": "fade", "to": "black" },
       { "op": "teleport", "map": "loc_quais_vieux_port", "at": [11, 9], "facing": "right" },
+      { "op": "music", "track": "bgm_epilogue_route" },
       { "op": "card", "text": "Les quais, à l'aube.\nUne brume légère.\nLes voyageurs ont leurs sacs." },
       { "op": "fade", "to": "clear" },
       { "op": "say", "speaker": "Hugues", "text": "Bonne route, Guilhem. Marseille tient, pour l'instant." },

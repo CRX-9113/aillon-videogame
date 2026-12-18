@@ -171,6 +171,7 @@
       { "op": "say", "text": "Les tanneries sont fermées. Constance doit d'abord nous y conduire." }
     ],
     "locksley_recrutement": [
+      { "op": "music", "track": "bgm_ch2_locksley" },
       { "op": "say", "speaker": "Locksley", "text": "C'est donc toi qui as chassé les ruffians. Mon arc les avait en ligne de mire ; ton épée m'a épargné des flèches." },
       { "op": "say", "speaker": "Locksley", "text": "Robert de Locksley, archer d'Angleterre, au service de personne. Un vicomte disparu, dit-on ? Voila une chasse qui m'intéresse." },
       { "op": "choice", "prompt": "Locksley veut se joindre a vous. Accepter ?", "options": [
@@ -214,6 +215,7 @@
         { "op": "say", "speaker": "Clerc", "text": "Il reviendra ! Cette ville se paiera cette sorcellerie !" },
         { "op": "say", "speaker": "Nedjm", "text": "Nedjm Arslan, bateleur et fils de nulle part. Vous m'avez sauvé la peau. Je vous suis, pour un temps." },
         { "op": "clue", "id": "clue_nedjm_bateleur_accuse" },
+        { "op": "music", "track": "bgm_ch2_nedjm" },
         { "op": "join", "id": "nedjm_arslan" },
         { "op": "set", "flag": "flag_nedjm_recrute" },
         { "op": "say", "speaker": "Nedjm", "text": "Je sais jongler avec le feu, messire. D'autres choses aussi, que je garde pour plus tard." }

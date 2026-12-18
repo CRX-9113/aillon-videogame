@@ -11,6 +11,7 @@ import {
   type Companion,
   type GameState,
 } from '../state/game-state';
+import { MUSIC_PLAN } from '../audio/music-plan';
 import { evaluate } from './conditions';
 import type { ChapterBook, ChoiceOption, Command, ScriptRef } from './types';
 
@@ -21,7 +22,9 @@ export type Effect =
   | { kind: 'say'; speaker?: string; text: string }
   | { kind: 'card'; text: string }
   | { kind: 'choice'; prompt: string; options: string[] }
-  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; defMult?: number; phase?: { below?: number; turns?: number } }
+  | { kind: 'battle'; enemies: readonly string[]; intro: string; canFlee: boolean; noFleeMessage?: string; drops: boolean; onDefeat: 'checkpoint' | 'retry' | 'continue'; enemyHp?: number; atkMult?: number; defMult?: number; phase?: { below?: number; turns?: number }; music?: string }
+  | { kind: 'music'; track: string | undefined }
+  | { kind: 'jingle'; track: string }
   | { kind: 'minigame'; game: 'rhythm' | 'archery' | 'dosage' }
   | { kind: 'timer'; seconds: number; label: string; onExpire: readonly Command[] }
   | { kind: 'timerStop' }
@@ -188,6 +191,7 @@ export class ScriptRunner {
       ...(cmd.atkMult !== undefined ? { atkMult: cmd.atkMult } : {}),
       ...(cmd.defMult !== undefined ? { defMult: cmd.defMult } : {}),
       ...(cmd.phase ? { phase: cmd.phase } : {}),
+      ...(cmd.music ? { music: cmd.music } : {}),
     });
   }
 
@@ -285,6 +289,10 @@ export class ScriptRunner {
         return this.emit({ kind: 'save', id: cmd.id, prompt: cmd.prompt, ...(cmd.declined ? { declined: cmd.declined } : {}) });
       case 'sfx':
         return this.emit({ kind: 'sfx', event: cmd.event });
+      case 'music':
+        return this.emit({ kind: 'music', track: cmd.stop ? undefined : cmd.track });
+      case 'jingle':
+        return this.emit({ kind: 'jingle', track: cmd.track });
       case 'night':
         return void (cmd.on ? setFlag(s, 'env_night') : clearFlag(s, 'env_night'));
       case 'showNpc':
@@ -336,6 +344,7 @@ export class ScriptRunner {
     };
     s.companions.push(member);
     if (level > 1) grantPartyExpFor(member, level);
+    this.emit({ kind: 'jingle', track: MUSIC_PLAN.jingles.recruit });
     this.emit({ kind: 'sfx', event: 'itemGet' });
     this.say(undefined, `${member.name} rejoint l'équipe !`);
   }

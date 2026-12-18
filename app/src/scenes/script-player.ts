@@ -15,6 +15,8 @@ const CARD_OPTIONS = { maxChars: 38, maxLines: 8, charsPerTick: 0.7 };
 /** Ce que le lecteur demande à la scène d'exploration (carte, PNJ, combat, sauvegarde). */
 export interface ScriptHost {
   teleport(effect: Extract<Effect, { kind: 'teleport' }>): void;
+  /** Change la musique de la scène (`track` absent = silence). */
+  music(effect: Extract<Effect, { kind: 'music' }>): void;
   npc(effect: Extract<Effect, { kind: 'npc' }>): void;
   /** Lance le combat ; `done` est appelé à son issue. */
   battle(effect: Extract<Effect, { kind: 'battle' }>, done: (outcome: 'victory' | 'defeat' | 'flee' | 'phase', bossHp?: number) => void): void;
@@ -111,6 +113,12 @@ export class ScriptPlayer {
         break;
       case 'sfx':
         this.audio.emit({ kind: effect.event } as Parameters<AudioManager['emit']>[0]);
+        break;
+      case 'music':
+        this.host.music(effect);
+        break;
+      case 'jingle':
+        this.audio.playJingle(effect.track);
         break;
       case 'teleport':
         this.host.teleport(effect);

@@ -1,5 +1,6 @@
 import { MAX_VOICES, type AudioBackend, type DecodedSound } from './backend';
 import { cuesFor, type SfxEvent } from './events';
+import { MusicPlayer, type JingleOptions, type MusicLoader, type MusicOptions } from './music';
 import {
   loadSettings,
   nextLevel,
@@ -36,6 +37,9 @@ export interface AudioManagerOptions {
   minIntervalMs?: Partial<Record<SoundId, number>>;
   /** Stockage des réglages (volume, mute) ; sans lui, les réglages ne durent que la session. */
   storage?: SettingsStorage;
+  /** Chargeur de pistes de musique ; sans lui, `playMusic` et `playJingle` ne font rien. */
+  musicLoader?: MusicLoader;
+  music?: Omit<MusicOptions, 'audible'>;
 }
 
 /** Sons qui peuvent être déclenchés en rafale (pivoter contre un mur avec la touche maintenue). */
@@ -73,6 +77,7 @@ export class AudioManager {
   private volume = 1;
   private muted = false;
   private readonly storage: SettingsStorage | undefined;
+  private readonly music: MusicPlayer | undefined;
 
   constructor(
     private readonly backend: AudioBackend,
@@ -84,6 +89,36 @@ export class AudioManager {
     this.minIntervals = options.minIntervalMs ?? DEFAULT_MIN_INTERVALS;
     this.storage = options.storage;
     this.configure(loadSettings(this.storage));
+    if (options.musicLoader) {
+      this.music = new MusicPlayer(backend, options.musicLoader, { ...options.music, audible: () => !this.muted && this.volume > 0 });
+    }
+  }
+
+  /** Thème de musique demandé (même s'il charge encore ou si le son est coupé), ou `undefined`. */
+  get musicTheme(): string | undefined {
+    return this.music?.theme;
+  }
+
+  /** Joue un thème en boucle (fondu enchaîné) ; ne relance pas le thème déjà demandé. Ne lève jamais. */
+  playMusic(id: string): void {
+    try {
+      this.music?.play(id);
+    } catch (error) {
+      console.warn(`[audio] musique « ${id} » impossible :`, error);
+    }
+  }
+
+  stopMusic(): void {
+    try {
+      this.music?.stop();
+    } catch (error) {
+      console.warn('[audio] arrêt de la musique impossible :', error);
+    }
+  }
+
+  /** Joue un jingle one-shot : la musique baisse puis reprend, ou cède la place à `options.then`. Ne lève jamais. */
+  playJingle(id: string, options?: JingleOptions): void {
+    void this.music?.playJingle(id, options).catch(() => undefined);
   }
 
   register(id: string, sound: LoadedSound): void {
@@ -106,6 +141,7 @@ export class AudioManager {
   /** À appeler au premier geste de l'utilisateur. */
   unlock(): void {
     this.backend.unlock();
+    this.music?.retry();
   }
 
   /** Volume maître (0..1) et coupure ; ne lève jamais. */
@@ -113,6 +149,7 @@ export class AudioManager {
     this.volume = Math.min(Math.max(Number.isFinite(settings.volume) ? settings.volume : 1, 0), 1);
     this.muted = settings.muted;
     this.backend.setMasterVolume(this.muted ? 0 : this.volume);
+    this.music?.retry();
   }
 
   /** Joue les sons d'un événement du jeu (voir `cuesFor`). */
