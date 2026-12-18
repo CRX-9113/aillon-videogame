@@ -28,10 +28,10 @@
         "rrrrrrrrrrrrrrrrrrrr",
         "hhwhhhwhhDhhhwhhhwhh",
         "..,...;..,..;....,..",
-        "..,..L..;...L..,..;.",
-        "..;....,.....;...,..",
+        "S.,..L..;...L..,..;.",
+        "..;....,.....;...,.S",
         "S@..,..f..Q..,...;..",
-        "..,....;.....,....,.",
+        "..,....;.....,....,S",
         "ee..eTTeeeeTTeeee..e",
         "eeTe..eeeTeeeTeeeeee",
         "eeeeeeeeeeeeeeeeeeee",
@@ -72,6 +72,27 @@
       "at": [0, 5],
       "arrive": [8, 10],
       "facing": "up",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_ville_basse_entrepots",
+      "at": [0, 3],
+      "arrive": [20, 8],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_place_publique",
+      "at": [19, 4],
+      "arrive": [18, 8],
+      "facing": "left",
+      "kind": "stairs"
+    },
+    {
+      "to": "loc_tanneries",
+      "at": [19, 6],
+      "arrive": [1, 11],
+      "facing": "right",
       "kind": "stairs"
     }
   ]

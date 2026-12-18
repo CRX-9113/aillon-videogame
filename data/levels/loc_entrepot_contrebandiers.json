@@ -14,7 +14,7 @@
     "v": "vieux_port:eau_profonde|solid|text=Un trou béant. L'eau noire est loin en contrebas.",
     "p": "vieux_port:ponton_h|text=Une poutre étroite au-dessus du vide.",
     "L": "vieux_port:bollard|solid|text=Un levier rouillé, fiché dans le mur. Hors de portée.",
-    "D": "interieurs:door|solid|door|key=cle_contremaitre|text=Une trappe verrouillée. Un cadenas rouillé.",
+    "D": "interieurs:door|solid|door|stairs|key=cle_contremaitre|text=Une trappe verrouillée. Un cadenas rouillé.",
     "S": "interieurs:stairs|stairs",
     "@": "spawn|interieurs:floor_wood"
   },

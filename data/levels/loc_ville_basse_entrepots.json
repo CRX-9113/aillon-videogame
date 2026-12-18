@@ -18,7 +18,8 @@
     "T": "vieux_port:tonneau|solid|text=Un tonneau de goudron.",
     "L": "vieux_port:filet|solid|text=Des filets de pêche qui sèchent.",
     ";": "vieux_port:pave_b",
-    "A": "ruelles_cour:arche|stairs"
+    "A": "ruelles_cour:arche|stairs",
+    "@": "spawn|vieux_port:pave_a"
   },
   "floors": [
     {
@@ -30,7 +31,7 @@
         "..,..C..,...G..L..qqqq",
         ".;...T....;....bh.....",
         ".,....,.....h......G..",
-        "A.,........;....b...L.",
+        "A@,........;....b...L.",
         "..,.....T..........GG.",
         "..,...CC.....q.qqqq..A",
         "eeeeeeeeeeeqqqqqeeeeee",

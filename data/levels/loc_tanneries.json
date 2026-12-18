@@ -9,7 +9,7 @@
     "o": "interieurs:floor_stone_a",
     "m": "interieurs:floor_stone_b",
     "b": "interieurs:floor_wood",
-    "G": "ruelles_cour:porte_ouverte|stairs|text=Le seuil de l'atelier familial. Des peaux sèchent près de la porte.",
+    "G": "ruelles_cour:porte_ouverte|solid|text=Le seuil de l'atelier familial. Des peaux sèchent près de la porte.",
     "D": "interieurs:floor_stone_a+interieurs:door|solid|door|key=cle_atelier_madeleine|text=Une porte verrouillée. De l'autre côté, une odeur d'alun.",
     "R": "interieurs:floor_stone_a+interieurs:shelf|solid|text=Des étoffes pliées par couleurs, du rouge au brun.",
     "K": "interieurs:floor_stone_b+interieurs:barrel|solid|text=Un tonneau d'alun. Le couvercle est mal fermé.",
@@ -45,7 +45,7 @@
         "A..e.,.L..;.f..,..p.,.;..A",
         "A,..p..T.,..;.,e..f.;..p,A",
         "Ap.,.;..,.e.,..;.,..p.f..A",
-        "S.,.p;..,.e..;..Tf.,.p,..A",
+        "S@,.p;..,.e..;..Tf.,.p,..A",
         "A.,..;.Q..,..p.;.,.e..s.,A",
         "A..;.,.p..,..f;e.,..T.,..A",
         "AAAAAAAAAAAAAAAAAAAAAAAAAA"
@@ -109,10 +109,10 @@
   ],
   "exits": [
     {
-      "to": "loc_rue_tanneurs_ch5",
+      "to": "loc_rue_tanneurs",
       "at": [0, 11],
-      "arrive": [1, 5],
-      "facing": "right",
+      "arrive": [10, 3],
+      "facing": "down",
       "kind": "stairs"
     }
   ]
