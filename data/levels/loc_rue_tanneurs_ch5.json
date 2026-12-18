@@ -68,7 +68,7 @@
   ],
   "exits": [
     {
-      "to": "loc_tanneries",
+      "to": "loc_tanneries_ch5",
       "at": [0, 5],
       "arrive": [1, 11],
       "facing": "right",

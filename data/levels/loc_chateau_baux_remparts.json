@@ -78,11 +78,12 @@
       "kind": "stairs"
     },
     {
-      "to": "hors_chateau_ch5",
+      "to": "loc_pied_des_baux",
       "at": [23, 5],
-      "facing": "right",
+      "arrive": [7, 3],
+      "facing": "down",
       "kind": "stairs",
-      "condition": "poterne ; fin de ch4 (sv_ch4_fin). Destination à définir avec ch5."
+      "condition": "poterne ouverte (flag_poterne_ouverte) ; fin de ch4 (sv_ch4_fin)."
     }
   ]
 }
