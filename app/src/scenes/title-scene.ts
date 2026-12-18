@@ -110,20 +110,26 @@ export class TitleScene implements Scene {
     c.fillRect(0, 0, SCREEN_W, SCREEN_H);
     if (mode.kind === 'help') return drawHelp(c, mode.viewer);
     if (mode.kind === 'load') return drawSlotPicker(c, mode.picker, (id) => getLevel(id).name);
-    for (const s of STARS) {
-      c.fillStyle = s.bright ? '#efe6d0' : '#5a6aa0';
-      c.fillRect(s.x, s.y, 1, 1);
+    const backdrop = this.ctx.assets.backgrounds?.title;
+    if (backdrop) c.drawImage(backdrop, 0, 0, SCREEN_W, SCREEN_H);
+    else {
+      for (const s of STARS) {
+        c.fillStyle = s.bright ? '#efe6d0' : '#5a6aa0';
+        c.fillRect(s.x, s.y, 1, 1);
+      }
+      c.fillStyle = '#2b7f86'; // la mer, au loin
+      c.fillRect(0, 126, SCREEN_W, 2);
     }
-    c.fillStyle = '#2b7f86'; // la mer, au loin
-    c.fillRect(0, 126, SCREEN_W, 2);
 
     const title = 'Marseille, 1198';
     const subtitle = 'Le Chant du Troubadour';
     drawText(c, title, Math.floor((SCREEN_W - textWidth(title, 3)) / 2), 26, COLORS.accent, 3);
     drawText(c, subtitle, Math.floor((SCREEN_W - textWidth(subtitle, 2)) / 2), 60, '#efe6d0', 2);
 
-    const hero = this.ctx.assets.sprites.guilhem_d_ussel;
-    if (hero) drawSprite(c, hero, spriteFrame('down', 0), SCREEN_W / 2 - 16, 90, 2);
+    if (!backdrop) {
+      const hero = this.ctx.assets.sprites.guilhem_d_ussel;
+      if (hero) drawSprite(c, hero, spriteFrame('down', 0), SCREEN_W / 2 - 16, 90, 2);
+    }
 
     drawWindow(c, 92, 130, 136, 68);
     this.menu.items.forEach((item, i) => {
