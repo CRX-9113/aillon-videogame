@@ -17,7 +17,7 @@ const levelFiles = import.meta.glob<unknown>(
   [
     '../../data/levels/sandbox_*.json',
     '../../data/levels/loc_{hotel_viguier,quais_vieux_port,ruelle_embuscade,maison_rdv_vicomte,rue_tanneurs}.json',
-    '../../data/levels/loc_{hotel_viguier_ch5,abbaye_saint_victor,rue_tanneurs_ch5,tanneries,ville_basse,apothicaire_ville_basse,taverne_sanglier_borgne}.json',
+    '../../data/levels/loc_{hotel_viguier_ch5,abbaye_saint_victor,rue_tanneurs_ch5,tanneries,tanneries_ch5,ville_basse,apothicaire_ville_basse,taverne_sanglier_borgne}.json',
     '../../data/levels/loc_chateau_baux_*.json',
     '../../data/levels/loc_{armurerie_ville_basse,apothicaire_ville_basse,taverne_sanglier_borgne,ville_basse,ville_basse_entrepots,place_saltimbanques,place_publique,tanneries,entrepot_contrebandiers,caves_contrebandiers_n1,caves_contrebandiers_n2,quai_souterrain}.json',
     '../../data/levels/loc_{porte_marseille,carte_monde_provence,auberge_grand_chemin,camp_ecorcheurs,village_etape,pied_des_baux}.json',

@@ -43,8 +43,8 @@ describe('chargement des cartes de sandbox', () => {
       expect(dest.cells[e.arriveY]?.[e.arriveX]?.solid, `arrivée de ${e.to}`).toBe(false);
       expect(dest.cells[e.arriveY]?.[e.arriveX]?.stairs).toBe(false);
       // aller-retour : l'escalier d'arrivée ramène bien ici
-      // les cartes de ch5 sont reliées au reste par des déclencheurs du livre, pas par des sorties retour
-      if (!['loc_abbaye_saint_victor', 'loc_hotel_viguier_ch5', 'loc_rue_tanneurs_ch5'].includes(level.id)) {
+      // les cartes de ch5 et la poterne de ch4 (sortie à sens unique) sont reliées au reste par des déclencheurs du livre, pas par des sorties retour
+      if (!['loc_abbaye_saint_victor', 'loc_hotel_viguier_ch5', 'loc_rue_tanneurs_ch5', 'loc_chateau_baux_remparts'].includes(level.id)) {
         expect(dest.exits.some((back) => back.to === level.id)).toBe(true);
       }
     }

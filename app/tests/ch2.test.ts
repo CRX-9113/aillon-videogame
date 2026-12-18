@@ -75,6 +75,13 @@ describe('chapitre 1 → 2', () => {
   });
 });
 
+describe('chaînage des chapitres', () => {
+  it('ch2 → ch3 et ch3 → ch4 passent par la commande chapter', () => {
+    expect(JSON.stringify(getBook('ch2').scripts)).toContain('{"op":"chapter","id":"ch3"}');
+    expect(JSON.stringify(getBook('ch3').scripts.fin_chapitre)).toContain('{"op":"chapter","id":"ch4"}');
+  });
+});
+
 describe('défaite, équipe et réserve', () => {
   it('le point de reprise restaure la progression et soigne l’équipe, sans toucher au temps de jeu', () => {
     const state = newChapterGame('ch2');

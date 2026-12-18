@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createScriptedBattle, partyFromState } from '../src/battle-data';
 import { DosageGame, DOSAGE_SOLUTION } from '../src/core/minigames';
-import { getBook, ITEMS, LEVELS, newChapterGame } from '../src/content';
+import { getBook, getClue, ITEMS, LEVELS, newChapterGame } from '../src/content';
+import { CLUE_EXP, levelForExp } from '../src/core/progression';
+import type { Command } from '../src/engine/types';
 import { validateBook, type WorldFacts } from '../src/engine/validate';
 import { newGameState } from '../src/state/game-state';
 import { GLYPHS } from '../src/ui/font-data';
@@ -27,10 +29,10 @@ describe('chapitre 4', () => {
     expect(validateBook(getBook('ch4'), facts)).toEqual([]);
   });
 
-  it("l'état d'entrée est au château des Baux, niveau 8", () => {
+  it("l'état d'entrée est au château des Baux, niveau 9", () => {
     const state = newChapterGame('ch4');
     expect(state.mapId).toBe('loc_chateau_baux_basse_cour');
-    expect(state.hero.level).toBe(8);
+    expect(state.hero.level).toBe(9);
     expect(state.flags.has('flag_ch3_termine')).toBe(true);
   });
 
@@ -57,5 +59,35 @@ describe('chapitre 4', () => {
       game.adjust(d);
     });
     expect(game.test()).toBe(true);
+  });
+});
+
+describe('chapitre 4 : niveau face à Rostang et sortie', () => {
+  const enemyExp = new Map(
+    Object.values(import.meta.glob('../../data/enemies/*.json', { eager: true, import: 'default' })).map((e) => {
+      const { id, rewards } = e as { id: string; rewards?: { exp: number } };
+      return [id, rewards?.exp ?? 0] as const;
+    }),
+  );
+  const expOf = (cmds: readonly Command[]): number =>
+    cmds.reduce((n, c) => {
+      if (c.op === 'battle') return n + c.enemies.reduce((m, e) => m + (enemyExp.get(e) ?? 0), 0) + expOf(c.onVictory ?? []);
+      if (c.op === 'clue') return n + (getClue(c.id).exp ?? CLUE_EXP);
+      if (c.op === 'exp') return n + c.amount;
+      if (c.op === 'choice') return n + Math.max(0, ...c.options.map((o) => expOf(o.do ?? [])));
+      return n;
+    }, 0);
+
+  it('Guilhem atteint le niveau 11 avant le duel contre Rostang', () => {
+    const before = ['s3_spectacle', 's4_concours', 's5_capture', 's6_coffre', 's7_gardes', 's7_incendie', 's8_roncelin'];
+    const book = getBook('ch4');
+    const state = newChapterGame('ch4');
+    const total = state.hero.exp + before.reduce((n, id) => n + expOf(book.scripts[id] ?? []), 0);
+    expect(levelForExp(total)).toBeGreaterThanOrEqual(11);
+  });
+
+  it('la poterne mène à une carte existante', () => {
+    const exit = LEVELS.get('loc_chateau_baux_remparts')?.exits.find((e) => e.x === 23 && e.y === 5);
+    expect(exit && LEVELS.has(exit.to)).toBe(true);
   });
 });

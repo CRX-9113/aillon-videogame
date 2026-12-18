@@ -42,7 +42,7 @@ async function main(): Promise<void> {
     audio: audio.manager,
     storage,
     now: Date.now,
-    openGame: (state) => stack.replace(new GameScene(game, state)),
+    openGame: (state, checkpoints) => stack.replace(new GameScene(game, state, [], Math.random, checkpoints)),
     openTitle: () => stack.replace(new TitleScene(game)),
   };
 

@@ -46,7 +46,7 @@ export function makeContext(storage?: StorageLike): GameContext {
     audio: rig.audio,
     storage,
     now: () => FIXED_NOW,
-    openGame: (state) => stack.replace(new GameScene(ctx, state)),
+    openGame: (state, checkpoints) => stack.replace(new GameScene(ctx, state, [], Math.random, checkpoints)),
     openTitle: () => stack.replace(new TitleScene(ctx)),
   };
   backends.set(ctx, rig.backend);

@@ -50,8 +50,10 @@
       { "op": "say", "speaker": "Guide", "text": "Bien le bonjour, la troupe ! Aurélien, pour vous servir. Je connais chaque ornière d'ici aux Baux." },
       { "op": "choice", "prompt": "Quitter Marseille et prendre la route ?", "options": [
         { "label": "Oui" },
-        { "label": "Non", "again": true, "do": [
-          { "op": "say", "speaker": "Hugues", "text": "Chaque heure compte, Guilhem. Le sire des Baux n'attendra pas." }
+        { "label": "Non", "do": [
+          { "op": "say", "speaker": "Hugues", "text": "Chaque heure compte, Guilhem. Le sire des Baux n'attendra pas. Quand tu seras prêt, la route est au nord." },
+          { "op": "teleport", "map": "loc_porte_marseille", "at": [6, 8], "facing": "up" },
+          { "op": "end" }
         ] }
       ] },
       { "op": "set", "flag": "flag_depart_marseille" },
@@ -289,7 +291,8 @@
           { "op": "card", "text": "Le portail des Baux s'ouvre devant les voyageurs.\nChapitre 3 : Les Chemins de Provence\nTermine" },
           { "op": "set", "flag": "flag_ch3_termine" },
           { "op": "save", "id": "sv_ch3_pied_des_baux", "prompt": "Sauvegarder dans le Carnet d'enquête ?", "declined": "Le pied des Baux reste un point sûr." },
-          { "op": "end" }
+          { "op": "fade", "to": "black" },
+          { "op": "chapter", "id": "ch4" }
         ] },
         { "label": "Non", "do": [
           { "op": "teleport", "map": "loc_pied_des_baux", "at": [7, 3], "facing": "down" }

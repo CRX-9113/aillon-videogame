@@ -2,6 +2,8 @@ import { Battle, DEFAULT_SKILLS, MAX_PARTY, buildCharacter, buildEnemy, buildSki
 import { HERO_ID, statsAtLevel } from './core/progression';
 import { DEFAULT_CHARACTER_STATS, FALLBACK_CHARACTER_STATS, type BaseStats } from './core/battle/defaults';
 import { resolveStats } from './core/battle/factory';
+import { equipmentBonuses } from './core/equipment';
+import { ITEMS } from './content';
 import type { GameState } from './state/game-state';
 
 // Les stats `null` des JSON sont complétées par les valeurs de repli de `core/battle/defaults.ts`.
@@ -75,7 +77,7 @@ export function characterInfo(id: string): CharacterInfo {
   };
 }
 
-/** Équipe de la partie en cours : héros puis compagnons, stats du niveau atteint, PV/PM courants. */
+/** Équipe de la partie en cours : héros puis compagnons, stats du niveau atteint + équipement de l'inventaire, PV/PM courants. */
 export function partyFromState(state: GameState): Combatant[] {
   const build = (id: string, level: number, vitals: { hp: number; maxHp: number; mp: number; maxMp: number }): Combatant => {
     const member = partyMember(id);
@@ -84,13 +86,20 @@ export function partyFromState(state: GameState): Combatant[] {
   };
   const hero = build(HERO_ID, state.hero.level, state.hero);
   const companion = (c: GameState['companions'][number]): Combatant => Object.assign(build(c.id, c.level, c), { name: c.name });
+  let members: Combatant[] | undefined;
   if (state.team) {
     // Équipe scindée : seuls les membres de `state.team` combattent, dans l'ordre de la liste.
-    const members = state.team.flatMap((id) => (id === HERO_ID ? [hero] : state.companions.filter((c) => c.id === id).map(companion)));
-    if (members.length > 0) return members.slice(0, MAX_PARTY);
+    const picked = state.team.flatMap((id) => (id === HERO_ID ? [hero] : state.companions.filter((c) => c.id === id).map(companion)));
+    if (picked.length > 0) members = picked.slice(0, MAX_PARTY);
   }
   // Au plus MAX_PARTY combattants : le héros et les premiers compagnons ; les autres restent en réserve.
-  return [hero, ...state.companions.slice(0, MAX_PARTY - 1).map(companion)];
+  members ??= [hero, ...state.companions.slice(0, MAX_PARTY - 1).map(companion)];
+  const bonuses = equipmentBonuses(members.map((m) => m.id), state.inventory, (id) => ITEMS.get(id));
+  for (const m of members) {
+    const b = bonuses.get(m.id);
+    if (b) Object.assign(m, { atk: m.atk + b.atk, def: m.def + b.def, agi: m.agi + b.agi });
+  }
+  return members;
 }
 
 export interface ScriptedBattleOptions {
@@ -102,6 +111,8 @@ export interface ScriptedBattleOptions {
   enemyHp?: number;
   /** Multiplicateur d'Attaque de tous les ennemis (rage). */
   atkMult?: number;
+  /** Multiplicateur de Défense du boss seul (phase affaiblie). */
+  defMult?: number;
   phase?: { below?: number; turns?: number };
 }
 
@@ -111,6 +122,7 @@ export function createScriptedBattle(state: GameState, enemyIds: readonly string
   const boss = enemies[0];
   if (boss && options.enemyHp !== undefined) boss.hp = Math.max(1, Math.round(boss.maxHp * options.enemyHp));
   if (options.atkMult !== undefined) for (const e of enemies) e.atk = Math.round(e.atk * options.atkMult);
+  if (boss && options.defMult !== undefined) boss.def = Math.round(boss.def * options.defMult);
   if (!options.drops) for (const e of enemies) if (e.rewards) e.rewards = { ...e.rewards, drops: [] };
   return new Battle({
     party: partyFromState(state),

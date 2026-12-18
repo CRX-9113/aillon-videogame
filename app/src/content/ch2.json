@@ -300,7 +300,9 @@
       { "op": "set", "flag": "flag_plan_infiltration_valide" },
       { "op": "set", "flag": "flag_ch2_termine" },
       { "op": "card", "text": "Chapitre 2 : Sept contre les Baux\nTERMINE" },
-      { "op": "save", "id": "sv_ch2_conseil", "prompt": "Sauvegarder dans le Carnet d'enquete ?", "declined": "La route des Baux t'attend." }
+      { "op": "save", "id": "sv_ch2_conseil", "prompt": "Sauvegarder dans le Carnet d'enquete ?", "declined": "La route des Baux t'attend." },
+      { "op": "fade", "to": "black" },
+      { "op": "chapter", "id": "ch3" }
     ],
     "hotel_sortie_barre": [
       { "op": "say", "text": "La route de Provence commencera au prochain chapitre." }

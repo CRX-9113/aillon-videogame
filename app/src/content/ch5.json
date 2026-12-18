@@ -229,7 +229,7 @@
       { "op": "say", "speaker": "Guilhem", "text": "Le sceau de la quittance... c'est celui-ci." },
       { "op": "clue", "id": "clue_sceau_corporation" },
       { "op": "give", "item": "registre_corporation" },
-      { "op": "openChest", "map": "loc_tanneries", "at": [11, 3] },
+      { "op": "openChest", "map": "loc_tanneries_ch5", "at": [11, 3] },
       { "op": "clue", "id": "clue_registre_corporation" },
       { "op": "set", "flag": "flag_magasin_fouille" },
       { "op": "run", "script": "s4_bilan" }
@@ -237,7 +237,7 @@
     "s4_bureau": [
       { "op": "system", "text": "Le bureau du syndic. Des registres ouverts, abandonnés en hâte." },
       { "op": "give", "item": "lettre_promesse_siege" },
-      { "op": "openChest", "map": "loc_tanneries", "at": [22, 3] },
+      { "op": "openChest", "map": "loc_tanneries_ch5", "at": [22, 3] },
       { "op": "say", "speaker": "Hugues", "text": "Un siège aux consulats, promis par les Baux. La lettre porte le nom d'une corporation, pas encore celui d'un homme." },
       { "op": "clue", "id": "clue_lettre_promesse_siege" },
       { "op": "set", "flag": "flag_bureau_fouille" },
@@ -313,7 +313,7 @@
             "label": "Oui",
             "do": [
               { "op": "fade", "to": "black" },
-              { "op": "teleport", "map": "loc_tanneries", "at": [4, 11], "facing": "right" },
+              { "op": "teleport", "map": "loc_tanneries_ch5", "at": [4, 11], "facing": "right" },
               { "op": "fade", "to": "clear" },
               { "op": "run", "script": "s6_confrontation" },
               { "op": "end" }
@@ -448,6 +448,7 @@
         "canFlee": false,
         "noFleeMessage": "Aurélien ne laissera personne partir !",
         "enemyHp": 0.5,
+        "defMult": 0.7,
         "drops": true,
         "onDefeat": "checkpoint",
         "onVictory": [{ "op": "run", "script": "s6_victoire" }]
@@ -586,7 +587,7 @@
         "npc_constance": { "visible": ["flag_ch5_s3_conclu", "!flag_recoupement_fait"] }
       }
     },
-    "loc_tanneries": {
+    "loc_tanneries_ch5": {
       "npcs": {
         "npc_aurelien": { "visible": "flag_recoupement_fait" },
         "npc_constance": { "visible": "flag_recoupement_fait" }

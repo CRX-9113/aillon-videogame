@@ -4,7 +4,7 @@
   "start": {
     "map": "loc_chateau_baux_basse_cour",
     "gold": 300,
-    "level": 8,
+    "level": 9,
     "companions": ["bartolomeo", "anna_maria", "averroes", "robert_de_locksley", "nedjm_arslan"],
     "flags": ["flag_ch3_termine", "flag_vue_baux", "flag_hugues_en_retrait"],
     "items": [
@@ -268,7 +268,7 @@
       { "op": "set", "flag": "flag_hugues_bartolomeo_liberes" },
       { "op": "hideNpc", "id": "hugues_de_fer" },
       { "op": "hideNpc", "id": "npc_bartolomeo" },
-      { "op": "exp", "amount": 300 },
+      { "op": "exp", "amount": 450 },
       { "op": "heal" },
       { "op": "run", "script": "s8_bascule" }
     ],
@@ -291,7 +291,7 @@
       { "op": "say", "speaker": "Guilhem", "text": "Venez. Les geoles brulent, mais la cour nous est ouverte." },
       { "op": "hideNpc", "id": "npc_roncelin" },
       { "op": "set", "flag": "flag_roncelin_libere" },
-      { "op": "exp", "amount": 250 },
+      { "op": "exp", "amount": 350 },
       { "op": "system", "text": "Roncelin file vers la basse-cour.\nDans le donjon, le silence est brise par un pas lourd." }
     ],
     "s8_grille_fermee": [
@@ -399,7 +399,7 @@
       { "op": "card", "text": "La troupe quitte les Baux par la poterne.\nRoncelin est libre, Hugues de Fer aussi.\nMais qui commande vraiment, derriere Baralle ?" },
       { "op": "save", "id": "sv_ch4_fin", "prompt": "Sauvegarder la partie ?", "declined": "Pas de sauvegarde." },
       { "op": "card", "text": "Fin du chapitre 4." },
-      { "op": "end" }
+      { "op": "chapter", "id": "ch5" }
     ]
   },
   "maps": {
