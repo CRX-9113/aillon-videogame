@@ -1,0 +1,349 @@
+import { COURAGE_TURNS, DEFAULT_ENEMY_AI, DEFAULT_SKILLS, ITEM_EFFECTS } from './defaults';
+import {
+  MAX_ENEMIES,
+  MAX_PARTY,
+  STATUS_TEXT,
+  addStatus,
+  chooseTarget,
+  computeDamage,
+  fleeChance,
+  hasStatus,
+  isAlive,
+  isIncapacitated,
+  orderBySpeed,
+  removeStatus,
+  statusDamage,
+} from './rules';
+import type {
+  BattleAction,
+  BattleEvent,
+  BattleOutcome,
+  BattlePhase,
+  Combatant,
+  InventoryLike,
+  Rewards,
+  Rng,
+  SkillDef,
+} from './types';
+
+export interface BattleOptions {
+  party: Combatant[];
+  enemies: Combatant[];
+  /** Inventaire du joueur : modifié par l'usage d'objets en combat. */
+  inventory?: InventoryLike[];
+  rng?: Rng;
+  /** Faux pour un boss ou un combat imposé. */
+  canFlee?: boolean;
+  skills?: ReadonlyMap<string, SkillDef>;
+}
+
+export type SubmitResult = { ok: true } | { ok: false; reason: string };
+
+interface Entry {
+  actor: Combatant;
+  action: BattleAction | undefined;
+}
+
+const refuse = (reason: string): SubmitResult => ({ ok: false, reason });
+
+/**
+ * Combat au tour par tour, sans canvas : phase `input` (ordres de chaque membre vivant, dans l'ordre),
+ * puis `resolving` (`step()` exécute une action à la fois, triées par Agilité), jusqu'à `ended`.
+ */
+export class Battle {
+  readonly party: Combatant[];
+  readonly enemies: Combatant[];
+  readonly inventory: InventoryLike[];
+  readonly canFlee: boolean;
+  readonly skills: ReadonlyMap<string, SkillDef>;
+  phase: BattlePhase = 'input';
+  outcome: BattleOutcome | undefined;
+  rewards: Rewards | undefined;
+  turn = 1;
+  private readonly rng: Rng;
+  private orders: Entry[] = [];
+  private queue: Entry[] = [];
+
+  constructor(options: BattleOptions) {
+    if (options.party.length < 1 || options.party.length > MAX_PARTY) throw new RangeError(`L'équipe compte 1 à ${MAX_PARTY} combattants`);
+    if (options.enemies.length < 1 || options.enemies.length > MAX_ENEMIES) throw new RangeError(`Il faut 1 à ${MAX_ENEMIES} ennemis`);
+    this.party = options.party;
+    this.enemies = options.enemies;
+    this.inventory = options.inventory ?? [];
+    this.canFlee = options.canFlee ?? true;
+    this.rng = options.rng ?? Math.random;
+    this.skills = options.skills ?? new Map(Object.entries(DEFAULT_SKILLS));
+  }
+
+  get all(): Combatant[] {
+    return [...this.party, ...this.enemies];
+  }
+
+  find(uid: string): Combatant | undefined {
+    return this.all.find((c) => c.uid === uid);
+  }
+
+  skillsOf(actor: Combatant): SkillDef[] {
+    return actor.skills.flatMap((id) => this.skills.get(id) ?? []);
+  }
+
+  /** Objets utilisables en combat, quantité restante après les ordres déjà donnés ce tour. */
+  availableItems(): InventoryLike[] {
+    return this.inventory
+      .filter((e) => ITEM_EFFECTS[e.id] !== undefined)
+      .map((e) => ({ id: e.id, qty: e.qty - this.reserved(e.id) }))
+      .filter((e) => e.qty > 0);
+  }
+
+  // --- saisie des ordres -----------------------------------------------------------------------
+
+  /** Prochain membre qui doit recevoir un ordre (les membres étourdis ou endormis passent leur tour). */
+  get pendingMember(): Combatant | undefined {
+    if (this.phase !== 'input') return undefined;
+    return this.party.filter((c) => isAlive(c) && !isIncapacitated(c))[this.orders.length];
+  }
+
+  submit(action: BattleAction): SubmitResult {
+    const actor = this.pendingMember;
+    if (!actor) return refuse('Aucun ordre à donner.');
+    const problem = this.validate(actor, action);
+    if (problem) return refuse(problem);
+    // La fuite engage toute l'équipe : les autres ordres sont inutiles.
+    this.orders.push({ actor, action });
+    if (action.kind === 'flee') this.orders = [{ actor, action }];
+    if (action.kind === 'flee' || !this.pendingMember) this.beginResolution();
+    return { ok: true };
+  }
+
+  /** Annule le dernier ordre donné (touche B au début du menu d'un membre) ; faux s'il n'y en a pas. */
+  cancelLast(): boolean {
+    if (this.phase !== 'input' || this.orders.length === 0) return false;
+    this.orders.pop();
+    return true;
+  }
+
+  private reserved(itemId: string): number {
+    return this.orders.filter((o) => o.action?.kind === 'item' && o.action.itemId === itemId).length;
+  }
+
+  private validate(actor: Combatant, action: BattleAction): string | undefined {
+    switch (action.kind) {
+      case 'flee':
+        return this.canFlee ? undefined : 'Impossible de fuir ce combat !';
+      case 'attack': {
+        const target = this.find(action.target);
+        return target && target.side !== actor.side && isAlive(target) ? undefined : 'Cible invalide.';
+      }
+      case 'skill': {
+        const skill = this.skills.get(action.skillId);
+        if (!skill || !actor.skills.includes(skill.id)) return 'Compétence inconnue.';
+        if (actor.mp < skill.mpCost) return 'Pas assez de PM.';
+        if (skill.target === 'party') return undefined;
+        const target = action.target === undefined ? undefined : this.find(action.target);
+        if (!target || !isAlive(target)) return 'Cible invalide.';
+        return (skill.target === 'enemy') === (target.side !== actor.side) ? undefined : 'Cible invalide.';
+      }
+      case 'item': {
+        if (!ITEM_EFFECTS[action.itemId]) return 'Cet objet ne sert à rien ici.';
+        if (!this.availableItems().some((e) => e.id === action.itemId)) return "Il n'y en a plus.";
+        const target = this.find(action.target);
+        return target && target.side === actor.side && isAlive(target) ? undefined : 'Cible invalide.';
+      }
+    }
+  }
+
+  private beginResolution(): void {
+    const entries: Entry[] = [...this.orders];
+    const fleeing = entries.some((e) => e.action?.kind === 'flee');
+    if (!fleeing) {
+      // Les membres étourdis ou endormis figurent dans l'ordre pour que leur tour soit annoncé.
+      for (const c of this.party) if (isAlive(c) && isIncapacitated(c)) entries.push({ actor: c, action: undefined });
+    }
+    for (const enemy of this.enemies) if (isAlive(enemy)) entries.push({ actor: enemy, action: this.chooseEnemyAction(enemy) });
+    this.queue = orderBySpeed(entries, this.rng);
+    this.orders = [];
+    this.phase = 'resolving';
+  }
+
+  /** IA ennemie : attaque une cible vivante de l'équipe (au hasard ou la plus blessée selon `ai`). */
+  private chooseEnemyAction(enemy: Combatant): BattleAction | undefined {
+    const target = chooseTarget(enemy.ai ?? DEFAULT_ENEMY_AI, this.party, this.rng);
+    return target ? { kind: 'attack', target: target.uid } : undefined;
+  }
+
+  // --- résolution ------------------------------------------------------------------------------
+
+  /** Exécute la prochaine action ; une fois la file vide, applique les statuts de fin de tour. */
+  step(): BattleEvent[] {
+    if (this.phase !== 'resolving') return [];
+    const entry = this.queue.shift();
+    const events = entry ? this.execute(entry) : this.endTurn();
+    this.checkEnd(events);
+    return events;
+  }
+
+  private execute({ actor, action }: Entry): BattleEvent[] {
+    if (!isAlive(actor)) return [];
+    if (hasStatus(actor, 'stun')) return [{ type: 'skip', text: `${actor.name} est étourdi et ne peut pas agir.` }];
+    if (hasStatus(actor, 'sleep')) return [{ type: 'skip', text: `${actor.name} dort profondément...` }];
+    if (!action) return [];
+    switch (action.kind) {
+      case 'attack':
+        return this.doAttack(actor, action.target, 1, `${actor.name} attaque !`);
+      case 'skill':
+        return this.doSkill(actor, action.skillId, action.target);
+      case 'item':
+        return this.doItem(actor, action.itemId, action.target);
+      case 'flee':
+        return this.doFlee(actor);
+    }
+  }
+
+  /** Cible visée si elle est encore debout, sinon un autre adversaire vivant du même camp. */
+  private retarget(actor: Combatant, uid: string | undefined, sameSide: boolean): Combatant | undefined {
+    const wanted = uid === undefined ? undefined : this.find(uid);
+    if (wanted && isAlive(wanted)) return wanted;
+    const pool = (actor.side === 'party') === sameSide ? this.party : this.enemies;
+    return chooseTarget('random', pool, this.rng);
+  }
+
+  private doAttack(actor: Combatant, targetUid: string, power: number, intro: string, mpAfter?: number): BattleEvent[] {
+    const target = this.retarget(actor, targetUid, false);
+    if (!target) return [];
+    const events: BattleEvent[] = [{ type: 'info', text: intro, actorId: actor.uid, ...(mpAfter === undefined ? {} : { mpAfter }) }];
+    const { amount, crit } = computeDamage(actor, target, this.rng, power);
+    target.hp = Math.max(0, target.hp - amount);
+    removeStatus(target, 'sleep');
+    const prefix = crit ? 'Coup critique ! ' : '';
+    events.push({
+      type: 'damage',
+      text: `${prefix}${target.name} perd ${amount} PV.`,
+      targetId: target.uid,
+      amount,
+      crit,
+      hpAfter: target.hp,
+    });
+    if (!isAlive(target)) {
+      target.statuses = [];
+      events.push({ type: 'down', text: this.downText(target), targetId: target.uid });
+    } else if (actor.onHit && this.rng() < actor.onHit.chance && addStatus(target, actor.onHit.status, actor.onHit.turns)) {
+      events.push({ type: 'status', text: STATUS_TEXT[actor.onHit.status].start(target.name), targetId: target.uid, status: actor.onHit.status, applied: true });
+    }
+    return events;
+  }
+
+  private downText(target: Combatant): string {
+    return target.side === 'enemy' ? `${target.name} est vaincu !` : `${target.name} s'effondre !`;
+  }
+
+  private doSkill(actor: Combatant, skillId: string, targetUid: string | undefined): BattleEvent[] {
+    const skill = this.skills.get(skillId);
+    if (!skill) return [];
+    if (actor.mp < skill.mpCost) return [{ type: 'info', text: `${actor.name} n'a pas assez de PM.` }];
+    actor.mp -= skill.mpCost;
+    const intro = `${actor.name} utilise ${skill.name} !`;
+    switch (skill.kind) {
+      case 'attack':
+        return this.doAttack(actor, targetUid ?? '', skill.power, intro, actor.mp);
+      case 'heal': {
+        const target = this.retarget(actor, targetUid, true);
+        const events: BattleEvent[] = [{ type: 'info', text: intro, actorId: actor.uid, mpAfter: actor.mp }];
+        if (target) events.push(this.healEvent(target, skill.power));
+        return events;
+      }
+      case 'buff': {
+        const allies = (actor.side === 'party' ? this.party : this.enemies).filter(isAlive);
+        for (const ally of allies) addStatus(ally, 'courage', COURAGE_TURNS);
+        return [
+          { type: 'info', text: intro, actorId: actor.uid, mpAfter: actor.mp },
+          { type: 'buff', text: allies.length > 1 ? "L'équipe est pleine de courage !" : STATUS_TEXT.courage.start(actor.name) },
+        ];
+      }
+    }
+  }
+
+  private healEvent(target: Combatant, amount: number): BattleEvent {
+    const healed = Math.min(amount, target.maxHp - target.hp);
+    target.hp += healed;
+    return { type: 'heal', text: `${target.name} récupère ${healed} PV.`, targetId: target.uid, amount: healed, hpAfter: target.hp };
+  }
+
+  private doItem(actor: Combatant, itemId: string, targetUid: string): BattleEvent[] {
+    const effect = ITEM_EFFECTS[itemId];
+    const entry = this.inventory.find((e) => e.id === itemId);
+    if (!effect || !entry || entry.qty <= 0) return [{ type: 'info', text: `${actor.name} cherche en vain dans son sac.` }];
+    entry.qty--;
+    if (entry.qty <= 0) this.inventory.splice(this.inventory.indexOf(entry), 1);
+    const target = this.retarget(actor, targetUid, true);
+    const events: BattleEvent[] = [{ type: 'info', text: `${actor.name} utilise un objet.`, actorId: actor.uid }];
+    if (target) events.push(this.healEvent(target, effect.heal));
+    return events;
+  }
+
+  private doFlee(actor: Combatant): BattleEvent[] {
+    if (!this.canFlee) return [{ type: 'flee', text: 'Impossible de fuir !', success: false }];
+    const success = this.rng() < fleeChance(this.party, this.enemies);
+    if (success) {
+      this.finish('fled');
+      const group = this.party.filter(isAlive).length > 1 ? `${actor.name} et ses compagnons` : actor.name;
+      return [{ type: 'flee', text: `${group} prennent la fuite !`, success }];
+    }
+    return [{ type: 'flee', text: 'Impossible de fuir !', success }];
+  }
+
+  /** Fin de tour : dégâts des statuts, décompte des durées, puis retour à la saisie des ordres. */
+  private endTurn(): BattleEvent[] {
+    const events: BattleEvent[] = [];
+    for (const c of this.all.filter(isAlive)) {
+      for (const status of [...c.statuses]) {
+        const damage = statusDamage(c, status.id);
+        if (damage > 0) {
+          c.hp = Math.max(0, c.hp - damage);
+          events.push({ type: 'damage', text: `${c.name} perd ${damage} PV.`, targetId: c.uid, amount: damage, crit: false, hpAfter: c.hp });
+          if (!isAlive(c)) {
+            c.statuses = [];
+            events.push({ type: 'down', text: this.downText(c), targetId: c.uid });
+            break;
+          }
+        }
+        status.turns--;
+        if (status.turns <= 0) {
+          removeStatus(c, status.id);
+          events.push({ type: 'status', text: STATUS_TEXT[status.id].end(c.name), targetId: c.uid, status: status.id, applied: false });
+        }
+      }
+    }
+    this.turn++;
+    this.phase = 'input';
+    return events;
+  }
+
+  private checkEnd(events: BattleEvent[]): void {
+    if (this.phase === 'ended') return;
+    if (!this.enemies.some(isAlive)) {
+      this.finish('victory');
+      this.rewards = this.computeRewards();
+      events.push({ type: 'victory', text: 'Victoire !', rewards: this.rewards });
+    } else if (!this.party.some(isAlive)) {
+      this.finish('defeat');
+      events.push({ type: 'defeat', text: "Toute l'équipe est à terre..." });
+    }
+  }
+
+  private finish(outcome: BattleOutcome): void {
+    this.outcome = outcome;
+    this.phase = 'ended';
+    this.queue = [];
+    this.orders = [];
+  }
+
+  private computeRewards(): Rewards {
+    const rewards: Rewards = { exp: 0, deniers: 0, drops: [] };
+    for (const enemy of this.enemies) {
+      rewards.exp += enemy.rewards?.exp ?? 0;
+      rewards.deniers += enemy.rewards?.deniers ?? 0;
+      for (const drop of enemy.rewards?.drops ?? []) if (this.rng() < 0.5) rewards.drops.push(drop);
+    }
+    return rewards;
+  }
+}

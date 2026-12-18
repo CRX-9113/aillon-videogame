@@ -50,7 +50,11 @@ async function main(): Promise<void> {
   // `?keys=ArrowRight:16,Enter` rejoue des touches (voir core/script.ts).
   const params = new URLSearchParams(window.location.search);
   const autostart = `sandbox_${params.get('autostart') ?? ''}`;
-  stack.push(LEVELS.has(autostart) ? new GameScene(game, newGameAt(autostart)) : new TitleScene(game));
+  const companions = (params.get('party') ?? '').split(',').filter(Boolean);
+  const first = LEVELS.has(autostart) ? new GameScene(game, newGameAt(autostart), companions) : new TitleScene(game);
+  stack.push(first);
+  // `?autostart=abbaye&battle` lance directement l'embuscade ; `&party=hugues_de_fer,averroes` ajoute des compagnons.
+  if (first instanceof GameScene && params.has('battle')) first.startAmbush();
   const script = params.has('keys') ? new KeyScript(params.get('keys') ?? '') : undefined;
 
   // Avec `?keys=` (captures headless), boucle à timer : rAF n'avance pas en temps virtuel.

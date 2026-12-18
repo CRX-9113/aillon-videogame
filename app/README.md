@@ -56,9 +56,11 @@ app/
     ui/                font-data (police 5×7 en données), text, window, dialogue (pagination + machine à états), menu, help (page Commandes), hint (indice contextuel), confirm (Oui/Non), slot-picker (3 emplacements)
     world/             level (parse de carte), world (collisions dynamiques), movement, camera, interactions (règles pures), tilesets
     audio/             sound-ids, backend (interface + Web Audio réel + nul + factice), manager (variantes, jitter, voix, limite de fréquence, réglages), manifest + loader (chargement tolérant), sfx-files (import Vite), events (table événement -> son, matériaux de sol, compteur de blips), settings (volume/mute persistés)
+    core/battle/       combat pur (sans canvas) : types, defaults (valeurs de repli), rules (dégâts, ordre, fuite, statuts, IA), battle (machine à états), factory (JSON -> combattants), rewards (EXP/niveaux), sfx (événement -> son)
+    battle-data.ts     charge data/enemies, characters, skills (stats `null` -> repli) et construit l'embuscade de démonstration
     state/             game-state (héros, inventaire, coffres/portes ouverts, temps de jeu), slots (3 emplacements localStorage, versionnés, slots illisibles, migration v0)
     render/            sprites, world-renderer
-    scenes/            title-scene (accueil : lancer, charger, commandes), game-scene (exploration + menu + dialogue + fondu), pause-menu (menu du jeu : statut, objets, aide, sauvegarde, chargement, quitter), context (services : pile, assets, stockage, horloge, openGame/openTitle)
+    scenes/            battle-scene (combat : menus, boîtes de dialogue, sons), title-scene (accueil : lancer, charger, commandes), game-scene (exploration + menu + dialogue + fondu), pause-menu (menu du jeu : statut, objets, aide, sauvegarde, chargement, quitter), context (services : pile, assets, stockage, horloge, openGame/openTitle)
   tests/               Vitest : boucle, entrées, police, dialogue, menu, cartes, mouvement, caméra, interactions, emplacements, menus et confirmations
 ```
 
@@ -66,7 +68,23 @@ Principes : tout ce qui est règle (mouvement, collisions, dialogue, menus, inte
 sans canvas ; `scenes/` et `render/` sont la colle. Résolution logique 320×240 (20×15 tuiles de 16 px), canvas
 mis à l'échelle par facteur entier, centré, `image-rendering: pixelated`. Un pas du héros dure 16 ticks (1 px/tick), donc
 pas d'interpolation de rendu. Le hook `onStepFinished` de `game-scene.ts` (escaliers aujourd'hui) est l'endroit où
-brancher les rencontres aléatoires ; la `SceneStack` permettra d'empiler une scène de combat.
+brancher les rencontres aléatoires ; la `SceneStack` empile la scène de combat sur l'exploration.
+
+## Combat
+
+Module pur `src/core/battle/` (testé dans `tests/battle.test.ts`), scène `src/scenes/battle-scene.ts`. Règles : `factory/rpg/general/combat-plan.md` §2-3 ; formules et valeurs marquées **[invention]** à calibrer.
+
+- **Tour** : chaque membre vivant reçoit un ordre (B revient au membre précédent), puis les actions se résolvent par Agilité décroissante (× 0,9-1,1 d'aléa, égalité : joueur d'abord). Équipe de 1 à 4 (`RangeError` au-delà), 1 à 6 ennemis.
+- **Dégâts** : `max(1, (Attaque × puissance − Défense) × [0,9 ; 1,1])`, critique 1/16 ×1,5. Courage : Attaque ×1,25.
+- **Statuts** : étourdi et sommeil (tour passé ; un coup réveille), saignement (maxPV/16), poison (maxPV/8), brûlure (maxPV/10), courage ; durée décomptée en fin de tour. Un ennemi peut infliger un statut (`onHit`).
+- **Fuite** : une fuite engage toute l'équipe ; chance `50 % + 5 %` par point d'Agilité moyenne d'écart (10-95 %) ; impossible si `canFlee: false` (boss, combat imposé).
+- **IA ennemie** : attaque une cible vivante au hasard (`random`) ou la plus blessée (`weakest`, champ `ai` optionnel du JSON ; le texte libre `behavior` n'est pas interprété).
+- **Compétences** : `chant_de_vielle` (courage d'équipe), `onguent_d_ibn_rushd` (soin de 15 PV) ; coûts en PM par défaut (2) tant que `mp_cost` est `null`. Les types sans règle (ex. `steal`) sont ignorés. **Objets** : potion d'herbes (15 PV).
+- **Fin** : victoire (EXP, deniers, drops à 50 % chacun ; niveau 2 à 10 EXP, 3 à 30 : `5·(n−1)·n`, +6 PV et +1 PM par niveau), défaite (dans la sandbox : Guilhem est remis sur pied, deniers conservés ; le retour au point de sauvegarde viendra avec les `sv_*`), fuite.
+- **Données** : stats de `data/enemies` et `data/characters` lues champ par champ ; un `null` retombe sur `core/battle/defaults.ts` (Guilhem 30 PV/12 ATK/4 DEF/8 AGI, Hugues, Averroès, ennemis par palier). Les PV/PM de Guilhem viennent de la partie en cours (`state.hero`).
+- **Sons** : uniquement les événements existants (`audio/events.ts`), table `core/battle/sfx.ts` : coup `bump`, soin `potionUse`, courage `menuConfirm`, statut/échec `error`, fuite `stairs`, victoire `itemGet`, menus `menu*`, texte `text_blip`. Aucun son de combat dédié n'existe : à commander.
+- **Démo** : dans l'abbaye (`sandbox_abbaye`), marcher sur la case (11, 10) de la nef déclenche l'embuscade de ch1 (2 coupe-jarrets contre Guilhem seul), une fois par visite de la scène. Raccourci : `?autostart=abbaye&battle` (combat direct), `&party=hugues_de_fer,averroes` ajoute des compagnons. Le combat n'est pas sauvegardé : récompenses et PV passent dans la partie, la case n'est pas mémorisée.
+- **Dessin** : fenêtre d'équipe (PV/PM/statut), ennemis en silhouettes de brigands (aucun sprite d'ennemi n'existe), commandes à gauche, listes (compétences, objets, cibles) à droite, messages qui défilent seuls (A accélère).
 
 ## Format de carte (`data/levels/`, schéma inchangé)
 
@@ -130,7 +148,8 @@ Chaque emplacement affiche lieu, niveau, PV, or, date/heure et temps de jeu.
 ## Limites connues de la v0
 
 - Stats de Guilhem : **placeholders** dans `src/state/game-state.ts` (les stats du JSON sont `null`, rôle de l'agent rpg-systems) ; effet de la potion (15 PV) dans `src/world/interactions.ts`.
-- Hors v0 : combat, rencontres aléatoires, sorts, boutiques, équipement, niveaux, musique, manette, PNJ qui marchent, vitesse de texte réglable.
+- Combat : une seule rencontre de démonstration, pas de rencontres aléatoires, pas d'équipement, boss à phases ni composition d'équipe dans un menu ; la composition de la démo est fixée par l'URL.
+- Hors v0 : rencontres aléatoires, sorts, boutiques, équipement, niveaux, musique, manette, PNJ qui marchent, vitesse de texte réglable.
 - Police : pas de capitales accentuées (É, À…). Seule la feuille `interieurs` est chargée ; un seul étage (`floors[0]`) par carte.
 - Sauvegardes liées au navigateur et à l'adresse du site (pas d'export, pas de synchronisation) ; tests de persistance faits en Chrome headless, pas sur clavier réel.
 - Un emplacement illisible n'est pas réparé : il faut l'écraser.

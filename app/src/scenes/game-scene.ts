@@ -1,6 +1,7 @@
 import { SCREEN_H, SCREEN_W } from '../core/constants';
 import type { Input } from '../core/input';
 import type { Scene } from '../core/scene';
+import { AMBUSH_INTRO, createAmbush } from '../battle-data';
 import { getItem, getLevel } from '../content';
 import { drawWorld } from '../render/world-renderer';
 import type { GameState } from '../state/game-state';
@@ -19,10 +20,13 @@ import type { ExitDef } from '../world/level';
 import { advanceStep, createWalker, pixelPosition, tryStartMove, type Walker } from '../world/movement';
 import { World } from '../world/world';
 import type { GameContext } from './context';
+import { BattleScene, type BattleResult } from './battle-scene';
 import { PauseMenu, type PauseDeps } from './pause-menu';
 
 const FADE_TICKS = 15;
 const DIALOGUE_BOX = { x: 8, y: 168, w: 304, h: 64 };
+/** Case de la nef de l'abbaye qui déclenche l'embuscade de démonstration (une seule fois par scène). */
+export const AMBUSH_TRIGGER = { mapId: 'sandbox_abbaye', x: 11, y: 10 } as const;
 const DIALOGUE_OPTIONS = { maxChars: 44, maxLines: 3 };
 
 type Mode =
@@ -40,10 +44,13 @@ export class GameScene implements Scene {
   private menuBuffered = false;
   /** Signature de la progression à la dernière sauvegarde ou au dernier chargement. */
   private savedSignature: string;
+  private ambushDone = false;
 
+  /** `companions` : compagnons présents à l'embuscade de démonstration (Guilhem seul par défaut). */
   constructor(
     private readonly ctx: GameContext,
     private readonly state: GameState,
+    private readonly companions: readonly string[] = [],
   ) {
     this.world = new World(getLevel(state.mapId), state);
     this.walker = createWalker(state.x, state.y, state.facing);
@@ -129,8 +136,31 @@ export class GameScene implements Scene {
       this.mode = { kind: 'fade', phase: 'out', t: 0, exit };
       return;
     }
+    if (this.shouldAmbush()) {
+      this.startAmbush();
+      return;
+    }
     const material = materialOfLayers(this.world.layersAt(this.walker.x, this.walker.y), (l) => tileName(l.sheet, l.index));
     this.ctx.audio.emit({ kind: 'step', material });
+  }
+
+  private shouldAmbush(): boolean {
+    return !this.ambushDone && this.state.mapId === AMBUSH_TRIGGER.mapId && this.walker.x === AMBUSH_TRIGGER.x && this.walker.y === AMBUSH_TRIGGER.y;
+  }
+
+  /** Empile le combat de démonstration ; au retour, une défaite remet Guilhem sur pied (pas de point de sauvegarde en sandbox). */
+  startAmbush(): void {
+    this.ambushDone = true;
+    this.syncState();
+    const battle = createAmbush(this.state, this.companions);
+    this.ctx.stack.push(new BattleScene(this.ctx, battle, this.state, (result) => this.afterBattle(result), AMBUSH_INTRO));
+  }
+
+  private afterBattle(result: BattleResult): void {
+    if (result.outcome !== 'defeat') return;
+    this.state.hero.hp = this.state.hero.maxHp;
+    this.state.hero.mp = this.state.hero.maxMp;
+    this.say('Guilhem reprend connaissance, sonné. Les coupe-jarrets ont disparu avec leur butin... mais il a gardé ses deniers.');
   }
 
   private syncState(): void {
